@@ -13,4 +13,26 @@
             opacity: 1;
         }
     }
+
+    /* "Claude, pay my rent" editorial theme: warm cream + near-black panels + coral-red accent. */
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #f3ede3;
+    --color-cream-soft: #ece4d7;
+    --color-ink: #19171b;
+    --color-ink-soft: #4d4a44;
+    --color-muted: #78736a;
+
+    --color-panel-dark: #343240;
+    --color-panel-dark-soft: #403e4d;
+    --color-panel-black: #121014;
+    --color-panel-black-soft: #1c191f;
+
+    --color-accent: #ef4f39;
+    --color-accent-dark: #d93f2b;
+    --color-accent-soft: #f7cabf;
+}
+
+body {
+    font-family: var(--font-display);
 }

@@ -21,12 +21,12 @@ function slugify(name) {
 
 function StarRating({ rating, ratingCount }) {
     if (!rating) {
-        return <span className="text-xs text-slate-500">No public rating</span>;
+        return <span className="text-xs text-white/40">No public rating</span>;
     }
     const full = Math.round(rating);
     return (
-        <span className="inline-flex items-center gap-1 text-xs text-slate-400">
-            <span className="text-amber-400">{'★'.repeat(full)}{'☆'.repeat(5 - full)}</span>
+        <span className="inline-flex items-center gap-1 text-xs text-white/50">
+            <span className="text-accent">{'★'.repeat(full)}{'☆'.repeat(5 - full)}</span>
             <span>
                 {rating.toFixed(1)}
                 {ratingCount ? ` (${ratingCount})` : ''}
@@ -68,130 +68,130 @@ export function LeadDemoGenerator({ compact = false }) {
     return (
         <section
             id="lead-finder"
-            className={compact ? '' : 'max-w-7xl mx-auto px-6 py-24 border-t border-slate-900'}
+            className={compact ? '' : 'bg-panel-dark py-24 px-6'}
         >
-            {!compact && (
-                <div className="text-center mb-12">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
-                        See It In Action
-                    </h2>
-                    <p className="text-3xl sm:text-4xl font-extrabold text-white">
-                        5 Real Local Businesses, Instantly Given a Website
-                    </p>
-                    <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-4">
-                        These are example businesses with no site (or just a Facebook/Instagram
-                        page). Browse the AI-generated landing page, the outreach message, and
-                        the raw HTML for each one &mdash; this is exactly what the system builds
-                        for real local businesses in your area.
-                    </p>
-                </div>
-            )}
+            <div className="max-w-6xl mx-auto">
+                {!compact && (
+                    <div className="mb-12">
+                        <p className="text-accent text-xs font-bold uppercase tracking-widest mb-4">Sample Run</p>
+                        <h2 className="text-3xl sm:text-4xl font-extrabold text-cream">
+                            5 real shops, instantly given a website
+                        </h2>
+                        <p className="text-white/50 text-sm sm:text-base max-w-2xl mt-4 leading-relaxed">
+                            These are example shops with no site (or just a Facebook/Instagram
+                            page). Open the page it built, the message it wrote, and the raw
+                            code &mdash; this is exactly what the system hands you for a real
+                            shop in your own run.
+                        </p>
+                    </div>
+                )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6">
-                {/* Left sidebar: lead list */}
-                <div className="space-y-3">
-                    {leads.map((lead, index) => (
-                        <button
-                            key={`${lead.name}-${index}`}
-                            onClick={() => {
-                                setSelectedIndex(index);
-                                setActiveTab(TABS.PREVIEW);
-                            }}
-                            className={`w-full text-left p-4 rounded-2xl border transition-all ${
-                                index === selectedIndex
-                                    ? 'bg-slate-900 border-violet-500 shadow-lg shadow-violet-500/10'
-                                    : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'
-                            }`}
-                        >
-                            <p className="font-bold text-white text-sm mb-1">{lead.name}</p>
-                            <p className="text-xs text-slate-400 mb-1">{lead.address}</p>
-                            {lead.phone && (
-                                <p className="text-xs text-slate-400 mb-1">{lead.phone}</p>
-                            )}
-                            <StarRating rating={lead.rating} ratingCount={lead.ratingCount} />
-                        </button>
-                    ))}
-                </div>
-
-                {/* Right: interactive preview */}
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/40 overflow-hidden flex flex-col">
-                    {/* Tabs */}
-                    <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 px-4 py-3">
-                        <div className="flex items-center gap-1 bg-slate-950 rounded-xl p-1">
-                            <TabButton active={activeTab === TABS.PREVIEW} onClick={() => setActiveTab(TABS.PREVIEW)}>
-                                Live Site Preview
-                            </TabButton>
-                            <TabButton active={activeTab === TABS.OUTREACH} onClick={() => setActiveTab(TABS.OUTREACH)}>
-                                Outreach Message
-                            </TabButton>
-                            <TabButton active={activeTab === TABS.CODE} onClick={() => setActiveTab(TABS.CODE)}>
-                                HTML Code
-                            </TabButton>
-                        </div>
-
-                        {activeTab === TABS.PREVIEW && (
-                            <div className="flex items-center gap-1 bg-slate-950 rounded-xl p-1">
-                                <TabButton active={previewWidth === 'desktop'} onClick={() => setPreviewWidth('desktop')}>
-                                    Desktop
-                                </TabButton>
-                                <TabButton active={previewWidth === 'mobile'} onClick={() => setPreviewWidth('mobile')}>
-                                    Mobile
-                                </TabButton>
-                            </div>
-                        )}
+                <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
+                    {/* Left sidebar: lead list */}
+                    <div className="space-y-3">
+                        {leads.map((lead, index) => (
+                            <button
+                                key={`${lead.name}-${index}`}
+                                onClick={() => {
+                                    setSelectedIndex(index);
+                                    setActiveTab(TABS.PREVIEW);
+                                }}
+                                className={`w-full text-left p-4 rounded-2xl border transition-all ${
+                                    index === selectedIndex
+                                        ? 'bg-white/10 border-accent'
+                                        : 'bg-white/[0.03] border-white/10 hover:border-white/25'
+                                }`}
+                            >
+                                <p className="font-bold text-cream text-sm mb-1">{lead.name}</p>
+                                <p className="text-xs text-white/40 mb-1">{lead.address}</p>
+                                {lead.phone && (
+                                    <p className="text-xs text-white/40 mb-1">{lead.phone}</p>
+                                )}
+                                <StarRating rating={lead.rating} ratingCount={lead.ratingCount} />
+                            </button>
+                        ))}
                     </div>
 
-                    {/* Tab content */}
-                    <div className="p-4 flex-1">
-                        {selectedLead && activeTab === TABS.PREVIEW && (
-                            <div className="flex justify-center bg-slate-950 rounded-xl p-4 overflow-auto">
-                                <iframe
-                                    key={selectedIndex}
-                                    title={`${selectedLead.name} preview`}
-                                    srcDoc={selectedLead.html}
-                                    sandbox="allow-scripts"
-                                    className={`bg-white rounded-lg border border-slate-800 transition-all ${
-                                        previewWidth === 'mobile' ? 'w-[375px] h-[667px]' : 'w-full h-[720px]'
-                                    }`}
-                                />
+                    {/* Right: interactive preview */}
+                    <div className="rounded-2xl border border-white/10 bg-panel-black overflow-hidden flex flex-col">
+                        {/* Tabs */}
+                        <div className="flex items-center justify-between flex-wrap gap-2 border-b border-white/10 px-4 py-3">
+                            <div className="flex items-center gap-1 bg-black/40 rounded-xl p-1">
+                                <TabButton active={activeTab === TABS.PREVIEW} onClick={() => setActiveTab(TABS.PREVIEW)}>
+                                    Live Site Preview
+                                </TabButton>
+                                <TabButton active={activeTab === TABS.OUTREACH} onClick={() => setActiveTab(TABS.OUTREACH)}>
+                                    Outreach Message
+                                </TabButton>
+                                <TabButton active={activeTab === TABS.CODE} onClick={() => setActiveTab(TABS.CODE)}>
+                                    HTML Code
+                                </TabButton>
                             </div>
-                        )}
 
-                        {selectedLead && activeTab === TABS.OUTREACH && (
-                            <div className="space-y-4">
-                                <div className="p-6 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap">
-                                    {selectedLead.pitch}
+                            {activeTab === TABS.PREVIEW && (
+                                <div className="flex items-center gap-1 bg-black/40 rounded-xl p-1">
+                                    <TabButton active={previewWidth === 'desktop'} onClick={() => setPreviewWidth('desktop')}>
+                                        Desktop
+                                    </TabButton>
+                                    <TabButton active={previewWidth === 'mobile'} onClick={() => setPreviewWidth('mobile')}>
+                                        Mobile
+                                    </TabButton>
                                 </div>
-                                <button
-                                    onClick={() => handleCopy(selectedLead.pitch, 'pitch')}
-                                    className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all"
-                                >
-                                    {copied === 'pitch' ? 'Copied!' : 'Copy Message'}
-                                </button>
-                            </div>
-                        )}
+                            )}
+                        </div>
 
-                        {selectedLead && activeTab === TABS.CODE && (
-                            <div className="space-y-4">
-                                <pre className="max-h-[600px] overflow-auto p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 whitespace-pre-wrap break-all">
-                                    <code>{selectedLead.html}</code>
-                                </pre>
-                                <div className="flex flex-wrap gap-3">
+                        {/* Tab content */}
+                        <div className="p-4 flex-1">
+                            {selectedLead && activeTab === TABS.PREVIEW && (
+                                <div className="flex justify-center bg-black/40 rounded-xl p-4 overflow-auto">
+                                    <iframe
+                                        key={selectedIndex}
+                                        title={`${selectedLead.name} preview`}
+                                        srcDoc={selectedLead.html}
+                                        sandbox="allow-scripts"
+                                        className={`bg-white rounded-lg border border-white/10 transition-all ${
+                                            previewWidth === 'mobile' ? 'w-[375px] h-[667px]' : 'w-full h-[720px]'
+                                        }`}
+                                    />
+                                </div>
+                            )}
+
+                            {selectedLead && activeTab === TABS.OUTREACH && (
+                                <div className="space-y-4">
+                                    <div className="p-6 rounded-xl bg-black/40 border border-white/10 text-white/80 text-sm leading-relaxed whitespace-pre-wrap">
+                                        {selectedLead.pitch}
+                                    </div>
                                     <button
-                                        onClick={() => handleCopy(selectedLead.html, 'code')}
-                                        className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all"
+                                        onClick={() => handleCopy(selectedLead.pitch, 'pitch')}
+                                        className="bg-accent hover:bg-accent-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
                                     >
-                                        {copied === 'code' ? 'Copied!' : 'Copy Code'}
-                                    </button>
-                                    <button
-                                        onClick={() => handleDownload(selectedLead)}
-                                        className="border border-slate-700 hover:border-slate-500 text-slate-200 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all"
-                                    >
-                                        Download .html
+                                        {copied === 'pitch' ? 'Copied!' : 'Copy Message'}
                                     </button>
                                 </div>
-                            </div>
-                        )}
+                            )}
+
+                            {selectedLead && activeTab === TABS.CODE && (
+                                <div className="space-y-4">
+                                    <pre className="max-h-[600px] overflow-auto p-4 rounded-xl bg-black/40 border border-white/10 text-xs text-white/60 whitespace-pre-wrap break-all">
+                                        <code>{selectedLead.html}</code>
+                                    </pre>
+                                    <div className="flex flex-wrap gap-3">
+                                        <button
+                                            onClick={() => handleCopy(selectedLead.html, 'code')}
+                                            className="bg-accent hover:bg-accent-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
+                                        >
+                                            {copied === 'code' ? 'Copied!' : 'Copy Code'}
+                                        </button>
+                                        <button
+                                            onClick={() => handleDownload(selectedLead)}
+                                            className="border border-white/20 hover:border-white/40 text-white/80 text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
+                                        >
+                                            Download .html
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -205,7 +205,7 @@ function TabButton({ active, onClick, children }) {
             type="button"
             onClick={onClick}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                active ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+                active ? 'bg-accent text-white' : 'text-white/40 hover:text-white/70'
             }`}
         >
             {children}

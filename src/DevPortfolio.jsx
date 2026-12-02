@@ -39,14 +39,14 @@ export default function DevPortfolioGrid() {
     });
 
     return (
-        <div className="w-full text-slate-100">
+        <div className="w-full text-cream">
             {/* FILTER BUTTONS */}
             <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
                 <button
                     onClick={() => setFilter('all')}
                     className={`px-5 py-2 rounded-full text-xs font-semibold transition-all ${filter === 'all'
-                            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25'
-                            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-700 hover:text-white'
+                            ? 'bg-accent text-white'
+                            : 'bg-white/[0.03] text-white/50 border border-white/10 hover:border-white/25 hover:text-white'
                         }`}
                 >
                     All Engineers
@@ -54,8 +54,8 @@ export default function DevPortfolioGrid() {
                 <button
                     onClick={() => setFilter('ai')}
                     className={`px-5 py-2 rounded-full text-xs font-semibold transition-all ${filter === 'ai'
-                            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25'
-                            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-700 hover:text-white'
+                            ? 'bg-accent text-white'
+                            : 'bg-white/[0.03] text-white/50 border border-white/10 hover:border-white/25 hover:text-white'
                         }`}
                 >
                     AI & Automation
@@ -63,8 +63,8 @@ export default function DevPortfolioGrid() {
                 <button
                     onClick={() => setFilter('fullstack')}
                     className={`px-5 py-2 rounded-full text-xs font-semibold transition-all ${filter === 'fullstack'
-                            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25'
-                            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-700 hover:text-white'
+                            ? 'bg-accent text-white'
+                            : 'bg-white/[0.03] text-white/50 border border-white/10 hover:border-white/25 hover:text-white'
                         }`}
                 >
                     Full-Stack
@@ -76,20 +76,20 @@ export default function DevPortfolioGrid() {
                 {filteredEngineers.map((engineer) => (
                     <div
                         key={engineer.id}
-                        className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-violet-500/40 transition-all flex flex-col justify-between"
+                        className="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all flex flex-col justify-between"
                     >
                         <div>
                             {/* Header Info */}
                             <div className="flex items-start justify-between gap-4 mb-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 font-bold text-xl flex items-center justify-center">
+                                    <div className="w-12 h-12 rounded-xl bg-accent/15 border border-accent/30 text-accent font-bold text-xl flex items-center justify-center">
                                         {engineer.initial}
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold text-white leading-snug">
+                                        <h3 className="text-lg font-bold text-cream leading-snug">
                                             {engineer.name}
                                         </h3>
-                                        <p className="text-xs font-medium text-violet-400">
+                                        <p className="text-xs font-medium text-accent">
                                             {engineer.role}
                                         </p>
                                     </div>
@@ -102,14 +102,14 @@ export default function DevPortfolioGrid() {
 
                             {/* Core Tech Stack */}
                             <div className="mb-6">
-                                <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mb-3">
+                                <p className="text-[11px] font-semibold uppercase tracking-widest text-white/30 mb-3">
                                     Core Tech Stack
                                 </p>
                                 <div className="flex flex-wrap gap-2">
                                     {engineer.stack.map((tech, i) => (
                                         <span
                                             key={i}
-                                            className="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium"
+                                            className="px-2.5 py-1 rounded-md bg-black/40 border border-white/10 text-white/60 text-xs font-medium"
                                         >
                                             {tech}
                                         </span>
@@ -119,13 +119,13 @@ export default function DevPortfolioGrid() {
 
                             {/* Proven Deliverables */}
                             <div className="mb-8">
-                                <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mb-3">
+                                <p className="text-[11px] font-semibold uppercase tracking-widest text-white/30 mb-3">
                                     Proven Deliverables
                                 </p>
-                                <ul className="space-y-2 text-xs text-slate-400 leading-relaxed">
+                                <ul className="space-y-2 text-xs text-white/50 leading-relaxed">
                                     {engineer.deliverables.map((item, i) => (
                                         <li key={i} className="flex items-start gap-2">
-                                            <span className="text-violet-400 font-bold mt-0.5">•</span>
+                                            <span className="text-accent font-bold mt-0.5">•</span>
                                             <span>{item}</span>
                                         </li>
                                     ))}
@@ -136,7 +136,7 @@ export default function DevPortfolioGrid() {
                         {/* Action CTA */}
                         <a
                             href="#pricing"
-                            className="w-full text-center bg-slate-800 hover:bg-indigo-600 text-white font-semibold py-3 rounded-xl transition-all border border-slate-700/50 hover:border-indigo-500 text-sm block"
+                            className="w-full text-center bg-white/[0.03] hover:bg-accent text-cream font-semibold py-3 rounded-full transition-all border border-white/10 hover:border-accent text-sm block"
                         >
                             Reserve Sprint Capacity with {engineer.name.split(' ')[0]}
                         </a>

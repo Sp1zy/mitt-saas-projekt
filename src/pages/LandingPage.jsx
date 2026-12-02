@@ -13,7 +13,7 @@ export function LandingPage() {
         setOpenFaq(openFaq === index ? null : index);
     };
 
-    
+
     const faqs = [
         {
             q: 'How fast do requests actually get completed?',
@@ -33,38 +33,96 @@ export function LandingPage() {
         }
     ];
 
+    const features = [
+        {
+            n: '1',
+            title: 'Continuous 48-Hour Sprint Updates',
+            body: 'We break your feature roadmap into manageable 48-hour development sprints. Track steady, functional progress every two business days.',
+        },
+        {
+            n: '2',
+            title: 'Predictable Flat Rates',
+            body: 'No billable hour tracking, surprise invoices, or scope negotiations. Choose a fixed 2-week sprint or a flexible monthly subscription.',
+        },
+        {
+            n: '3',
+            title: 'Unlimited Requests & Revisions',
+            body: 'Add as many tasks to your Trello/Slack queue as you need. We work through them sequentially and iterate until you are 100% satisfied.',
+        },
+        {
+            n: '4',
+            title: '100% IP & Code Ownership',
+            body: 'You retain full legal ownership of all source code, Figma design files, and repositories from day one.',
+        },
+    ];
+
+    const steps = [
+        { n: '1', title: 'Subscribe & Submit', body: 'Create tasks in your private Trello/Slack queue.' },
+        { n: '2', title: '48-Hour Development Sprints', body: 'Your dedicated developer ships code updates every 2 business days.' },
+        { n: '3', title: 'Review & Deploy', body: 'Approve the build or request instant revisions until production-ready.' },
+    ];
+
+    const plans = [
+        {
+            name: '2-Week Sprint Pass',
+            price: '$1,490',
+            terms: 'USD / one-time',
+            bestFor: 'Single landing pages, MVP builds, or clearing emergency bug backlogs.',
+            features: ['1 active request at a time', 'Continuous 48h sprint updates', 'Dedicated frontend/full-stack dev', 'Zero recurring commitment'],
+            cta: 'Book Sprint Pass',
+            href: 'https://checkout.revolut.com/pay/615a0401-a863-43d0-8ea2-52b7941ecfd9',
+            featured: false,
+        },
+        {
+            name: 'Monthly Standard',
+            price: '$2,490',
+            terms: 'USD / month',
+            bestFor: 'Ongoing web app features, continuous maintenance, and agency overflow.',
+            features: ['1 active request at a time', 'Average 48h progress updates', 'Dedicated developer & UI designer', 'Pause or cancel anytime (unused days roll over)'],
+            cta: 'Start Monthly Standard',
+            href: 'https://checkout.revolut.com/pay/4f605bd8-f473-4f5c-955b-3ade898e5ffd',
+            featured: true,
+        },
+        {
+            name: 'Monthly Pro',
+            price: '$3,990',
+            terms: 'USD / month',
+            bestFor: 'Complex SaaS apps, multi-developer projects, and high-velocity agencies.',
+            features: ['2 active requests at a time', 'Priority daily updates', 'Senior tech lead & designer', 'Dedicated Slack channel', 'Pause or cancel anytime'],
+            cta: 'Start Monthly Pro',
+            href: 'https://checkout.revolut.com/pay/f49a98fa-4a9f-490a-80b3-51e612f829bf',
+            featured: false,
+        },
+    ];
+
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-violet-500 selection:text-white">
+        <div className="min-h-screen bg-cream text-ink font-display antialiased">
             {/* 1. NAVIGATION BAR */}
-            <header className="border-b border-slate-800 sticky top-0 bg-slate-950/80 backdrop-blur-md z-50">
-                <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-indigo-500/25">
-                            A
-                        </div>
-                        <span className="font-extrabold text-2xl tracking-tight text-white">
-                            ApexDesk
-                        </span>
+            <header className="border-b border-ink/10 sticky top-0 bg-cream/90 backdrop-blur-md z-50">
+                <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+                    <Link to="/" className="flex items-center gap-2">
+                        <span className="font-extrabold text-2xl tracking-tight text-ink">Apex</span>
+                        <span className="font-extrabold text-2xl tracking-tight text-ink italic">Desk</span>
                     </Link>
 
-                    <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                        <a href="#lead-finder" className="hover:text-violet-400 transition-colors">Live Examples</a>
-                        <a href="#features" className="hover:text-violet-400 transition-colors">Features</a>
-                        <a href="#how-it-works" className="hover:text-violet-400 transition-colors">How It Works</a>
-                        <a href="#pricing" className="hover:text-violet-400 transition-colors">Pricing</a>
-                        <a href="#faq" className="hover:text-violet-400 transition-colors">FAQ</a>
+                    <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-ink-soft">
+                        <a href="#lead-finder" className="hover:text-ink transition-colors">Live Examples</a>
+                        <a href="#features" className="hover:text-ink transition-colors">Features</a>
+                        <a href="#how-it-works" className="hover:text-ink transition-colors">How It Works</a>
+                        <a href="#pricing" className="hover:text-ink transition-colors">Pricing</a>
+                        <a href="#faq" className="hover:text-ink transition-colors">FAQ</a>
                     </nav>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-6">
                         <Link
                             to="/rent"
-                            className="border border-slate-700 hover:border-slate-500 text-slate-200 text-sm font-semibold px-4 py-2.5 rounded-xl transition-all hidden sm:inline-block"
+                            className="hidden sm:inline-block text-sm font-bold text-ink border-b-2 border-accent pb-0.5"
                         >
                             Get the System
                         </Link>
                         <Link
                             to="/dashboard"
-                            className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-indigo-600/20 active:scale-95"
+                            className="bg-accent hover:bg-accent-dark text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all"
                         >
                             Client Login
                         </Link>
@@ -73,61 +131,36 @@ export function LandingPage() {
             </header>
 
             {/* 2. HERO SECTION */}
-            <section className="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-400 text-xs font-semibold mb-8">
-                    <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
-                    AI Agent Challenge • Local Lead Finder
-                </div>
-
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-8 leading-[1.15]">
-                    An AI Agent Found Local Businesses <br className="hidden sm:inline" />
-                    <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent">
-                        and Built Them Websites. While I Slept.
-                    </span>
+            <section className="max-w-4xl mx-auto px-6 pt-20 pb-16">
+                <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-ink leading-[1.05] mb-8">
+                    An AI agent found local businesses and built them websites<span className="text-accent">.</span>
                 </h1>
 
-                <p className="text-slate-400 text-lg sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
-                    It finds local shops with no website (or just a Facebook/Instagram page), builds each one a ready-to-sell demo site, and writes the outreach message. See 5 real examples below, then get the full system.
+                <p className="text-ink-soft text-lg sm:text-xl max-w-2xl leading-relaxed mb-10">
+                    It finds local shops with no website (or just a Facebook/Instagram page),
+                    builds each one a ready-to-sell demo site, and writes the outreach message.
+                    See 5 real examples below, then get the full system.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                    <Link
-                        to="/rent"
-                        className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-xl shadow-indigo-600/25 active:scale-95 text-center"
-                    >
+                <div className="flex flex-wrap items-center gap-6 mb-16">
+                    <Link to="/rent" className="bg-accent hover:bg-accent-dark text-white font-bold px-7 py-4 rounded-full transition-all">
                         Get the AI Lead-Finder System
                     </Link>
-                    <a
-                        href="#lead-finder"
-                        className="w-full sm:w-auto border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold px-8 py-4 rounded-xl transition-all bg-slate-900/80 active:scale-95 text-center"
-                    >
-                        See Real Examples
+                    <a href="#lead-finder" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                        See real examples
                     </a>
                 </div>
 
-                <div className="pt-8 border-t border-slate-900">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-6">
+                <div className="pt-8 border-t border-ink/15">
+                    <p className="text-xs font-bold uppercase tracking-widest text-ink-soft/60 mb-6">
                         Technologies We Master
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-slate-400 text-sm font-medium">
-                        <span className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                            <span className="text-cyan-400 font-bold">⚛</span> React
-                        </span>
-                        <span className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                            <span className="text-emerald-400 font-bold">⬢</span> Node.js
-                        </span>
-                        <span className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                            <span className="text-sky-400 font-bold">≈</span> Tailwind
-                        </span>
-                        <span className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                            <span className="text-blue-500 font-bold">W</span> Webflow
-                        </span>
-                        <span className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                            <span className="text-violet-400 font-bold">#</span> C#
-                        </span>
-                        <span className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                            <span className="text-indigo-400 font-bold">🐘</span> PostgreSQL
-                        </span>
+                    <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-ink-soft">
+                        {['React', 'Node.js', 'Tailwind', 'Webflow', 'C#', 'PostgreSQL'].map((tech) => (
+                            <span key={tech} className="px-3.5 py-1.5 rounded-full border border-ink/15 bg-cream-soft">
+                                {tech}
+                            </span>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -136,300 +169,216 @@ export function LandingPage() {
             <LeadDemoGenerator />
 
             {/* 3. VALUE PROPOSITIONS */}
-            <section id="features" className="max-w-7xl mx-auto px-6 py-24 border-t border-slate-900">
-                <div className="text-center mb-16">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
-                        Why ApexDesk
-                    </h2>
-                    <p className="text-3xl sm:text-4xl font-extrabold text-white">
+            <section id="features" className="bg-cream py-24 px-6">
+                <div className="max-w-4xl mx-auto">
+                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Why ApexDesk</p>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">
                         Engineered for speed, predictability, and full control
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-violet-500/40 transition-all">
-                        <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center font-bold text-2xl mb-6">
-                            ⚡
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-3">
-                            Continuous 48-Hour Sprint Updates
-                        </h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            We break your feature roadmap into manageable 48-hour development sprints. Track steady, functional progress every two business days.
-                        </p>
-                    </div>
-
-                    <div className="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-violet-500/40 transition-all">
-                        <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center font-bold text-2xl mb-6">
-                            💳
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-3">
-                            Predictable Flat Rates
-                        </h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            No billable hour tracking, surprise invoices, or scope negotiations. Choose a fixed 2-week sprint or a flexible monthly subscription.
-                        </p>
-                    </div>
-
-                    <div className="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-violet-500/40 transition-all">
-                        <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center font-bold text-2xl mb-6">
-                            ♾️
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-3">
-                            Unlimited Requests & Revisions
-                        </h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            Add as many tasks to your Trello/Slack queue as you need. We work through them sequentially and iterate until you are 100% satisfied.
-                        </p>
-                    </div>
-
-                    <div className="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-violet-500/40 transition-all">
-                        <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center font-bold text-2xl mb-6">
-                            🛡️
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-3">
-                            100% IP & Code Ownership
-                        </h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            You retain full legal ownership of all source code, Figma design files, and repositories from day one.
-                        </p>
+                    </h2>
+                    <div className="border-t border-ink/15">
+                        {features.map((f) => (
+                            <div key={f.title} className="py-8 border-b border-ink/15 flex gap-6 items-start">
+                                <span className="text-4xl sm:text-5xl font-extrabold text-accent leading-none shrink-0 w-10">
+                                    {f.n}
+                                </span>
+                                <div>
+                                    <h3 className="text-xl font-bold text-ink mb-2">{f.title}</h3>
+                                    <p className="text-ink-soft leading-relaxed">{f.body}</p>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
 
             {/* 4. HOW IT WORKS */}
-            <section id="how-it-works" className="max-w-7xl mx-auto px-6 py-24 border-t border-slate-900">
-                <div className="text-center mb-16">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
-                        Simple Process
-                    </h2>
-                    <p className="text-3xl sm:text-4xl font-extrabold text-white">
+            <section id="how-it-works" className="bg-panel-dark py-24 px-6">
+                <div className="max-w-4xl mx-auto">
+                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Simple Process</p>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-12">
                         How ApexDesk Works
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div className="p-8 rounded-2xl bg-slate-900/30 border border-slate-800 relative">
-                        <div className="text-5xl font-black text-slate-800 mb-6">01</div>
-                        <h3 className="text-lg font-bold text-white mb-3">Subscribe & Submit</h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            Create tasks in your private Trello/Slack queue.
-                        </p>
-                    </div>
-
-                    <div className="p-8 rounded-2xl bg-slate-900/30 border border-slate-800 relative">
-                        <div className="text-5xl font-black text-indigo-950/60 mb-6">02</div>
-                        <h3 className="text-lg font-bold text-white mb-3">48-Hour Development Sprints</h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            Your dedicated developer ships code updates every 2 business days.
-                        </p>
-                    </div>
-
-                    <div className="p-8 rounded-2xl bg-slate-900/30 border border-slate-800 relative">
-                        <div className="text-5xl font-black text-violet-950/60 mb-6">03</div>
-                        <h3 className="text-lg font-bold text-white mb-3">Review & Deploy</h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">
-                            Approve the build or request instant revisions until production-ready.
-                        </p>
+                    </h2>
+                    <div className="border-t border-white/15">
+                        {steps.map((s) => (
+                            <div key={s.title} className="py-8 border-b border-white/15 flex gap-6 items-start">
+                                <span className="text-4xl sm:text-5xl font-extrabold text-accent leading-none shrink-0 w-10">
+                                    {s.n}
+                                </span>
+                                <div>
+                                    <h3 className="text-xl font-bold text-cream mb-2">{s.title}</h3>
+                                    <p className="text-white/50 leading-relaxed">{s.body}</p>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
 
             {/* 4.5. PORTFOLIO SHOWCASE */}
-            <section id="portfolio" className="max-w-7xl mx-auto px-6 py-24 border-t border-slate-900">
-                <div className="text-center mb-16">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
-                        Meet our Developers
-                    </h2>
-                    <p className="text-3xl sm:text-4xl font-extrabold text-white">
+            <section id="portfolio" className="bg-panel-black py-24 px-6">
+                <div className="max-w-6xl mx-auto">
+                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Meet our Developers</p>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-16">
                         Pre-vetted Senior Engineers Ready to Join Your Team
-                    </p>
-                </div>
+                    </h2>
 
-                {/* Render the imported component */}
-                <DevPortfolioGrid />
+                    <DevPortfolioGrid />
+                </div>
             </section>
 
             {/* 5. PRICING SECTION */}
-            <section id="pricing" className="max-w-7xl mx-auto px-6 py-24 border-t border-slate-900">
-                <div className="text-center mb-16">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
-                        Transparent Investment
-                    </h2>
-                    <p className="text-3xl sm:text-4xl font-extrabold text-white">
+            <section id="pricing" className="bg-cream py-24 px-6">
+                <div className="max-w-4xl mx-auto">
+                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Transparent Investment</p>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">
                         Choose the plan that fits your execution pace
-                    </p>
-                </div>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-                    {/* Card 1 */}
-                    <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all">
-                        <div>
-                            <h3 className="text-xl font-bold text-white">2-Week Sprint Pass</h3>
-                            <p className="text-slate-400 text-xs mt-2 min-h-[36px]">
-                                Best for: Single landing pages, MVP builds, or clearing emergency bug backlogs.
-                            </p>
-                            <div className="my-8">
-                                <span className="text-4xl font-extrabold text-white">$1,490</span>
-                                <span className="text-slate-400 text-xs block mt-1">USD / One-Time</span>
-                            </div>
-                            <ul className="space-y-4 text-sm text-slate-300 mb-8 border-t border-slate-800/80 pt-6">
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> 1 active request at a time
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Continuous 48h sprint updates
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Dedicated frontend/full-stack dev
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Zero recurring commitment
-                                </li>
-                            </ul>
-                        </div>
-                        <a
-                            href="https://checkout.revolut.com/pay/615a0401-a863-43d0-8ea2-52b7941ecfd9"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3.5 rounded-xl transition-all block"
-                        >
-                            Book Sprint Pass
-                        </a>
-                    </div>
-
-                    {/* Card 2 */}
-                    <div className="p-8 rounded-2xl bg-slate-900 border-2 border-indigo-500 flex flex-col justify-between relative shadow-2xl shadow-indigo-500/10">
-                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-violet-500 text-white text-[11px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
-                            Most Popular
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-bold text-white">Monthly Standard</h3>
-                            <p className="text-slate-400 text-xs mt-2 min-h-[36px]">
-                                Best for: Ongoing web app features, continuous maintenance, and agency overflow.
-                            </p>
-                            <div className="my-8">
-                                <span className="text-4xl font-extrabold text-white">$2,490</span>
-                                <span className="text-slate-400 text-xs block mt-1">USD / Month</span>
-                            </div>
-                            <ul className="space-y-4 text-sm text-slate-300 mb-8 border-t border-slate-800/80 pt-6">
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> 1 active request at a time
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Average 48h progress updates
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Dedicated developer & UI designer
-                                </li>
-                                <li className="flex items-center gap-3 text-indigo-300 font-medium">
-                                    <span className="text-violet-400 font-bold">✓</span> PAUSE OR CANCEL ANYTIME (unused days roll over)
-                                </li>
-                            </ul>
-                        </div>
-                        <a
-                            href="https://checkout.revolut.com/pay/4f605bd8-f473-4f5c-955b-3ade898e5ffd"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg shadow-indigo-600/25 block"
-                        >
-                            Start Monthly Standard
-                        </a>
-                    </div>
-
-                    {/* Card 3 */}
-                    <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all">
-                        <div>
-                            <h3 className="text-xl font-bold text-white">Monthly Pro</h3>
-                            <p className="text-slate-400 text-xs mt-2 min-h-[36px]">
-                                Best for: Complex SaaS apps, multi-developer projects, and high-velocity agencies.
-                            </p>
-                            <div className="my-8">
-                                <span className="text-4xl font-extrabold text-white">$3,990</span>
-                                <span className="text-slate-400 text-xs block mt-1">USD / Month</span>
-                            </div>
-                            <ul className="space-y-4 text-sm text-slate-300 mb-8 border-t border-slate-800/80 pt-6">
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> <strong>2 active requests at a time</strong>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Priority daily updates
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Senior tech lead & designer
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="text-violet-400 font-bold">✓</span> Dedicated Slack channel
-                                </li>
-                                <li className="flex items-center gap-3 text-indigo-300 font-medium">
-                                    <span className="text-violet-400 font-bold">✓</span> PAUSE OR CANCEL ANYTIME
-                                </li>
-                            </ul>
-                        </div>
-                        <a
-                            href="https://checkout.revolut.com/pay/f49a98fa-4a9f-490a-80b3-51e612f829bf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3.5 rounded-xl transition-all block"
-                        >
-                            Start Monthly Pro
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            {/* 6. FREQUENTLY ASKED QUESTIONS */}
-            <section id="faq" className="max-w-4xl mx-auto px-6 py-24 border-t border-slate-900">
-                <div className="text-center mb-16">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
-                        Clear Answers
                     </h2>
-                    <p className="text-3xl sm:text-4xl font-extrabold text-white">
-                        Frequently Asked Questions
-                    </p>
-                </div>
 
-                <div className="space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div
-                            key={index}
-                            className="border border-slate-800 rounded-2xl bg-slate-900/40 overflow-hidden transition-colors"
-                        >
-                            <button
-                                onClick={() => toggleFaq(index)}
-                                className="w-full p-6 text-left font-semibold text-white flex justify-between items-center hover:bg-slate-800/40 transition-colors"
+                    <div className="border-t border-ink/15">
+                        {plans.map((plan) => (
+                            <div
+                                key={plan.name}
+                                className={`py-8 border-b border-ink/15 ${plan.featured ? 'border-l-2 border-l-accent pl-6 -ml-6' : ''}`}
                             >
-                                <span className="pr-4">{faq.q}</span>
-                                <span className="text-violet-400 text-2xl font-light">
-                                    {openFaq === index ? '−' : '+'}
-                                </span>
-                            </button>
-                            {openFaq === index && (
-                                <div className="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-slate-800/50 pt-4">
-                                    {faq.a}
+                                <div className="flex flex-wrap items-start justify-between gap-6">
+                                    <div>
+                                        <div className="flex items-center gap-3 mb-2">
+                                            <p className="text-ink font-bold text-lg">{plan.name}</p>
+                                            {plan.featured && (
+                                                <span className="text-accent text-[11px] font-bold uppercase tracking-wider">Most Popular</span>
+                                            )}
+                                        </div>
+                                        <p className="text-ink-soft text-sm mb-3 max-w-md">{plan.bestFor}</p>
+                                        <p className="mb-3">
+                                            <span className="text-3xl font-extrabold text-ink">{plan.price}</span>
+                                            <span className="text-ink-soft text-sm ml-2">{plan.terms}</span>
+                                        </p>
+                                        <ul className="space-y-1">
+                                            {plan.features.map((feat) => (
+                                                <li key={feat} className="text-ink-soft text-sm">{feat}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <a
+                                        href={plan.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`font-semibold px-6 py-3 rounded-full transition-all shrink-0 ${
+                                            plan.featured
+                                                ? 'bg-accent hover:bg-accent-dark text-white'
+                                                : 'border border-ink/25 hover:border-ink/50 text-ink'
+                                        }`}
+                                    >
+                                        {plan.cta}
+                                    </a>
                                 </div>
-                            )}
-                        </div>
-                    ))}
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </section>
 
-            {/* 7. FOOTER */}
-            <footer className="border-t border-slate-900 bg-slate-950 text-slate-400 py-12">
-                <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
-                    <Link to="/" className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs text-white">
-                            A
+            {/* 6. CONTACT SECTION */}
+            <section id="contact" className="bg-panel-black py-24 px-6">
+                <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Get In Touch</p>
+                        <h3 className="text-3xl font-extrabold text-cream mb-4">
+                            Have questions before subscribing?
+                        </h3>
+                        <p className="text-white/50 text-sm mb-8">
+                            Let's discuss your project scope, developer availability, or custom feature requirements.
+                        </p>
+                        <div className="mb-10">
+                            <span className="text-xs text-white/40 block mb-1">Email Us</span>
+                            <a href="mailto:contact@getapexdesk.com" className="text-cream font-semibold hover:text-accent transition-colors">
+                                contact@getapexdesk.com
+                            </a>
                         </div>
-                        <span className="font-bold text-white tracking-tight">ApexDesk LLC</span>
+                        <div className="border-l-2 border-accent/60 pl-6">
+                            <p className="font-bold text-cream mb-3">What happens next?</p>
+                            <ol className="space-y-2 text-sm text-white/50">
+                                <li>1. We review your project requirements and technical scope.</li>
+                                <li>2. Match you with a dedicated senior full-stack developer.</li>
+                                <li>3. Start shipping your first feature updates within 48 hours.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <form className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-semibold text-white/50 mb-1">Full Name *</label>
+                                <input type="text" required placeholder="Alex Morgan" className="w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-white/50 mb-1">Email Address *</label>
+                                <input type="email" required placeholder="alex@company.com" className="w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent" />
+                            </div>
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-white/50 mb-1">Website or Project URL</label>
+                            <input type="url" placeholder="https://yourcompany.com" className="w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent" />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-white/50 mb-1">Message / Scope Overview *</label>
+                            <textarea rows={4} required placeholder="Tell us about the features or app you want built..." className="w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent"></textarea>
+                        </div>
+                        <button type="submit" className="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-full transition-all">
+                            Send Message
+                        </button>
+                        <p className="text-[11px] text-center text-white/30 mt-2">
+                            We usually respond within 12-24 hours on business days.
+                        </p>
+                    </form>
+                </div>
+            </section>
+
+            {/* 7. FREQUENTLY ASKED QUESTIONS */}
+            <section id="faq" className="bg-cream py-24 px-6">
+                <div className="max-w-4xl mx-auto">
+                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Clear Answers</p>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div className="border-t border-ink/15">
+                        {faqs.map((faq, index) => (
+                            <div key={index} className="border-b border-ink/15">
+                                <button
+                                    onClick={() => toggleFaq(index)}
+                                    className="w-full py-6 flex items-center justify-between text-left"
+                                >
+                                    <span className="text-lg font-bold text-ink pr-4">{faq.q}</span>
+                                    <span className="text-accent text-xl font-bold shrink-0">
+                                        {openFaq === index ? '\u2212' : '+'}
+                                    </span>
+                                </button>
+                                {openFaq === index && (
+                                    <p className="text-ink-soft leading-relaxed pb-6 max-w-2xl">{faq.a}</p>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 8. FOOTER */}
+            <footer className="border-t border-ink/10 bg-cream py-12 px-6">
+                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
+                    <Link to="/" className="flex items-center gap-2">
+                        <span className="font-extrabold text-ink">Apex</span>
+                        <span className="font-extrabold text-ink italic">Desk</span>
+                        <span className="text-ink-soft font-normal">LLC</span>
                     </Link>
 
-                    <div className="flex flex-wrap gap-6 text-xs sm:text-sm text-slate-400">
-                        <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-                        <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                        <a href={STRIPE_PORTAL_URL} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Manage Subscription</a>
+                    <div className="flex flex-wrap gap-6 text-xs sm:text-sm text-ink-soft">
+                        <Link to="/terms" className="hover:text-ink transition-colors">Terms of Service</Link>
+                        <Link to="/privacy" className="hover:text-ink transition-colors">Privacy Policy</Link>
+                        <a href={STRIPE_PORTAL_URL} target="_blank" rel="noreferrer" className="hover:text-ink transition-colors">Manage Subscription</a>
                     </div>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-ink-soft/70">
                         © 2026 ApexDesk LLC. All rights reserved.
                     </p>
                 </div>
