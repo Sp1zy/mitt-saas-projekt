@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { STRIPE_PORTAL_URL } from '../constants.js';
 import DevPortfolioGrid from '../DevPortfolio';
+import { LeadDemoGenerator } from '../components/LeadDemoGenerator.jsx';
 
 
 export function LandingPage() {
@@ -47,6 +48,7 @@ export function LandingPage() {
                     </Link>
 
                     <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                        <a href="#lead-finder" className="hover:text-violet-400 transition-colors">Lead Finder</a>
                         <a href="#features" className="hover:text-violet-400 transition-colors">Features</a>
                         <a href="#how-it-works" className="hover:text-violet-400 transition-colors">How It Works</a>
                         <a href="#pricing" className="hover:text-violet-400 transition-colors">Pricing</a>
@@ -74,26 +76,26 @@ export function LandingPage() {
             <section className="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-400 text-xs font-semibold mb-8">
                     <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
-                    Senior Engineering Capacity • On Demand
+                    AI Lead Finder • Instant Website Generator
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-8 leading-[1.15]">
-                    Dedicated Senior Developers. <br className="hidden sm:inline" />
+                    Find Local Businesses <br className="hidden sm:inline" />
                     <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent">
-                        Zero Agency Markup.
+                        Without a Website. Instantly.
                     </span>
                 </h1>
 
                 <p className="text-slate-400 text-lg sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
-                    Get dedicated senior web design and full-stack development. Submit unlimited requests and receive continuous code updates every 48 hours.
+                    ApexDesk scans any city and niche for real businesses with no website (or just a Facebook/Instagram page), then uses AI to build a ready-to-sell demo site and outreach message for each one &mdash; in seconds.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
                     <a
-                        href="#pricing"
+                        href="#lead-finder"
                         className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-xl shadow-indigo-600/25 active:scale-95 text-center"
                     >
-                        Explore Plans & Sprints
+                        Try the Lead Finder
                     </a>
                     <a
                         href="https://calendly.com/strahlechristian/30min?month=2026-09"
@@ -131,6 +133,9 @@ export function LandingPage() {
                     </div>
                 </div>
             </section>
+
+            {/* 2.5. LEAD FINDER DEMO */}
+            <LeadDemoGenerator />
 
             {/* 3. VALUE PROPOSITIONS */}
             <section id="features" className="max-w-7xl mx-auto px-6 py-24 border-t border-slate-900">
