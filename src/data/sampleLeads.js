@@ -2,19 +2,57 @@
 // These ship with the app so the showcase works with ZERO API calls and
 // zero ongoing cost (no Google Places, no Anthropic/Claude usage at runtime).
 // Swap in real AI-generated output later if you want to refresh the examples.
+//
+// Design intent: clean, editorial local-business sites (off-white/warm
+// neutral or dark surfaces, serif headline + sans body, restrained single
+// accent color per trade, subtle borders) rather than generic bright
+// "AI SaaS template" gradients.
 
-function buildLandingHtml({ name, niche, tagline, city, phone, rating, ratingCount, accent, services, about }) {
-    const accentMap = {
-        emerald: { grad: 'from-emerald-600 to-teal-500', chip: 'bg-emerald-100 text-emerald-700', btn: 'bg-emerald-500 hover:bg-emerald-400', soft: 'bg-emerald-50' },
-        rose: { grad: 'from-rose-600 to-pink-500', chip: 'bg-rose-100 text-rose-700', btn: 'bg-rose-500 hover:bg-rose-400', soft: 'bg-rose-50' },
-        amber: { grad: 'from-amber-600 to-orange-500', chip: 'bg-amber-100 text-amber-700', btn: 'bg-amber-500 hover:bg-amber-400', soft: 'bg-amber-50' },
-        sky: { grad: 'from-sky-600 to-cyan-500', chip: 'bg-sky-100 text-sky-700', btn: 'bg-sky-500 hover:bg-sky-400', soft: 'bg-sky-50' },
-        violet: { grad: 'from-violet-600 to-fuchsia-500', chip: 'bg-violet-100 text-violet-700', btn: 'bg-violet-500 hover:bg-violet-400', soft: 'bg-violet-50' },
-    };
-    const c = accentMap[accent] || accentMap.sky;
-    const phoneHref = (phone || '').replace(/[^0-9+]/g, '');
+const ICONS = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5" stroke-linecap="round"/></svg>',
+    starFilled: '<svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2.5l2.9 6.17 6.8.63-5.13 4.6 1.52 6.7L12 17.9l-6.09 2.7 1.52-6.7-5.13-4.6 6.8-.63L12 2.5Z"/></svg>',
+    starOutline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5l2.9 6.17 6.8.63-5.13 4.6 1.52 6.7L12 17.9l-6.09 2.7 1.52-6.7-5.13-4.6 6.8-.63L12 2.5Z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>',
+};
+
+function starRow(rating, accent, mutedHex) {
     const full = Math.round(rating);
-    const stars = Array.from({ length: 5 }, (_, i) => (i < full ? '★' : '☆')).join('');
+    let out = '';
+    for (let i = 0; i < 5; i++) {
+        out += i < full
+            ? `<span class="text-[${accent}]">${ICONS.starFilled}</span>`
+            : `<span class="text-[${mutedHex}]">${ICONS.starOutline}</span>`;
+    }
+    return out;
+}
+
+function buildLandingHtml({
+    name,
+    niche,
+    tagline,
+    heroBody,
+    city,
+    address,
+    serviceArea,
+    phone,
+    rating,
+    ratingCount,
+    hours,
+    trustPoints,
+    services,
+    quoteNote,
+    initials,
+    surface, // 'light' | 'dark'
+    bg,
+    accent,
+}) {
+    const phoneHref = (phone || '').replace(/[^0-9+]/g, '');
+    const ink = surface === 'dark' ? '#F4F1EC' : '#211D18';
+    const muted = surface === 'dark' ? '#A7A9AF' : '#6B6358';
+    const card = surface === 'dark' ? '#1E2025' : '#FFFFFF';
+
+    const btnPrimary = `inline-flex items-center justify-center rounded-md bg-[${accent}] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition`;
+    const btnSecondary = `inline-flex items-center justify-center rounded-md border border-[${ink}]/15 px-5 py-2.5 text-sm font-semibold text-[${ink}] hover:bg-[${ink}]/5 transition`;
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -24,60 +62,120 @@ function buildLandingHtml({ name, niche, tagline, city, phone, rating, ratingCou
 <title>${name} | ${city}</title>
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="bg-[${bg}] text-[${ink}]" style="font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
 
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-10">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <span class="text-xl font-bold tracking-tight text-slate-900">${name}</span>
-      <a href="tel:${phoneHref}" class="hidden sm:inline-block ${c.btn} text-white px-5 py-2 rounded-full text-sm font-semibold transition">Call Now</a>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br ${c.grad} text-white">
-    <div class="max-w-6xl mx-auto px-6 py-24 text-center">
-      <span class="inline-block ${c.chip} text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-5">${niche}</span>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">${name}</h1>
-      <p class="mt-4 text-lg text-white/85">${tagline}</p>
-      <div class="mt-3 flex items-center justify-center gap-2 text-amber-200 text-sm">
-        <span>${stars}</span>
-        <span class="text-white/80">${rating.toFixed(1)} (${ratingCount} reviews)</span>
+  <header class="sticky top-0 z-10 border-b border-[${ink}]/10 bg-[${bg}]/95 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full border border-[${accent}]/40 bg-[${accent}]/10 flex items-center justify-center text-[13px] font-semibold text-[${accent}]" style="font-family: ui-serif, Georgia, serif;">${initials}</div>
+        <div class="leading-tight">
+          <p class="font-semibold text-[15px]">${name}</p>
+          <p class="text-xs text-[${muted}]">${niche} &middot; ${city}</p>
+        </div>
       </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href="tel:${phoneHref}" class="bg-white text-slate-900 px-6 py-3 rounded-full font-semibold hover:bg-slate-100 transition">Call ${phone}</a>
-        <a href="#contact" class="border border-white/50 px-6 py-3 rounded-full font-semibold hover:bg-white/10 transition">Get a Free Quote</a>
-      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-[${muted}]">
+        <a href="#services" class="hover:text-[${ink}] transition">Services</a>
+        <a href="#why-us" class="hover:text-[${ink}] transition">Why Us</a>
+        <a href="#contact" class="hover:text-[${ink}] transition">Contact</a>
+      </nav>
+      <a href="tel:${phoneHref}" class="${btnPrimary} text-xs sm:text-sm px-4 py-2">Call Now</a>
     </div>
   </header>
 
-  <section class="max-w-6xl mx-auto px-6 py-20">
-    <h2 class="text-3xl font-bold text-center text-slate-900">Why choose ${name}</h2>
-    <div class="mt-12 grid sm:grid-cols-3 gap-8">
-      ${services.map((s, i) => `
-      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
-        <div class="w-12 h-12 rounded-xl ${c.soft} flex items-center justify-center font-bold text-slate-900">${i + 1}</div>
-        <h3 class="mt-4 font-semibold text-lg">${s.title}</h3>
-        <p class="mt-2 text-slate-600 text-sm">${s.body}</p>
-      </div>`).join('')}
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-20 grid md:grid-cols-2 gap-12 md:gap-10 items-center">
+    <div>
+      <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[${accent}] mb-4">
+        ${ICONS.pin} Serving ${serviceArea}
+      </p>
+      <h1 class="text-3xl sm:text-4xl md:text-[2.5rem] leading-[1.15] font-semibold" style="font-family: ui-serif, Georgia, 'Times New Roman', serif;">${tagline}</h1>
+      <p class="mt-4 text-[15px] text-[${muted}] leading-relaxed max-w-md">${heroBody}</p>
+
+      <div class="mt-5 flex items-center gap-2 text-sm">
+        <span class="flex items-center gap-0.5">${starRow(rating, accent, muted)}</span>
+        <span class="font-semibold">${rating.toFixed(1)}</span>
+        <span class="text-[${muted}]">(${ratingCount} reviews)</span>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="tel:${phoneHref}" class="${btnPrimary}">Call ${phone}</a>
+        <a href="#contact" class="${btnSecondary}">Request a Quote</a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="rounded-2xl border border-[${ink}]/10 bg-[${accent}]/[0.06] p-10 md:p-14 flex flex-col items-center justify-center gap-4 min-h-[260px]">
+        <div class="w-20 h-20 rounded-full border-2 border-[${accent}]/40 flex items-center justify-center text-2xl font-semibold text-[${accent}]" style="font-family: ui-serif, Georgia, serif;">${initials}</div>
+        <p class="text-xs uppercase tracking-widest text-[${muted}]">${niche} &middot; ${city}</p>
+      </div>
+      <div class="absolute -bottom-5 left-6 bg-[${card}] rounded-xl shadow-md border border-[${ink}]/10 px-4 py-3 flex items-center gap-2">
+        <span class="text-[${accent}]">${ICONS.starFilled}</span>
+        <span class="font-semibold text-sm">${rating.toFixed(1)}</span>
+        <span class="text-xs text-[${muted}]">(${ratingCount})</span>
+      </div>
     </div>
   </section>
 
-  <section class="bg-white border-y border-slate-200">
-    <div class="max-w-4xl mx-auto px-6 py-16 text-center">
-      <h2 class="text-2xl font-bold text-slate-900">About ${name}</h2>
-      <p class="mt-4 text-slate-600 leading-relaxed">${about}</p>
+  <section id="services" class="py-16 md:py-20 border-t border-[${ink}]/10">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-2xl md:text-3xl font-semibold" style="font-family: ui-serif, Georgia, serif;">Our Services</h2>
+      <div class="mt-10 grid sm:grid-cols-2 ${services.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-6">
+        ${services.map((s, i) => `
+        <div class="rounded-xl border border-[${ink}]/10 bg-[${card}] p-6">
+          <div class="w-9 h-9 rounded-full bg-[${accent}]/10 flex items-center justify-center text-[${accent}] font-semibold text-sm">0${i + 1}</div>
+          <h3 class="mt-4 font-semibold text-[15px]">${s.title}</h3>
+          <p class="mt-2 text-sm text-[${muted}] leading-relaxed">${s.body}</p>
+        </div>`).join('')}
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="max-w-4xl mx-auto px-6 py-20 text-center">
-    <h2 class="text-3xl font-bold text-slate-900">Ready to get started?</h2>
-    <p class="mt-3 text-slate-600">Reach ${name} directly &mdash; based in ${city}.</p>
-    <div class="mt-6">
-      <a href="tel:${phoneHref}" class="inline-block ${c.btn} text-white px-8 py-4 rounded-full font-semibold text-lg transition">${phone}</a>
+  <section id="why-us" class="py-16 md:py-20 border-t border-[${ink}]/10">
+    <div class="mx-auto max-w-6xl px-6 grid md:grid-cols-[1.1fr_0.9fr] gap-12">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-semibold" style="font-family: ui-serif, Georgia, serif;">Why ${city.split(',')[0]} Chooses ${name}</h2>
+        <ul class="mt-6 space-y-4">
+          ${trustPoints.map((p) => `
+          <li class="flex items-start gap-3">
+            <span class="text-[${accent}] mt-0.5">${ICONS.check}</span>
+            <span class="text-sm text-[${muted}] leading-relaxed">${p}</span>
+          </li>`).join('')}
+        </ul>
+      </div>
+      <div class="rounded-xl border border-[${ink}]/10 bg-[${card}] p-6 space-y-5">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[${muted}] mb-1">Hours</p>
+          <p class="text-sm font-medium">${hours}</p>
+        </div>
+        <div class="h-px bg-[${ink}]/10"></div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[${muted}] mb-1">Service Area</p>
+          <p class="text-sm font-medium">${serviceArea}</p>
+        </div>
+        <div class="h-px bg-[${ink}]/10"></div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[${muted}] mb-1">Address</p>
+          <p class="text-sm font-medium">${address}</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer class="bg-slate-900 text-slate-400 text-center text-sm py-8">
-    <p>&copy; ${name}. Demo page &mdash; not an official website.</p>
+  <section id="contact" class="py-16 md:py-20 border-t border-[${ink}]/10 bg-[${accent}]/[0.05]">
+    <div class="mx-auto max-w-2xl px-6 text-center">
+      <h2 class="text-2xl md:text-3xl font-semibold" style="font-family: ui-serif, Georgia, serif;">Ready to get started?</h2>
+      <p class="mt-3 text-[15px] text-[${muted}] max-w-md mx-auto">${quoteNote}</p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="tel:${phoneHref}" class="${btnPrimary}">Call ${phone}</a>
+        <a href="#contact" class="${btnSecondary}">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-[${ink}]/10 py-8">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[${muted}]">
+      <p>&copy; ${name} &middot; ${address}</p>
+      <p>Demo preview &mdash; not an official website.</p>
+    </div>
   </footer>
 
 </body>
@@ -93,22 +191,35 @@ export const SAMPLE_LEADS = [
         rating: 4.8,
         ratingCount: 96,
         website: '',
-        pitch: "Hi Riverside Plumbing team, I noticed you don't have a website yet, just word of mouth and reviews around Austin. I put together a free sample page for you showing how customers could find and book you online in two taps. Given your 4.8-star reputation, a real site could turn a lot more of those late-night leak calls into booked jobs \u2014 want a quick look?",
+        pitch: "Hi Riverside Plumbing team, I couldn't find a website for your plumbing business in Austin, just reviews and word of mouth. I put together a free preview of what a real site could look like, so customers could call or request a quote in two taps. With your 4.8-star reputation, it could turn a lot more of those late-night leak calls into booked jobs \u2014 want a quick look?",
         html: buildLandingHtml({
             name: 'Riverside Plumbing Co.',
             niche: 'Plumbing',
-            tagline: 'Fast, Reliable Plumbing for South Austin',
+            tagline: 'Dependable plumbing repairs, same-day in most cases',
+            heroBody: 'Leaks, clogs, water heaters, and full repipes \u2014 handled by licensed, background-checked plumbers who show up on time and explain the price before any work starts.',
             city: 'Austin, TX',
+            address: '214 Barton Springs Rd, Austin, TX 78704',
+            serviceArea: 'South Austin, Round Rock & Kyle',
             phone: '(512) 555-0142',
             rating: 4.8,
             ratingCount: 96,
-            accent: 'sky',
-            services: [
-                { title: '24/7 Emergency Calls', body: 'Burst pipe at 2am? We pick up and show up, every time.' },
-                { title: 'Upfront Flat Pricing', body: 'No surprise invoices. You approve the price before we start.' },
-                { title: 'Licensed & Insured', body: 'Fully licensed Texas plumbers with 12+ years in Austin.' },
+            hours: 'Mon\u2013Fri 7am\u20136pm, Sat 8am\u20132pm &middot; 24/7 emergency calls',
+            trustPoints: [
+                'Licensed, bonded & insured Texas plumbers with 12+ years in Austin.',
+                'Flat, upfront pricing \u2014 you approve the cost before we start.',
+                'Same-day appointments for most repairs, including evenings.',
             ],
-            about: 'Riverside Plumbing Co. has served South Austin homeowners for over a decade, handling everything from clogged drains to full repipes with the same friendly, no-nonsense service.',
+            services: [
+                { title: 'Emergency Repairs', body: 'Burst pipes, major leaks, and no-hot-water calls answered day or night.' },
+                { title: 'Drain & Clog Clearing', body: 'Camera-inspected drain cleaning for kitchens, bathrooms, and main lines.' },
+                { title: 'Water Heater Service', body: 'Repair, tank flush, or full replacement \u2014 gas and electric units.' },
+                { title: 'Repipe & Fixture Install', body: 'Whole-home repipes, faucet and toilet installs, done to code.' },
+            ],
+            quoteNote: 'Tell us what\u2019s going on and we\u2019ll get back to you with a straight answer \u2014 no pressure, no hard sell.',
+            initials: 'RP',
+            surface: 'light',
+            bg: '#F8F7F3',
+            accent: '#2F5377',
         }),
     },
     {
@@ -119,22 +230,34 @@ export const SAMPLE_LEADS = [
         rating: 4.9,
         ratingCount: 61,
         website: 'facebook.com/sweetmagnoliamarfa',
-        pitch: "Hey Sweet Magnolia team, your Facebook page is full of amazing photos but there's no actual website for people to find your hours or order a custom cake. I built a free sample landing page that would let visitors see today's menu and call you directly, no social login needed. With your 4.9-star rating in Marfa, this could be an easy way to pick up more out-of-towners and custom orders \u2014 happy to share it.",
+        pitch: "Hey Sweet Magnolia team, your Facebook page is full of great photos but there's no actual website for people to check hours or order a custom cake. I put together a free preview that shows today's menu and a direct call button, no social login needed. With your 4.9-star rating in Marfa, this could be an easy way to pick up more out-of-towners and custom orders \u2014 happy to share it.",
         html: buildLandingHtml({
             name: 'Sweet Magnolia Bakery',
             niche: 'Bakery',
-            tagline: 'Fresh-Baked Pies, Bread & Custom Cakes Daily',
+            tagline: 'Fresh bread and custom cakes, baked every morning',
+            heroBody: 'A family-run bakery in the heart of Marfa \u2014 sourdough, kolaches, and cakes made to order, using local West Texas ingredients whenever we can.',
             city: 'Marfa, TX',
+            address: '118 N Highland Ave, Marfa, TX 79843',
+            serviceArea: 'Marfa & Presidio County',
             phone: '(432) 555-0118',
             rating: 4.9,
             ratingCount: 61,
-            accent: 'rose',
-            services: [
-                { title: 'Daily Fresh Bakes', body: 'Bread, pastries, and pies baked fresh every morning.' },
-                { title: 'Custom Cake Orders', body: 'Birthdays, weddings, and everything in between.' },
-                { title: 'Local Ingredients', body: 'Sourced from West Texas farms whenever we can.' },
+            hours: 'Tue\u2013Sat 7am\u20133pm &middot; Closed Sun\u2013Mon',
+            trustPoints: [
+                'Everything baked fresh daily \u2014 nothing frozen, nothing shipped in.',
+                'Custom cake orders for birthdays, weddings, and local events.',
+                'Family-owned and run in Marfa for over a decade.',
             ],
-            about: 'Sweet Magnolia Bakery is a family-run bakery in the heart of Marfa, known locally for sourdough, kolaches, and cakes made to order for every occasion.',
+            services: [
+                { title: 'Daily Fresh Bakes', body: 'Sourdough, kolaches, and pastries baked fresh starting at 5am.' },
+                { title: 'Custom Cakes', body: 'Order ahead for birthdays, weddings, and special occasions.' },
+                { title: 'Coffee & Pastry Bar', body: 'Locally roasted coffee paired with a rotating pastry case.' },
+            ],
+            quoteNote: 'Planning an order for a wedding, party, or event? Give us a call and we\u2019ll talk through flavors and timing.',
+            initials: 'SM',
+            surface: 'light',
+            bg: '#FBF3E7',
+            accent: '#AB4F2E',
         }),
     },
     {
@@ -145,22 +268,35 @@ export const SAMPLE_LEADS = [
         rating: 4.6,
         ratingCount: 212,
         website: '',
-        pitch: "Hi Elite Auto Repair, I came across your shop in Tulsa and noticed you're relying only on your Google listing, no dedicated website. I put together a free demo page with your hours, services, and a tap-to-call button, built to turn more searchers into booked appointments. With over 200 reviews at 4.6 stars you clearly have the trust already \u2014 want me to send the link over?",
+        pitch: "Hi Elite Auto Repair, I came across your shop in Tulsa and noticed you're relying only on your Google listing, no dedicated website. I put together a free preview with your hours, services, and a tap-to-call button, built to turn more searchers into booked appointments. With over 200 reviews at 4.6 stars, a real site could help convert a lot of that traffic \u2014 want me to send the link over?",
         html: buildLandingHtml({
             name: 'Elite Auto Repair',
             niche: 'Auto Repair',
-            tagline: 'Honest, Fast Auto Repair You Can Trust',
+            tagline: 'Honest diagnostics, straightforward repairs',
+            heroBody: 'ASE-certified technicians who explain what\u2019s actually wrong, give you a real price, and get your car back to you the same day whenever we can.',
             city: 'Tulsa, OK',
+            address: '4420 S Yale Ave, Tulsa, OK 74135',
+            serviceArea: 'Tulsa & Broken Arrow',
             phone: '(918) 555-0199',
             rating: 4.6,
             ratingCount: 212,
-            accent: 'amber',
-            services: [
-                { title: 'Same-Day Service', body: 'Most repairs completed the same day you drop off.' },
-                { title: 'Free Diagnostics', body: 'No-obligation inspection before any work begins.' },
-                { title: 'ASE Certified Techs', body: 'Certified mechanics working on every vehicle.' },
+            hours: 'Mon\u2013Fri 7:30am\u20136pm, Sat 8am\u20131pm',
+            trustPoints: [
+                '18 years serving Tulsa drivers with transparent, written estimates.',
+                'ASE-certified technicians on every vehicle, every repair.',
+                'Free drop-off diagnostics \u2014 no charge if you decide not to proceed.',
             ],
-            about: 'Elite Auto Repair has kept Tulsa drivers on the road for 18 years, offering everything from oil changes to full engine diagnostics with transparent pricing.',
+            services: [
+                { title: 'Diagnostics & Check Engine', body: 'Computer diagnostics with a plain-English explanation of the issue.' },
+                { title: 'Brakes & Suspension', body: 'Pads, rotors, struts, and alignments backed by a 12-month warranty.' },
+                { title: 'Oil Changes & Maintenance', body: 'Scheduled maintenance to keep your warranty and your car intact.' },
+                { title: 'Engine & Transmission', body: 'Major repairs and rebuilds for both domestic and import vehicles.' },
+            ],
+            quoteNote: 'Drop in or call ahead \u2014 we\u2019ll get your vehicle looked at and give you a straight answer same day.',
+            initials: 'EA',
+            surface: 'dark',
+            bg: '#17181C',
+            accent: '#E0953F',
         }),
     },
     {
@@ -171,22 +307,34 @@ export const SAMPLE_LEADS = [
         rating: 4.7,
         ratingCount: 84,
         website: 'instagram.com/bloomandco_chs',
-        pitch: "Hi Bloom & Co., your Instagram arrangements are gorgeous but there's no website where customers can see pricing or place a same-day order. I built a free sample site for you with a photo gallery and a simple call-to-order button, designed to capture Charleston shoppers searching \"florist near me.\" Would you like to see the demo before deciding if it's worth doing for real?",
+        pitch: "Hi Bloom & Co., your Instagram arrangements are gorgeous but there's no website where customers can see pricing or place a same-day order. I put together a free preview with a simple order-by-call button, built to catch Charleston shoppers searching \"florist near me.\" Would you like to see it before deciding if it's worth doing for real?",
         html: buildLandingHtml({
             name: 'Bloom & Co. Flowers',
             niche: 'Florist',
-            tagline: 'Same-Day Flowers & Custom Arrangements',
+            tagline: 'Same-day flowers, arranged by hand in Charleston',
+            heroBody: 'Seasonal, locally-sourced arrangements for everyday moments and major celebrations \u2014 from a single bouquet to a full wedding order.',
             city: 'Charleston, SC',
+            address: '77 Broad St, Charleston, SC 29401',
+            serviceArea: 'Downtown Charleston & surrounding islands',
             phone: '(843) 555-0164',
             rating: 4.7,
             ratingCount: 84,
-            accent: 'violet',
-            services: [
-                { title: 'Same-Day Delivery', body: 'Order by 2pm for delivery anywhere in Charleston.' },
-                { title: 'Weddings & Events', body: 'Custom arrangements for your big day, any size.' },
-                { title: 'Subscription Bouquets', body: 'Fresh flowers delivered weekly or monthly.' },
+            hours: 'Mon\u2013Sat 9am\u20135:30pm &middot; Closed Sunday',
+            trustPoints: [
+                'Same-day delivery across Charleston when ordered by 2pm.',
+                'Seasonal, locally-sourced flowers \u2014 arranged by hand, same day.',
+                'Trusted for weddings and events across the Lowcountry.',
             ],
-            about: 'Bloom & Co. Flowers is a boutique Charleston florist specializing in seasonal, locally-sourced arrangements for everyday moments and major celebrations alike.',
+            services: [
+                { title: 'Same-Day Delivery', body: 'Order by 2pm for delivery anywhere in the Charleston area.' },
+                { title: 'Weddings & Events', body: 'Custom arrangements and on-site setup for events of any size.' },
+                { title: 'Subscription Bouquets', body: 'Fresh flowers delivered to your door weekly or monthly.' },
+            ],
+            quoteNote: 'Need something for today or planning months ahead? Call us and we\u2019ll walk you through what\u2019s in season.',
+            initials: 'BC',
+            surface: 'light',
+            bg: '#FBF5F3',
+            accent: '#A15060',
         }),
     },
     {
@@ -197,22 +345,34 @@ export const SAMPLE_LEADS = [
         rating: 4.5,
         ratingCount: 143,
         website: '',
-        pitch: "Hi Summit Landscaping, I noticed Boise homeowners can find you on Google but there's no website to show off your project photos or get a quote online. I put together a free demo landing page with a before/after gallery and a simple quote request button. With 143 reviews at 4.5 stars you've already earned the trust \u2014 a real site could help convert a lot more of that search traffic into booked jobs.",
+        pitch: "Hi Summit Landscaping, I noticed Boise homeowners can find you on Google but there's no website to show project photos or request a quote online. I put together a free preview with a service breakdown and a simple quote-request button. With 143 reviews at 4.5 stars you've already earned the trust \u2014 a real site could turn a lot more of that search traffic into booked jobs.",
         html: buildLandingHtml({
             name: 'Summit Landscaping',
             niche: 'Landscaping',
-            tagline: 'Full-Service Landscape Design & Maintenance',
+            tagline: 'Yards built for Idaho winters, not just summer photos',
+            heroBody: 'Full-service design, install, and seasonal maintenance from a crew that\u2019s worked Boise properties for over a decade \u2014 no subcontractors, no surprises.',
             city: 'Boise, ID',
+            address: '900 W Main St, Boise, ID 83702',
+            serviceArea: 'Boise, Meridian & Eagle',
             phone: '(208) 555-0127',
             rating: 4.5,
             ratingCount: 143,
-            accent: 'emerald',
-            services: [
-                { title: 'Design & Install', body: 'Full yard transformations from concept to finished install.' },
-                { title: 'Seasonal Maintenance', body: 'Mowing, pruning, and cleanup on a schedule that fits you.' },
-                { title: 'Free On-Site Quotes', body: 'We walk your property and quote on the spot, no pressure.' },
+            hours: 'Mon\u2013Fri 7am\u20135pm, Sat by appointment',
+            trustPoints: [
+                'Over a decade transforming yards across the Boise area.',
+                'Free on-site quotes \u2014 we walk the property with you, no pressure.',
+                'Designs built to hold up through Idaho winters, not just look good in photos.',
             ],
-            about: 'Summit Landscaping has transformed yards across the Boise area for over a decade, combining practical maintenance with design work that actually holds up through Idaho winters.',
+            services: [
+                { title: 'Design & Install', body: 'Full yard transformations from initial concept to finished install.' },
+                { title: 'Seasonal Maintenance', body: 'Mowing, pruning, and cleanup on a schedule built around your yard.' },
+                { title: 'Irrigation & Drainage', body: 'Sprinkler systems and drainage work to protect your investment.' },
+            ],
+            quoteNote: 'Send us a few details about your property and we\u2019ll set up a free on-site walkthrough.',
+            initials: 'SL',
+            surface: 'light',
+            bg: '#F6F5EE',
+            accent: '#3F6B3F',
         }),
     },
 ];
