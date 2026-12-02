@@ -3,9 +3,21 @@ import { Link } from 'react-router';
 import { LeadDemoGenerator } from '../components/LeadDemoGenerator.jsx';
 import { Modal } from '../components/Modal.jsx';
 
-// Set this once you have a real Stripe Payment Link / Checkout session URL.
-// Until then, every pricing CTA falls back to a waitlist email capture modal.
-const STRIPE_CHECKOUT_URL = import.meta.env.VITE_STRIPE_CHECKOUT_URL || '';
+// Set these once you have real Stripe Payment Link / Checkout URLs.
+// Each plan checks its own env var first, then falls back to a shared
+// generic URL, then falls back to the waitlist email-capture modal.
+const PLAN_CHECKOUT_ENV_KEYS = {
+    Starter: 'VITE_STRIPE_CHECKOUT_URL_STARTER',
+    Pro: 'VITE_STRIPE_CHECKOUT_URL_PRO',
+    'Done-with-you': 'VITE_STRIPE_CHECKOUT_URL_DONE_WITH_YOU',
+};
+const GENERIC_CHECKOUT_URL = import.meta.env.VITE_STRIPE_CHECKOUT_URL || '';
+
+function checkoutUrlForPlan(planName) {
+    const envKey = PLAN_CHECKOUT_ENV_KEYS[planName];
+    const specificUrl = envKey ? import.meta.env[envKey] : '';
+    return specificUrl || GENERIC_CHECKOUT_URL || '';
+}
 
 const STEPS = [
     {
@@ -42,7 +54,7 @@ const PLANS = [
         price: '$97',
         terms: 'setup + first month, then $29/month',
         limit: 'Up to 100 shops a month',
-        features: ['The full system, set up for you', 'Finds, builds and writes every month', 'Cancel the monthly anytime'],
+        features: ['Instant access, with a guided setup walkthrough', 'Finds, builds and writes every month', 'Cancel the monthly anytime'],
         cta: 'Start with Starter',
         featured: false,
     },
@@ -51,7 +63,7 @@ const PLANS = [
         price: '$197',
         terms: 'setup + first month, then $59/month',
         limit: 'Up to 500 shops a month',
-        features: ['The full system, set up for you', 'Five times the shops of Starter', 'Cancel the monthly anytime'],
+        features: ['Instant access, with a guided setup walkthrough', 'Five times the shops of Starter', 'Cancel the monthly anytime'],
         cta: 'Go Pro',
         featured: true,
     },
@@ -60,7 +72,7 @@ const PLANS = [
         price: '$397',
         terms: 'setup + first month, then $99/month',
         limit: 'No shop limit',
-        features: ['The full system, set up for you', 'We help you close your first sales', 'Cancel the monthly anytime'],
+        features: ['Hands-on setup with our team, not just a walkthrough', 'We help you close your first sales', 'Cancel the monthly anytime'],
         cta: 'Go Done-with-you',
         featured: false,
     },
@@ -81,7 +93,7 @@ const FAQS = [
     },
     {
         q: 'Can I cancel?',
-        a: 'Yes. The monthly charge can be cancelled anytime, no questions asked.',
+        a: 'Yes \u2014 cancel the monthly charge anytime by emailing support@getapexdesk.com, no questions asked. Your access continues until the end of the billing period you already paid for. The one-time setup fee is non-refundable once your system has been configured.',
     },
 ];
 
@@ -264,13 +276,8 @@ export function RentFunnelPage() {
                 </div>
             </section>
 
-            {/* SAMPLE RUN / SHOWCASE */}
-            <section id="examples">
-                <LeadDemoGenerator />
-            </section>
-
             {/* SAMPLE RUN VS FULL SYSTEM */}
-            <section className="bg-panel-black py-24 px-6">
+            <section className="bg-panel-black pt-24 pb-16 px-6">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-12">
                         Your sample run and your own system
@@ -292,8 +299,17 @@ export function RentFunnelPage() {
                             </div>
                         ))}
                     </div>
+                    <p className="text-white/50 text-sm mt-10">
+                        Browse all 5 sample shops right below &mdash; click a shop on the left,
+                        then flip between the live site, the outreach message, and the raw HTML.
+                    </p>
                 </div>
             </section>
+
+            {/* SAMPLE RUN / SHOWCASE */}
+            <div id="examples">
+                <LeadDemoGenerator />
+            </div>
 
             {/* PRICING */}
             <section id="pricing" className="bg-panel-black py-24 px-6 border-t border-white/10">
@@ -338,9 +354,9 @@ export function RentFunnelPage() {
                                             ))}
                                         </ul>
                                     </div>
-                                    {STRIPE_CHECKOUT_URL ? (
+                                    {checkoutUrlForPlan(plan.name) ? (
                                         <a
-                                            href={STRIPE_CHECKOUT_URL}
+                                            href={checkoutUrlForPlan(plan.name)}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={`font-semibold px-6 py-3 rounded-full transition-all shrink-0 ${
