@@ -179,14 +179,18 @@ export function RentFunnelPage() {
     return (
         <div className="min-h-screen bg-cream text-ink font-display antialiased">
             {/* Minimal top bar */}
-            <header className="border-b border-ink/10 bg-cream">
+            <header className="border-b border-ink/10 sticky top-0 bg-cream/90 backdrop-blur-md z-50">
                 <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
                     <Link to="/" className="flex items-center gap-2">
                         <span className="font-extrabold text-lg tracking-tight text-ink">Apex</span>
                         <span className="font-extrabold text-lg tracking-tight text-ink italic">Desk</span>
                     </Link>
-                    <a href="#examples" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                        Run it free
+                    <nav className="hidden sm:flex items-center gap-6 text-sm font-semibold text-ink-soft">
+                        <a href="#examples" className="hover:text-ink transition-colors">Run It Free</a>
+                        <a href="#pricing" className="hover:text-ink transition-colors">Pricing</a>
+                    </nav>
+                    <a href="#pricing" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                        Get the full system
                     </a>
                 </div>
             </header>

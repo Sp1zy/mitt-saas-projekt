@@ -2,59 +2,71 @@ import { Link } from 'react-router';
 
 export function PrivacyPage() {
     return (
-        <div className="min-h-screen w-full bg-slate-950 text-slate-100 font-sans antialiased selection:bg-violet-500 selection:text-white">
-            {/* Navigation Header */}
-            <header className="border-b border-slate-800 sticky top-0 bg-slate-950/80 backdrop-blur-md z-50">
-                <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-indigo-500/25">
-                            A
-                        </div>
-                        <span className="font-extrabold text-2xl tracking-tight text-white">ApexDesk</span>
+        <div className="min-h-screen w-full bg-cream text-ink font-display antialiased">
+            <header className="border-b border-ink/10 sticky top-0 bg-cream/90 backdrop-blur-md z-50">
+                <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+                    <Link to="/" className="flex items-center gap-2">
+                        <span className="font-extrabold text-lg tracking-tight text-ink">Apex</span>
+                        <span className="font-extrabold text-lg tracking-tight text-ink italic">Desk</span>
                     </Link>
-                    <Link
-                        to="/"
-                        className="border border-slate-700 hover:border-slate-500 text-slate-200 text-sm font-semibold px-4 py-2 rounded-xl transition-all"
-                    >
-                        ← Back to Home
+                    <Link to="/" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                        &larr; Back to Home
                     </Link>
                 </div>
             </header>
 
-            {/* Main Content Container */}
-            <main className="max-w-4xl mx-auto px-6 py-16">
-                <div className="mb-10 pb-6 border-b border-slate-800">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-violet-400">Data & Security</span>
-                    <h1 className="text-4xl font-black text-white mt-2 mb-3">Privacy Policy</h1>
-                    <p className="text-slate-400 text-sm">Last updated: August 2026</p>
+            <main className="max-w-3xl mx-auto px-6 py-16">
+                <div className="mb-10 pb-6 border-b border-ink/15">
+                    <span className="text-xs font-bold uppercase tracking-widest text-accent">Data & Security</span>
+                    <h1 className="text-4xl font-extrabold text-ink mt-2 mb-3">Privacy Policy</h1>
+                    <p className="text-ink-soft text-sm">Last updated: December 2026</p>
                 </div>
 
-                <div className="space-y-8 text-slate-300 text-sm leading-relaxed">
+                <div className="space-y-8 text-ink-soft text-sm leading-relaxed">
                     <section>
-                        <h2 className="text-lg font-bold text-white mb-3">1. Information We Collect</h2>
-                        <p className="text-slate-400">
-                            We collect basic account information necessary to process your subscription and deliver services, including your name, business email, contact details, and technical project requirements.
+                        <h2 className="text-lg font-bold text-ink mb-3">1. Information We Collect</h2>
+                        <p>
+                            We collect the basic information needed to run the system on your
+                            behalf: your contact email, your target location and niche, and
+                            billing details for paid plans. We also process public business
+                            listings data (name, address, phone, rating) used to build the shop
+                            pages and messages.
                         </p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-white mb-3">2. Payment Processing</h2>
-                        <p className="text-slate-400">
-                            Payment information (credit cards, billing details) is directly handled and stored by payment provider Stripe. ApexDesk never stores full payment credentials or financial records on internal servers.
+                        <h2 className="text-lg font-bold text-ink mb-3">2. Payment Processing</h2>
+                        <p>
+                            Payment information (cards, billing details) is directly handled and
+                            stored by our payment provider. ApexDesk never stores full payment
+                            credentials on its own servers.
                         </p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-white mb-3">3. How We Use Your Data</h2>
-                        <p className="text-slate-400">
-                            Your information is exclusively used to deliver requested development services, process payment transactions, maintain account authentication, and communicate project updates. We never sell, rent, or trade client information to third parties.
+                        <h2 className="text-lg font-bold text-ink mb-3">3. How We Use Your Data</h2>
+                        <p>
+                            Your information is used exclusively to run the system for you,
+                            process payments, and communicate about your plan. We never sell,
+                            rent, or trade your information to third parties.
                         </p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-white mb-3">4. Security & Confidentiality</h2>
-                        <p className="text-slate-400">
-                            We maintain strict administrative and electronic safeguards to protect your repositories, code assets, and proprietary information. Non-Disclosure Agreements (NDAs) apply to all active subscription clients.
+                        <h2 className="text-lg font-bold text-ink mb-3">4. Shop & Business Data</h2>
+                        <p>
+                            The shop names, addresses, phone numbers, and ratings used to build
+                            pages and messages come from public map listings. We do not collect
+                            or store any private information about the shop owners beyond what
+                            is already publicly listed.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-lg font-bold text-ink mb-3">5. Security</h2>
+                        <p>
+                            We maintain reasonable administrative and technical safeguards to
+                            protect the information you share with us.
                         </p>
                     </section>
                 </div>
