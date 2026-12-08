@@ -3,6 +3,23 @@
 Read this before changing anything. It describes what exists today, how it
 fits together, and the rough edges you will run into.
 
+## Current state (December 2026)
+
+Much of this guide describes the September 2026 agency site (auth, dashboard),
+which was removed. Routes today:
+
+| Path | Page | What it is |
+| --- | --- | --- |
+| `/` | `pages/StudioPage.jsx` | ApexDesk web studio: hero, Our work grid, services, process, quote form (opens a mailto), FAQ |
+| `/work` | `pages/WorkPage.jsx` | Case studies, one `<article id={project.id}>` each, so `/work#arkiv` deep-links |
+| `/rent` | `pages/RentFunnelPage.jsx` | "Claude, pay my rent" lead-finder funnel (was `/` before) |
+| `/terms`, `/privacy` | legal pages | Text still describes the lead-finder service |
+
+- `src/data/work.js`: `WORK` case studies + `STUDIO_EMAIL`. Screenshots in `public/work/<id>.jpg` (1440x900). Add a project = add an object + an image.
+- `src/components/StudioChrome.jsx`: `ApexMark` logo (same drawing as `public/favicon.svg`), `StudioHeader`, `StudioFooter`.
+- `src/components/BrowserFrame.jsx`: screenshot in a browser-window frame.
+- `src/components/useScrollToHash.js`: scrolls to `#anchor` (or top) on route change; react-router doesn't.
+
 ## What this is
 
 A single-page marketing site for "ApexDesk", a productized dev-agency

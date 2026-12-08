@@ -33,6 +33,11 @@
     --color-accent-soft: #f7cabf;
 }
 
+html {
+    /* Keep #anchor targets clear of the 64px sticky header. */
+    scroll-padding-top: 5rem;
+}
+
 body {
     font-family: var(--font-display);
 }

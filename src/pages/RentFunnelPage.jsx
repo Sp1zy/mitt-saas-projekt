@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { LeadDemoGenerator } from '../components/LeadDemoGenerator.jsx';
 import { Modal } from '../components/Modal.jsx';
+import { useScrollToHash } from '../components/useScrollToHash.js';
 
 // Set these once you have real Stripe Payment Link / Checkout URLs.
 // Each plan checks its own env var first, then falls back to a shared
@@ -182,6 +183,7 @@ export function RentFunnelPage() {
     const [waitlistOpen, setWaitlistOpen] = useState(false);
     const [waitlistPlan, setWaitlistPlan] = useState('');
     const [openFaq, setOpenFaq] = useState(null);
+    useScrollToHash();
 
     function openWaitlist(planName) {
         setWaitlistPlan(planName);
