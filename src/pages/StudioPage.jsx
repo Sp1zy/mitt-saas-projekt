@@ -150,7 +150,7 @@ export function StudioPage() {
             {/* HERO */}
             <section className="relative overflow-hidden">
                 {/* The logo mark, large and faint, behind the hero text. */}
-                <ApexMark className="pointer-events-none absolute -right-24 -top-10 w-[34rem] h-[34rem] text-ink/[0.05] hidden md:block" />
+                <ApexMark className="pointer-events-none absolute -right-24 -top-10 w-[34rem] h-[34rem] text-ink opacity-[0.06] hidden md:block" />
                 <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-20">
                     <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-6">Next generation workflows</p>
                     <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.05] mb-8 max-w-4xl">
@@ -161,26 +161,13 @@ export function StudioPage() {
                         tools for businesses. A clear price before we start, steady progress you can
                         see, and you own everything we make.
                     </p>
-                    <div className="flex flex-wrap items-center gap-6 mb-16">
+                    <div className="flex flex-wrap items-center gap-6">
                         <Link to="/#contact" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                             Get a quote
                         </Link>
                         <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
                             See our work
                         </Link>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-start">
-                        {['dot-and-dapper', 'munamii-cakery', 'northwind-intranet'].map((id, i) => (
-                            <Link
-                                key={id}
-                                to={`/work#${id}`}
-                                className={`block ${i === 1 ? 'sm:mt-10' : ''} ${i > 0 ? 'hidden sm:block' : ''}`}
-                                aria-label={`${byId[id].name} case study`}
-                            >
-                                <BrowserFrame src={workImage(byId[id])} alt={`${byId[id].name} website`} url={byId[id].live} eager />
-                            </Link>
-                        ))}
                     </div>
                 </div>
             </section>
