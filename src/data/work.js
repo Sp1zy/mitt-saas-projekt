@@ -6,7 +6,7 @@
 //   'Studio product'  something we build and sell to many businesses
 //   'Concept build'   a full working site made for a business type, used in pitches
 
-export const STUDIO_EMAIL = 'support@getapexdesk.com';
+export const STUDIO_EMAIL = 'contact@getapexdesk.com';
 
 export const WORK = [
     {

@@ -95,7 +95,7 @@ const FAQS = [
     },
     {
         q: 'Can I cancel?',
-        a: 'Yes \u2014 cancel the monthly charge anytime by emailing support@getapexdesk.com, no questions asked. Your access continues until the end of the billing period you already paid for. The one-time setup fee is non-refundable once your system has been configured.',
+        a: 'Yes \u2014 cancel the monthly charge anytime by emailing contact@getapexdesk.com, no questions asked. Your access continues until the end of the billing period you already paid for. The one-time setup fee is non-refundable once your system has been configured.',
     },
 ];
 
@@ -429,8 +429,8 @@ export function RentFunnelPage() {
                     </div>
                     <p className="text-white/40 text-sm">
                         A question first?{' '}
-                        <a href="mailto:support@getapexdesk.com" className="underline hover:text-white/70">
-                            support@getapexdesk.com
+                        <a href="mailto:contact@getapexdesk.com" className="underline hover:text-white/70">
+                            contact@getapexdesk.com
                         </a>
                     </p>
                 </div>
@@ -443,7 +443,7 @@ export function RentFunnelPage() {
                     <div className="flex items-center gap-6">
                         <Link to="/terms" className="hover:text-ink transition-colors">Terms</Link>
                         <Link to="/privacy" className="hover:text-ink transition-colors">Privacy</Link>
-                        <a href="mailto:support@getapexdesk.com" className="hover:text-ink transition-colors">support@getapexdesk.com</a>
+                        <a href="mailto:contact@getapexdesk.com" className="hover:text-ink transition-colors">contact@getapexdesk.com</a>
                     </div>
                 </div>
             </footer>
