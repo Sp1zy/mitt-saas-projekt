@@ -74,7 +74,7 @@ export function LeadDemoGenerator({ compact = false }) {
                 {!compact && (
                     <div className="mb-12">
                         <p className="text-accent text-xs font-bold uppercase tracking-widest mb-4">Sample Run</p>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold text-cream">
+                        <h2 className="text-3xl sm:text-4xl font-extrabold text-ink">
                             5 real shops, instantly given a website
                         </h2>
                         <p className="text-white/50 text-sm sm:text-base max-w-2xl mt-4 leading-relaxed">
@@ -102,7 +102,7 @@ export function LeadDemoGenerator({ compact = false }) {
                                         : 'bg-white/[0.03] border-white/10 hover:border-white/25'
                                 }`}
                             >
-                                <p className="font-bold text-cream text-sm mb-1">{lead.name}</p>
+                                <p className="font-bold text-ink text-sm mb-1">{lead.name}</p>
                                 <p className="text-xs text-white/40 mb-1">{lead.address}</p>
                                 {lead.phone && (
                                     <p className="text-xs text-white/40 mb-1">{lead.phone}</p>
@@ -163,7 +163,7 @@ export function LeadDemoGenerator({ compact = false }) {
                                     </div>
                                     <button
                                         onClick={() => handleCopy(selectedLead.pitch, 'pitch')}
-                                        className="bg-accent hover:bg-accent-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
+                                        className="bg-accent hover:bg-accent-dark text-on-accent text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
                                     >
                                         {copied === 'pitch' ? 'Copied!' : 'Copy Message'}
                                     </button>
@@ -178,7 +178,7 @@ export function LeadDemoGenerator({ compact = false }) {
                                     <div className="flex flex-wrap gap-3">
                                         <button
                                             onClick={() => handleCopy(selectedLead.html, 'code')}
-                                            className="bg-accent hover:bg-accent-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
+                                            className="bg-accent hover:bg-accent-dark text-on-accent text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
                                         >
                                             {copied === 'code' ? 'Copied!' : 'Copy Code'}
                                         </button>
@@ -205,7 +205,7 @@ function TabButton({ active, onClick, children }) {
             type="button"
             onClick={onClick}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                active ? 'bg-accent text-white' : 'text-white/40 hover:text-white/70'
+                active ? 'bg-accent text-on-accent' : 'text-white/40 hover:text-white/70'
             }`}
         >
             {children}

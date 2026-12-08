@@ -20,9 +20,9 @@ export function WorkPage() {
             <StudioHeader />
 
             <section className="max-w-6xl mx-auto px-6 pt-20 pb-12">
-                <p className="text-accent text-xs font-bold uppercase tracking-widest mb-5">Our work</p>
-                <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl">
-                    Projects we have designed and built<span className="text-accent">.</span>
+                <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-5">Our work</p>
+                <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl">
+                    Projects we have designed and built.
                 </h1>
                 <p className="text-ink-soft text-lg max-w-2xl leading-relaxed">
                     Every project below is live. Open it, click around, book a time or build a cake.
@@ -65,14 +65,14 @@ export function WorkPage() {
                                 {project.kind} <span className="text-ink/30">/</span>{' '}
                                 <span className="text-muted">{project.category} &middot; {project.year}</span>
                             </p>
-                            <h2 id={`${project.id}-title`} className="text-3xl font-extrabold text-ink mb-4">{project.name}</h2>
+                            <h2 id={`${project.id}-title`} className="text-3xl font-bold text-ink mb-4">{project.name}</h2>
                             <p className="text-ink-soft leading-relaxed mb-6">{project.summary}</p>
 
                             <h3 className="text-xs font-bold uppercase tracking-widest text-ink mb-3">What we built</h3>
                             <ul className="space-y-2 mb-6">
                                 {project.built.map((item) => (
                                     <li key={item} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
-                                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                                        <span className="mt-1.5 w-2.5 h-2.5 rounded-full border-2 border-accent shrink-0" aria-hidden="true" />
                                         {item}
                                     </li>
                                 ))}
@@ -91,7 +91,7 @@ export function WorkPage() {
                                     href={project.live}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-ink hover:bg-accent text-cream font-bold text-sm px-5 py-2.5 rounded-full transition-colors"
+                                    className="inline-flex items-center gap-2 bg-ink hover:bg-accent-dark text-on-accent font-bold text-sm px-5 py-2.5 rounded-full transition-colors"
                                 >
                                     Visit live site <ExternalArrow />
                                 </a>
@@ -111,12 +111,12 @@ export function WorkPage() {
 
             <section className="bg-panel-black py-20 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-5xl font-extrabold text-cream mb-8">Have a project like these?</h2>
+                    <h2 className="text-3xl sm:text-5xl font-bold text-ink mb-8">Have a project like these?</h2>
                     <div className="flex flex-wrap items-center gap-6">
-                        <Link to="/#contact" className="bg-accent hover:bg-accent-dark text-white font-bold px-7 py-4 rounded-full transition-all">
+                        <Link to="/#contact" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                             Get a quote
                         </Link>
-                        <Link to="/#services" className="text-sm font-bold text-cream border-b-2 border-accent pb-0.5">
+                        <Link to="/#services" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
                             What we do
                         </Link>
                     </div>

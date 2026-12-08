@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { StudioLogo } from '../components/StudioChrome.jsx';
 import { LeadDemoGenerator } from '../components/LeadDemoGenerator.jsx';
 import { Modal } from '../components/Modal.jsx';
 import { useScrollToHash } from '../components/useScrollToHash.js';
@@ -170,7 +171,7 @@ function WaitlistModal({ isOpen, onClose, planName }) {
                         placeholder="you@email.com"
                         className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all"
                     />
-                    <button type="submit" className="w-full mt-5 bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3 rounded-full transition-all">
+                    <button type="submit" className="w-full mt-5 bg-accent hover:bg-accent-dark text-on-accent font-semibold px-6 py-3 rounded-full transition-all">
                         Notify Me
                     </button>
                 </form>
@@ -195,10 +196,7 @@ export function RentFunnelPage() {
             {/* Minimal top bar */}
             <header className="border-b border-ink/10 sticky top-0 bg-cream/90 backdrop-blur-md z-50">
                 <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-2">
-                        <span className="font-extrabold text-lg tracking-tight text-ink">Apex</span>
-                        <span className="font-extrabold text-lg tracking-tight text-ink italic">Desk</span>
-                    </Link>
+                    <StudioLogo />
                     <nav className="hidden sm:flex items-center gap-6 text-sm font-semibold text-ink-soft">
                         <a href="#examples" className="hover:text-ink transition-colors">Run It Free</a>
                         <a href="#pricing" className="hover:text-ink transition-colors">Pricing</a>
@@ -223,7 +221,7 @@ export function RentFunnelPage() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-6 mb-16">
-                    <a href="#examples" className="bg-accent hover:bg-accent-dark text-white font-bold px-7 py-4 rounded-full transition-all">
+                    <a href="#examples" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                         Run it free
                     </a>
                     <a href="#pricing" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
@@ -241,7 +239,7 @@ export function RentFunnelPage() {
             {/* THE REAL PROBLEM */}
             <section className="bg-panel-dark py-24 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-5xl font-extrabold text-cream leading-tight mb-8">
+                    <h2 className="text-3xl sm:text-5xl font-extrabold text-ink leading-tight mb-8">
                         The websites are the easy part. The real problem: who buys them?
                     </h2>
                     <p className="text-white/50 text-lg leading-relaxed max-w-2xl">
@@ -281,13 +279,13 @@ export function RentFunnelPage() {
             {/* SAMPLE RUN VS FULL SYSTEM */}
             <section className="bg-panel-black pt-24 pb-16 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-12">
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">
                         Your sample run and your own system
                     </h2>
                     <div className="border-t border-white/15">
                         {COMPARE_ROWS.map((row) => (
                             <div key={row.label} className="py-8 border-b border-white/15">
-                                <h3 className="text-lg font-bold text-cream mb-4">{row.label}</h3>
+                                <h3 className="text-lg font-bold text-ink mb-4">{row.label}</h3>
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <div>
                                         <p className="text-xs font-semibold text-white/40 mb-1">Sample run</p>
@@ -295,7 +293,7 @@ export function RentFunnelPage() {
                                     </div>
                                     <div>
                                         <p className="text-xs font-semibold text-accent mb-1">Full system</p>
-                                        <p className="text-cream">{row.full}</p>
+                                        <p className="text-ink">{row.full}</p>
                                     </div>
                                 </div>
                             </div>
@@ -316,7 +314,7 @@ export function RentFunnelPage() {
             {/* PRICING */}
             <section id="pricing" className="bg-panel-black py-24 px-6 border-t border-white/10">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-3">
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-3">
                         Get the full system
                     </h2>
                     <p className="text-white/50 mb-10 max-w-xl">
@@ -324,7 +322,7 @@ export function RentFunnelPage() {
                     </p>
 
                     <div className="border-l-2 border-accent/60 pl-6 mb-14">
-                        <p className="font-bold text-cream mb-1">No promise</p>
+                        <p className="font-bold text-ink mb-1">No promise</p>
                         <p className="text-white/50 text-sm leading-relaxed max-w-xl">
                             We do not promise sales, replies or income. The system does the
                             finding, the building and the writing. Closing the sale is yours.
@@ -340,16 +338,16 @@ export function RentFunnelPage() {
                                 <div className="flex flex-wrap items-start justify-between gap-6">
                                     <div>
                                         <div className="flex items-center gap-3 mb-2">
-                                            <p className="text-cream font-bold text-lg">{plan.name}</p>
+                                            <p className="text-ink font-bold text-lg">{plan.name}</p>
                                             {plan.featured && (
                                                 <span className="text-accent text-[11px] font-bold uppercase tracking-wider">Most chosen</span>
                                             )}
                                         </div>
                                         <p className="mb-1">
-                                            <span className="text-3xl font-extrabold text-cream">{plan.price}</span>
+                                            <span className="text-3xl font-extrabold text-ink">{plan.price}</span>
                                             <span className="text-white/50 text-sm ml-2">{plan.terms}</span>
                                         </p>
-                                        <p className="font-bold text-cream text-sm mb-3">{plan.limit}</p>
+                                        <p className="font-bold text-ink text-sm mb-3">{plan.limit}</p>
                                         <ul className="space-y-1">
                                             {plan.features.map((f) => (
                                                 <li key={f} className="text-white/50 text-sm">{f}</li>
@@ -363,8 +361,8 @@ export function RentFunnelPage() {
                                             rel="noopener noreferrer"
                                             className={`font-semibold px-6 py-3 rounded-full transition-all shrink-0 ${
                                                 plan.featured
-                                                    ? 'bg-accent hover:bg-accent-dark text-white'
-                                                    : 'border border-white/25 hover:border-white/50 text-cream'
+                                                    ? 'bg-accent hover:bg-accent-dark text-on-accent'
+                                                    : 'border border-white/25 hover:border-white/50 text-ink'
                                             }`}
                                         >
                                             {plan.cta}
@@ -374,8 +372,8 @@ export function RentFunnelPage() {
                                             onClick={() => openWaitlist(plan.name)}
                                             className={`font-semibold px-6 py-3 rounded-full transition-all shrink-0 ${
                                                 plan.featured
-                                                    ? 'bg-accent hover:bg-accent-dark text-white'
-                                                    : 'border border-white/25 hover:border-white/50 text-cream'
+                                                    ? 'bg-accent hover:bg-accent-dark text-on-accent'
+                                                    : 'border border-white/25 hover:border-white/50 text-ink'
                                             }`}
                                         >
                                             {plan.cta}
@@ -418,14 +416,14 @@ export function RentFunnelPage() {
             {/* FINAL CTA */}
             <section className="bg-panel-black py-24 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-4xl sm:text-5xl font-extrabold text-cream mb-10">
+                    <h2 className="text-4xl sm:text-5xl font-extrabold text-ink mb-10">
                         Would you press start?
                     </h2>
                     <div className="flex flex-wrap items-center gap-6 mb-8">
-                        <a href="#examples" className="bg-accent hover:bg-accent-dark text-white font-bold px-7 py-4 rounded-full transition-all">
+                        <a href="#examples" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                             Run it free
                         </a>
-                        <a href="#pricing" className="text-sm font-bold text-cream border-b-2 border-accent pb-0.5">
+                        <a href="#pricing" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
                             Get the full system
                         </a>
                     </div>

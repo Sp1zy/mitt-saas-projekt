@@ -16,7 +16,8 @@ which was removed. Routes today:
 | `/terms`, `/privacy` | legal pages | Text still describes the lead-finder service |
 
 - `src/data/work.js`: `WORK` case studies + `STUDIO_EMAIL`. Screenshots in `public/work/<id>.jpg` (1440x900). Add a project = add an object + an image.
-- `src/components/StudioChrome.jsx`: `ApexMark` logo (same drawing as `public/favicon.svg`), `StudioHeader`, `StudioFooter`.
+- `src/components/StudioChrome.jsx`: `ApexMark` (SVG trace of the logo in `public/brand/apexdesk-logo.png`, same drawing as `public/favicon.svg`), `StudioLogo` (used on every page), `StudioHeader`, `StudioFooter`.
+- Theme: dark brand colours from the logo + Lexend, set as tokens in `src/index.css`. Old token names kept (`cream` = background, `ink` = text, `accent` = white, `on-accent` = text on white buttons).
 - `src/components/BrowserFrame.jsx`: screenshot in a browser-window frame.
 - `src/components/useScrollToHash.js`: scrolls to `#anchor` (or top) on route change; react-router doesn't.
 

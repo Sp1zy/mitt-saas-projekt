@@ -1,16 +1,14 @@
 import { Link } from 'react-router';
+import { StudioLogo } from '../components/StudioChrome.jsx';
 
 export function TermsPage() {
     return (
         <div className="min-h-screen w-full bg-cream text-ink font-display antialiased">
             <header className="border-b border-ink/10 sticky top-0 bg-cream/90 backdrop-blur-md z-50">
                 <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-2">
-                        <span className="font-extrabold text-lg tracking-tight text-ink">Apex</span>
-                        <span className="font-extrabold text-lg tracking-tight text-ink italic">Desk</span>
-                    </Link>
+                    <StudioLogo />
                     <Link to="/" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                        &larr; Back to Home
+                        &larr; Back to home
                     </Link>
                 </div>
             </header>

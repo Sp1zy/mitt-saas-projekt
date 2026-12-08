@@ -14,23 +14,27 @@
         }
     }
 
-    /* "Claude, pay my rent" editorial theme: warm cream + near-black panels + coral-red accent. */
-    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    /* ApexDesk brand, taken from the logo: white mark on deep blue-black, Lexend.
+       Names are kept from the old light theme so every page follows:
+       "cream" = page background, "ink" = main text, "panel-*" = darker/lighter bands,
+       "accent" = white highlight, "on-accent" = text on a white button. */
+    --font-display: "Lexend", ui-sans-serif, system-ui, sans-serif;
 
-    --color-cream: #f3ede3;
-    --color-cream-soft: #ece4d7;
-    --color-ink: #19171b;
-    --color-ink-soft: #4d4a44;
-    --color-muted: #78736a;
+    --color-cream: #071214;
+    --color-cream-soft: #0e1d20;
+    --color-ink: #f2f6f6;
+    --color-ink-soft: #a3b1b3;
+    --color-muted: #6f8082;
 
-    --color-panel-dark: #343240;
-    --color-panel-dark-soft: #403e4d;
-    --color-panel-black: #121014;
-    --color-panel-black-soft: #1c191f;
+    --color-panel-dark: #0b181b;
+    --color-panel-dark-soft: #122427;
+    --color-panel-black: #040b0d;
+    --color-panel-black-soft: #0b1618;
 
-    --color-accent: #ef4f39;
-    --color-accent-dark: #d93f2b;
-    --color-accent-soft: #f7cabf;
+    --color-accent: #ffffff;
+    --color-accent-dark: #d5dfe0;
+    --color-accent-soft: #ffffff;
+    --color-on-accent: #071214;
 }
 
 html {
@@ -40,4 +44,6 @@ html {
 
 body {
     font-family: var(--font-display);
+    background: var(--color-cream);
+    color-scheme: dark;
 }

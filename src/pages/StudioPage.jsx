@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { StudioHeader, StudioFooter } from '../components/StudioChrome.jsx';
+import { ApexMark, StudioHeader, StudioFooter } from '../components/StudioChrome.jsx';
 import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { useScrollToHash } from '../components/useScrollToHash.js';
 import { WORK, STUDIO_EMAIL, workImage } from '../data/work.js';
@@ -126,7 +126,7 @@ function QuoteForm() {
                     className={inputClass}
                 />
             </div>
-            <button type="submit" className="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-full transition-all">
+            <button type="submit" className="w-full bg-accent hover:bg-accent-dark text-on-accent font-bold py-3 rounded-full transition-all">
                 Send quote request
             </button>
             <p className="text-[11px] text-center text-white/40" aria-live="polite">
@@ -148,36 +148,40 @@ export function StudioPage() {
             <StudioHeader />
 
             {/* HERO */}
-            <section className="max-w-6xl mx-auto px-6 pt-20 pb-20">
-                <p className="text-accent text-xs font-bold uppercase tracking-widest mb-5">Web studio</p>
-                <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-ink leading-[1.05] mb-8 max-w-4xl">
-                    We build websites and apps that bring in business<span className="text-accent">.</span>
-                </h1>
-                <p className="text-ink-soft text-lg sm:text-xl max-w-2xl leading-relaxed mb-10">
-                    ApexDesk designs and builds sites, booking systems, online ordering and custom
-                    tools for businesses. A clear price before we start, steady progress you can
-                    see, and you own everything we make.
-                </p>
-                <div className="flex flex-wrap items-center gap-6 mb-16">
-                    <Link to="/#contact" className="bg-accent hover:bg-accent-dark text-white font-bold px-7 py-4 rounded-full transition-all">
-                        Get a quote
-                    </Link>
-                    <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                        See our work
-                    </Link>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-start">
-                    {['dot-and-dapper', 'munamii-cakery', 'northwind-intranet'].map((id, i) => (
-                        <Link
-                            key={id}
-                            to={`/work#${id}`}
-                            className={`block ${i === 1 ? 'sm:mt-10' : ''} ${i > 0 ? 'hidden sm:block' : ''}`}
-                            aria-label={`${byId[id].name} case study`}
-                        >
-                            <BrowserFrame src={workImage(byId[id])} alt={`${byId[id].name} website`} url={byId[id].live} eager />
+            <section className="relative overflow-hidden">
+                {/* The logo mark, large and faint, behind the hero text. */}
+                <ApexMark className="pointer-events-none absolute -right-24 -top-10 w-[34rem] h-[34rem] text-ink/[0.05] hidden md:block" />
+                <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-20">
+                    <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-6">Next generation workflows</p>
+                    <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.05] mb-8 max-w-4xl">
+                        We build websites and apps that bring in business.
+                    </h1>
+                    <p className="text-ink-soft text-lg sm:text-xl font-light max-w-2xl leading-relaxed mb-10">
+                        ApexDesk designs and builds sites, booking systems, online ordering and custom
+                        tools for businesses. A clear price before we start, steady progress you can
+                        see, and you own everything we make.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-6 mb-16">
+                        <Link to="/#contact" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
+                            Get a quote
                         </Link>
-                    ))}
+                        <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                            See our work
+                        </Link>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-start">
+                        {['dot-and-dapper', 'munamii-cakery', 'northwind-intranet'].map((id, i) => (
+                            <Link
+                                key={id}
+                                to={`/work#${id}`}
+                                className={`block ${i === 1 ? 'sm:mt-10' : ''} ${i > 0 ? 'hidden sm:block' : ''}`}
+                                aria-label={`${byId[id].name} case study`}
+                            >
+                                <BrowserFrame src={workImage(byId[id])} alt={`${byId[id].name} website`} url={byId[id].live} eager />
+                            </Link>
+                        ))}
+                    </div>
                 </div>
             </section>
 
@@ -186,12 +190,12 @@ export function StudioPage() {
                 <div className="max-w-6xl mx-auto md:px-6">
                     <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
                         <div>
-                            <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Our work</p>
-                            <h2 className="text-3xl sm:text-4xl font-extrabold text-cream max-w-xl">
+                            <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">Our work</p>
+                            <h2 className="text-3xl sm:text-4xl font-bold text-ink max-w-xl">
                                 Real, working projects you can open and try
                             </h2>
                         </div>
-                        <Link to="/work" className="text-sm font-bold text-cream border-b-2 border-accent pb-0.5">
+                        <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
                             All case studies
                         </Link>
                     </div>
@@ -208,7 +212,7 @@ export function StudioPage() {
                                 <p className="mt-5 text-[11px] font-bold uppercase tracking-wider text-accent">
                                     {project.kind} <span className="text-white/30">/</span> <span className="text-white/50">{project.category}</span>
                                 </p>
-                                <h3 className="mt-1.5 text-xl font-bold text-cream group-hover:text-accent-soft transition-colors">{project.name}</h3>
+                                <h3 className="mt-1.5 text-xl font-bold text-ink group-hover:text-ink-soft transition-colors">{project.name}</h3>
                                 <p className="mt-1 text-white/50 text-sm leading-relaxed">{project.tagline}</p>
                             </Link>
                         ))}
@@ -219,14 +223,14 @@ export function StudioPage() {
             {/* SERVICES */}
             <section id="services" className="bg-cream py-24 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">What we do</p>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">
+                    <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">What we do</p>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-12">
                         From a one-page site to a full booking system
                     </h2>
                     <div className="border-t border-ink/15">
                         {SERVICES.map((s) => (
                             <div key={s.n} className="py-8 border-b border-ink/15 flex gap-6 items-start">
-                                <span className="text-3xl sm:text-4xl font-extrabold text-accent leading-none shrink-0 w-12">{s.n}</span>
+                                <span className="text-3xl sm:text-4xl font-bold text-accent leading-none shrink-0 w-12">{s.n}</span>
                                 <div>
                                     <h3 className="text-xl font-bold text-ink mb-2">{s.title}</h3>
                                     <p className="text-ink-soft leading-relaxed mb-3">{s.body}</p>
@@ -243,14 +247,14 @@ export function StudioPage() {
             {/* PROCESS */}
             <section id="process" className="bg-panel-dark py-24 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">How we work</p>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-12">Simple from first message to launch</h2>
+                    <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">How we work</p>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-12">Simple from first message to launch</h2>
                     <div className="border-t border-white/15">
                         {PROCESS.map((s) => (
                             <div key={s.n} className="py-8 border-b border-white/15 flex gap-6 items-start">
-                                <span className="text-4xl sm:text-5xl font-extrabold text-accent leading-none shrink-0 w-10">{s.n}</span>
+                                <span className="text-4xl sm:text-5xl font-bold text-accent leading-none shrink-0 w-10">{s.n}</span>
                                 <div>
-                                    <h3 className="text-xl font-bold text-cream mb-2">{s.title}</h3>
+                                    <h3 className="text-xl font-bold text-ink mb-2">{s.title}</h3>
                                     <p className="text-white/50 leading-relaxed">{s.body}</p>
                                 </div>
                             </div>
@@ -263,20 +267,20 @@ export function StudioPage() {
             <section id="contact" className="bg-panel-black py-24 px-6">
                 <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                     <div>
-                        <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">Get a quote</p>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold text-cream mb-4">Tell us about your project</h2>
+                        <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">Get a quote</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-4">Tell us about your project</h2>
                         <p className="text-white/50 mb-8 leading-relaxed">
                             A few lines is enough. We will come back with questions and a price, with
                             no obligation to go ahead.
                         </p>
                         <div className="mb-10">
                             <span className="text-xs text-white/40 block mb-1">Or email us directly</span>
-                            <a href={`mailto:${STUDIO_EMAIL}`} className="text-cream font-semibold hover:text-accent transition-colors">
+                            <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink font-semibold hover:text-accent transition-colors">
                                 {STUDIO_EMAIL}
                             </a>
                         </div>
                         <div className="border-l-2 border-accent/60 pl-6">
-                            <p className="font-bold text-cream mb-3">What happens next?</p>
+                            <p className="font-bold text-ink mb-3">What happens next?</p>
                             <ol className="space-y-2 text-sm text-white/50">
                                 <li>1. We read your message and look at your current site, if you have one.</li>
                                 <li>2. We reply with questions and a fixed quote.</li>
@@ -291,7 +295,7 @@ export function StudioPage() {
             {/* FAQ */}
             <section id="faq" className="bg-cream py-24 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">Questions</h2>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-12">Questions</h2>
                     <div className="border-t border-ink/15">
                         {FAQS.map((faq, index) => (
                             <div key={faq.q} className="border-b border-ink/15">
