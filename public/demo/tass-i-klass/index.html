@@ -5,76 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tass i Klass | Malmö</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; }
+  .serif { font-family: Fraunces, Georgia, serif; }
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  .img-zoom img { transition: transform .8s ease; } .img-zoom:hover img { transform: scale(1.06); }
+</style>
 </head>
-<body class="bg-[#F7F5FA] text-[#201C17]" style="font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+<body class="bg-[#F7F5FA] text-[#1d1a16] antialiased">
 
-  <header class="sticky top-0 z-10 border-b border-[#201C17]/10 bg-[#F7F5FA]/95 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <span class="font-semibold tracking-tight text-[15px]">Tass i Klass</span>
-      <a href="tel:0735980217" class="inline-flex items-center justify-center rounded-md bg-[#6B4E9B] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition">Ring oss</a>
+  <div class="text-center text-[11px] tracking-wide py-1.5 text-white/90" style="background:#6B4E9B">Förslag från ApexDesk &middot; inte en officiell hemsida</div>
+
+  <header id="top" class="absolute inset-x-0 top-7 z-20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between text-white">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full grid place-items-center serif text-lg font-semibold bg-white/15 backdrop-blur border border-white/30">TI</span>
+        <span class="font-semibold tracking-tight">Tass i Klass</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-white/85">
+        <a href="#tjanster" class="hover:text-white">Tjänster</a><a href="#om" class="hover:text-white">Om oss</a><a href="#hitta" class="hover:text-white">Hitta hit</a>
+        <a href="tel:0735980217" class="rounded-full bg-white text-[#1d1a16] px-5 py-2 font-semibold hover:bg-white/90">Ring oss</a>
+      </nav>
     </div>
   </header>
 
-  <section class="max-w-5xl mx-auto px-6 py-16 md:py-20 grid md:grid-cols-5 gap-10 items-start">
-    <div class="md:col-span-3">
-      <p class="text-xs font-semibold uppercase tracking-wide text-[#6B4E9B] mb-4">Hundsalong &middot; Malmö</p>
-      <h1 class="text-3xl sm:text-4xl font-semibold leading-tight" style="font-family: ui-serif, Georgia, serif;">Hundsalong i Malmö med tusentals nöjda kunder.</h1>
-      <p class="mt-4 text-[15px] text-[#5D564C] leading-relaxed max-w-md">Egen sida som samlar behandlingar, bilder och bokning – och leder vidare till Bokadirekt.</p>
-      <div class="flex items-center gap-1 mt-3"><svg class="w-4 h-4 inline" style="color:#6B4E9B" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.64 11.545.763 7.41l6.09-.885L10 1l3.146 5.525 6.09.885-4.876 4.136 1.518 6.545z"/></svg><svg class="w-4 h-4 inline" style="color:#6B4E9B" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.64 11.545.763 7.41l6.09-.885L10 1l3.146 5.525 6.09.885-4.876 4.136 1.518 6.545z"/></svg><svg class="w-4 h-4 inline" style="color:#6B4E9B" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.64 11.545.763 7.41l6.09-.885L10 1l3.146 5.525 6.09.885-4.876 4.136 1.518 6.545z"/></svg><svg class="w-4 h-4 inline" style="color:#6B4E9B" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.64 11.545.763 7.41l6.09-.885L10 1l3.146 5.525 6.09.885-4.876 4.136 1.518 6.545z"/></svg><svg class="w-4 h-4 inline" style="color:#6B4E9B" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.64 11.545.763 7.41l6.09-.885L10 1l3.146 5.525 6.09.885-4.876 4.136 1.518 6.545z"/></svg><span class="ml-2 text-[#5D564C] font-medium text-sm">4.8 (23 omdömen på Google)</span></div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="tel:0735980217" class="inline-flex items-center justify-center rounded-md bg-[#6B4E9B] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition">Ring 073-598 02 17</a>
-        <a href="#contact" class="inline-flex items-center justify-center rounded-md border border-[#201C17]/15 px-5 py-2.5 text-sm font-semibold hover:bg-[#201C17]/5 transition">Hitta hit</a>
-      </div>
-    </div>
-    <div class="md:col-span-2">
-      <div class="relative rounded-xl border border-[#201C17]/10 bg-white p-8 flex items-center justify-center aspect-square">
-        <span class="text-5xl font-semibold" style="font-family: ui-serif, Georgia, serif; color:#6B4E9B;">TI</span>
-        <div class="absolute -bottom-3 -right-3 rounded-full px-3 py-1 text-xs font-semibold text-white" style="background-color:#6B4E9B;">&#9733; 4.8</div>
+  <section class="relative min-h-[88vh] flex items-end overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1600&q=70&auto=format&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover scale-105">
+    <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.1) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)"></div>
+    <div class="relative max-w-6xl mx-auto px-6 pb-20 pt-40 w-full text-white">
+      <p class="reveal text-xs font-semibold uppercase tracking-[.2em] text-white/80 mb-5">Hundsalong &middot; Malmö</p>
+      <h1 class="reveal serif text-4xl sm:text-6xl font-semibold leading-[1.05] max-w-3xl">Hundsalong i Malmö med tusentals nöjda kunder.</h1>
+      <p class="reveal mt-6 text-lg text-white/85 max-w-xl leading-relaxed">Egen sida som samlar behandlingar, bilder och bokning – och leder vidare till Bokadirekt.</p>
+      <div class="reveal mt-6 inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur border border-white/30 px-4 py-2 text-sm"><span class="text-amber-300">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="font-semibold">4,8</span><span class="text-white/75">&middot; 23 omdömen på Google</span></div>
+      <div class="reveal mt-9 flex flex-wrap gap-3">
+        <a href="tel:0735980217" class="rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg hover:brightness-110 transition" style="background:#6B4E9B">Ring 073-598 02 17</a>
+        <a href="#hitta" class="rounded-full px-7 py-3.5 text-sm font-semibold bg-white/10 backdrop-blur border border-white/40 hover:bg-white/20 transition">Hitta hit</a>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-[#201C17]/10 py-16">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl font-semibold mb-10" style="font-family: ui-serif, Georgia, serif;">Det här gör vi</h2>
-      <div class="grid sm:grid-cols-3 gap-6">
-        <div class="rounded-xl border border-[#201C17]/10 bg-white p-6"><h3 class="font-semibold text-[15px]">Trimning & klippning</h3><p class="mt-2 text-sm text-[#5D564C]">Efter ras och önskemål.</p></div>
-<div class="rounded-xl border border-[#201C17]/10 bg-white p-6"><h3 class="font-semibold text-[15px]">Bad & pälsvård</h3><p class="mt-2 text-sm text-[#5D564C]">Bad, föning och genomborstning.</p></div>
-<div class="rounded-xl border border-[#201C17]/10 bg-white p-6"><h3 class="font-semibold text-[15px]">Boka tid</h3><p class="mt-2 text-sm text-[#5D564C]">Direktlänk till Bokadirekt.</p></div>
+  <section class="relative -mt-10 z-10">
+    <div class="max-w-6xl mx-auto px-6 grid sm:grid-cols-3 gap-4">
+      <div class="reveal rounded-2xl bg-white shadow-lg p-6 border border-black/5"><span class="block w-8 h-1 rounded-full mb-4" style="background:#6B4E9B"></span><p class="font-medium text-[15px]">4,8 i betyg på Google</p></div>
+<div class="reveal rounded-2xl bg-white shadow-lg p-6 border border-black/5"><span class="block w-8 h-1 rounded-full mb-4" style="background:#6B4E9B"></span><p class="font-medium text-[15px]">Mycket högt betyg på Bokadirekt</p></div>
+<div class="reveal rounded-2xl bg-white shadow-lg p-6 border border-black/5"><span class="block w-8 h-1 rounded-full mb-4" style="background:#6B4E9B"></span><p class="font-medium text-[15px]">Köpenhamnsvägen, Malmö</p></div>
+    </div>
+  </section>
+
+  <section id="tjanster" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="reveal text-xs font-semibold uppercase tracking-[.2em] mb-3" style="color:#6B4E9B">Det här gör vi</p>
+      <h2 class="reveal serif text-3xl sm:text-4xl font-semibold mb-12">Tjänster</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal group rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition border border-black/5"><div class="img-zoom aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div><div class="p-7"><h3 class="serif text-xl font-semibold">Trimning & klippning</h3><p class="mt-2 text-sm text-[#5d564c] leading-relaxed">Efter ras och önskemål.</p></div></div>
+<div class="reveal group rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition border border-black/5"><div class="img-zoom aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div><div class="p-7"><h3 class="serif text-xl font-semibold">Bad & pälsvård</h3><p class="mt-2 text-sm text-[#5d564c] leading-relaxed">Bad, föning och genomborstning.</p></div></div>
+<div class="reveal group rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition border border-black/5"><div class="img-zoom aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div><div class="p-7"><h3 class="serif text-xl font-semibold">Boka tid</h3><p class="mt-2 text-sm text-[#5d564c] leading-relaxed">Direktlänk till Bokadirekt.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-[#201C17]/10 py-16">
-    <div class="max-w-5xl mx-auto px-6 grid sm:grid-cols-2 gap-10">
+  <section id="om" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
+      <div class="reveal img-zoom rounded-3xl overflow-hidden aspect-[4/5] shadow-xl"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1600&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div>
       <div>
-        <h2 class="text-2xl font-semibold mb-4" style="font-family: ui-serif, Georgia, serif;">Därför Tass i Klass</h2>
-        <ul class="space-y-3 text-sm text-[#5D564C]">
-          <li class="flex gap-2"><span style="color:#6B4E9B;">&#10003;</span>4,8 i betyg på Google</li>
-<li class="flex gap-2"><span style="color:#6B4E9B;">&#10003;</span>Mycket högt betyg på Bokadirekt</li>
-<li class="flex gap-2"><span style="color:#6B4E9B;">&#10003;</span>Köpenhamnsvägen, Malmö</li>
-        </ul>
-      </div>
-      <div class="rounded-xl border border-[#201C17]/10 bg-white p-6">
-        <h3 class="font-semibold text-[15px] mb-3">Besök oss</h3>
-        <p class="text-sm text-[#5D564C]">Köpenhamnsvägen 49, 217 71 Malmö</p>
-        <p class="text-sm text-[#5D564C] mt-2">Öppettider: hör av dig via <a class="font-medium" style="color:#6B4E9B;" href="tel:0735980217">073-598 02 17</a></p>
+        <p class="reveal text-xs font-semibold uppercase tracking-[.2em] mb-3" style="color:#6B4E9B">Om oss</p>
+        <h2 class="reveal serif text-3xl sm:text-4xl font-semibold mb-6">Därför Tass i Klass</h2>
+        <p class="reveal text-[#5d564c] leading-relaxed mb-8">Egen sida som samlar behandlingar, bilder och bokning – och leder vidare till Bokadirekt.</p>
+        <ul class="space-y-4"><li class="reveal flex gap-3 items-start"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full grid place-items-center text-white text-xs" style="background:#6B4E9B">&#10003;</span><span>4,8 i betyg på Google</span></li>
+<li class="reveal flex gap-3 items-start"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full grid place-items-center text-white text-xs" style="background:#6B4E9B">&#10003;</span><span>Mycket högt betyg på Bokadirekt</span></li>
+<li class="reveal flex gap-3 items-start"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full grid place-items-center text-white text-xs" style="background:#6B4E9B">&#10003;</span><span>Köpenhamnsvägen, Malmö</span></li></ul>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="border-t border-[#201C17]/10 py-16" style="background-color:#6B4E9B0D;">
-    <div class="max-w-2xl mx-auto px-6 text-center">
-      <h2 class="text-2xl font-semibold mb-3" style="font-family: ui-serif, Georgia, serif;">Välkommen in!</h2>
-      <p class="text-[#5D564C] mb-6">Det här är ett gratis förslag på hur en riktig hemsida för Tass i Klass skulle kunna se ut.</p>
-      <a href="tel:0735980217" class="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition" style="background-color:#6B4E9B;">073-598 02 17</a>
+  <section class="py-6">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="reveal img-zoom rounded-2xl overflow-hidden aspect-square"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div>
+<div class="reveal img-zoom rounded-2xl overflow-hidden aspect-square"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div>
+<div class="reveal img-zoom rounded-2xl overflow-hidden aspect-square"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=70&auto=format&fit=crop" alt="" class="w-full h-full object-cover"></div>
     </div>
   </section>
 
-  <footer class="border-t border-[#201C17]/10 py-8">
-    <p class="text-center text-xs text-[#5D564C]">&copy; Tass i Klass. Förslag gjort av ApexDesk &mdash; inte en officiell hemsida.</p>
+  <section id="hitta" class="py-24">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-8 items-stretch">
+      <div class="reveal md:col-span-2 rounded-3xl p-10 text-white flex flex-col justify-between" style="background:#6B4E9B">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-white/70 mb-3">Hitta hit</p>
+          <h2 class="serif text-3xl font-semibold mb-6">Välkommen in!</h2>
+          <p class="text-white/85 leading-relaxed">Köpenhamnsvägen 49, 217 71 Malmö</p>
+        </div>
+        <a href="tel:0735980217" class="mt-10 inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#1d1a16] hover:bg-white/90">073-598 02 17</a>
+      </div>
+      <div class="reveal md:col-span-3 rounded-3xl overflow-hidden min-h-[340px] shadow-lg border border-black/5">
+        <iframe title="Karta" class="w-full h-full min-h-[340px]" loading="lazy" src="https://www.google.com/maps?q=K%C3%B6penhamnsv%C3%A4gen%2049%2C%20217%2071%20Malm%C3%B6&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-black/10 py-10 pb-28 md:pb-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#5d564c]">
+      <span class="serif text-base text-[#1d1a16]">Tass i Klass</span>
+      <span>&copy; Tass i Klass. Förslag gjort av ApexDesk &mdash; inte en officiell hemsida.</span>
+    </div>
   </footer>
 
+  <a href="tel:0735980217" class="md:hidden fixed bottom-4 inset-x-4 z-30 rounded-full py-4 text-center text-white font-semibold shadow-2xl" style="background:#6B4E9B">Ring 073-598 02 17</a>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+</script>
 </body>
 </html>
