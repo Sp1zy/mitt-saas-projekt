@@ -38,11 +38,12 @@ export function ApexMark({ className = 'w-8 h-8' }) {
     );
 }
 
-export function StudioLogo({ tagline = false }) {
+// compact: on phones only the mark shows (the home header needs the room for the chapter pill).
+export function StudioLogo({ tagline = false, compact = false }) {
     return (
-        <Link to="/" className="flex items-center gap-2.5 text-ink" aria-label="ApexDesk home">
+        <Link to="/" className="flex items-center gap-2.5 text-ink shrink-0" aria-label="ApexDesk home">
             <ApexMark />
-            <span className="flex flex-col leading-none">
+            <span className={`flex-col leading-none ${compact ? 'hidden sm:flex' : 'flex'}`}>
                 <span className="font-bold text-lg tracking-[0.06em]">APEXDESK</span>
                 {tagline && <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-ink-soft">NEXT GENERATION WORKFLOWS</span>}
             </span>
@@ -57,17 +58,42 @@ const NAV = [
     { to: '/#contact', label: 'Contact' },
 ];
 
-export function StudioHeader() {
+// On the home page the header is part of the scroll story. Pass `chapter` (label of the
+// chapter in view) and `chapterNo` ("02") to show the small chapter pill, like the CV's
+// "cv: intro", and `scrolled` (transparent at the very top, blurred band once the page
+// moves). Other pages pass nothing and keep the plain blurred band.
+export function StudioHeader({ chapter, chapterNo, scrolled = true }) {
+    const story = chapter !== undefined;
     return (
-        <header className="border-b border-ink/10 sticky top-0 bg-cream/90 backdrop-blur-md z-50">
-            <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-                <StudioLogo />
+        <header
+            className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
+                scrolled ? 'bg-cream/80 backdrop-blur-md border-ink/10' : 'bg-transparent border-transparent'
+            }`}
+        >
+            <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+                    <StudioLogo compact={story} />
+                    {story && (
+                        <span
+                            className="flex items-center gap-2 h-8 rounded-full border border-ink/15 bg-ink/[0.04] pl-2.5 pr-3 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap"
+                            aria-hidden="true"
+                        >
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" />
+                            <span key={chapter} className="flex gap-1.5 animate-pill-in">
+                                {chapterNo && <span className="text-muted">{chapterNo} /</span>}
+                                <span className="text-ink">{chapter}</span>
+                            </span>
+                        </span>
+                    )}
+                </div>
                 <nav className="flex items-center gap-5 sm:gap-7 text-sm font-semibold text-ink-soft" aria-label="Main">
                     {NAV.map((item) => (
                         <Link
                             key={item.to}
                             to={item.to}
-                            className={`hover:text-ink transition-colors ${item.to === '/work' ? '' : 'hidden md:inline'}`}
+                            className={`hover:text-ink transition-colors ${
+                                item.to !== '/work' ? 'hidden md:inline' : story ? 'hidden sm:inline' : ''
+                            }`}
                         >
                             {item.label}
                         </Link>
@@ -98,7 +124,13 @@ export function StudioFooter() {
                     <Link to="/privacy" className="hover:text-ink transition-colors">Privacy</Link>
                     <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-ink transition-colors">{STUDIO_EMAIL}</a>
                 </div>
-                <p className="text-xs text-ink-soft/70">&copy; {new Date().getFullYear()} ApexDesk LLC</p>
+                <p className="text-xs text-ink-soft/70">
+                    &copy; {new Date().getFullYear()} ApexDesk LLC
+                    {/* Employee login to the virtual office. Kept quiet on purpose. */}
+                    <a href="https://office.getapexdesk.com" rel="nofollow" className="ml-4 text-ink-soft/40 hover:text-ink transition-colors">
+                        Staff
+                    </a>
+                </p>
             </div>
         </footer>
     );

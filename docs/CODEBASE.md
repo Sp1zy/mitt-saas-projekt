@@ -10,13 +10,14 @@ which was removed. Routes today:
 
 | Path | Page | What it is |
 | --- | --- | --- |
-| `/` | `pages/StudioPage.jsx` | ApexDesk web studio: hero, Our work grid, services, process, quote form (opens a mailto), FAQ |
+| `/` | `pages/StudioPage.jsx` | ApexDesk web studio, told as a scroll story (chapters 00–05): hero, Our work grid, services (sticky example screenshot that swaps per service), process (sticky project-status card), quote form (opens a mailto), FAQ |
 | `/work` | `pages/WorkPage.jsx` | Case studies, one `<article id={project.id}>` each, so `/work#arkiv` deep-links |
 | `/rent` | `pages/RentFunnelPage.jsx` | "Claude, pay my rent" lead-finder funnel (was `/` before) |
 | `/terms`, `/privacy` | legal pages | Text still describes the lead-finder service |
 
 - `src/data/work.js`: `WORK` case studies + `STUDIO_EMAIL`. Screenshots in `public/work/<id>.jpg` (1440x900). Add a project = add an object + an image.
-- `src/components/StudioChrome.jsx`: `ApexMark` (SVG trace of the logo in `public/brand/apexdesk-logo.png`, same drawing as `public/favicon.svg`), `StudioLogo` (used on every page), `StudioHeader`, `StudioFooter`.
+- `src/components/useScrollStory.js`: home page scroll engine (IntersectionObserver chapters → header pill + side dots, `.reveal` → `.in`, top progress bar, header `scrolled` state, hero mark parallax) and `useActiveStep` for the sticky visuals. Styles in the scroll-story block of `src/index.css`; all off under `prefers-reduced-motion`.
+- `src/components/StudioChrome.jsx`: `ApexMark` (SVG trace of the logo in `public/brand/apexdesk-logo.png`, same drawing as `public/favicon.svg`), `StudioLogo` (used on every page), `StudioHeader` (optional `chapter`/`chapterNo`/`scrolled` props for the home scroll story), `StudioFooter` (includes the quiet Staff link to office.getapexdesk.com).
 - Theme: dark brand colours from the logo + Lexend, set as tokens in `src/index.css`. Old token names kept (`cream` = background, `ink` = text, `accent` = white, `on-accent` = text on white buttons).
 - `src/components/BrowserFrame.jsx`: screenshot in a browser-window frame.
 - `src/components/useScrollToHash.js`: scrolls to `#anchor` (or top) on route change; react-router doesn't.
