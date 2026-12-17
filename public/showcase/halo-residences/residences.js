@@ -81,11 +81,44 @@ for (let f = 1; f <= TOP_FLOOR; f++) {
 const byId = Object.fromEntries(HOMES.map((h) => [h.id, h]));
 const STATUS_LABEL = { available: 'Available', reserved: 'Reserved', sold: 'Sold' };
 
+// Rooms for the viewer in halo.js ("Step inside"). The window view follows the home:
+// west homes look over the sound, east homes over the city, low floors into the neighbours.
+function roomsFor(h) {
+    const t = h.t;
+    const m = Math.round(h.floor * 3.4);
+    const view = { sea: t.sea, height: m };
+    const out = t.sea ? 'the Öresund bridge and the sunset' : 'the lights of Malmö';
+    const low = m < (t.sea ? 26 : 48) ? ' At this height the neighbours are part of the view; the higher floors look over them.' : '';
+    const big = t.outdoor > 30;
+    return [
+        {
+            id: `${h.id}-living`, art: 'home-living', view, name: 'Living & kitchen', area: Math.round(t.area * 0.42),
+            blurb: `Open-plan living with floor-to-ceiling glass facing ${t.aspect.toLowerCase()}, looking out over ${out}.${low}`,
+            features: ['Oak floors with underfloor heating', 'Kitchen with stone worktops and integrated appliances', '2.8 m ceilings'],
+        },
+        {
+            id: `${h.id}-bedroom`, art: 'home-bedroom', view, name: t.beds > 1 ? 'Main bedroom' : 'Bedroom', area: Math.round(t.area * 0.16),
+            blurb: t.beds > 1 ? `The largest of ${t.beds} bedrooms, with built-in wardrobes and blackout blinds.` : 'A calm bedroom with built-in wardrobes and blackout blinds.',
+            features: ['Built-in wardrobes', 'Blackout blinds', `${m} m above the street`],
+        },
+        {
+            id: `${h.id}-bath`, art: 'home-bath', view, name: 'Bathroom', area: Math.round(t.area * 0.07),
+            blurb: t.baths > 1 ? `One of ${t.baths} bathrooms, tiled floor to ceiling with a bathtub.` : 'Tiled floor to ceiling, with a bathtub and a walk-in shower.',
+            features: ['Heated floor', 'Bathtub and walk-in shower', 'Washer and dryer'],
+        },
+        {
+            id: `${h.id}-outdoor`, art: 'home-balcony', view, name: big ? 'Garden terrace' : 'Balcony', area: t.outdoor,
+            blurb: big ? 'A planted terrace the size of a small garden, with room for a dinner table and loungers.' : `A glazed-rail balcony on the ${t.sea ? 'sea' : 'city'} side, sheltered from the wind.`,
+            features: big ? ['Planted beds with irrigation', 'Outdoor kitchen connection', 'Glass railings'] : ['Glass railings', 'Outdoor lighting and socket', 'Evening sun' + (t.sea ? '' : ' on the city side')],
+        },
+    ];
+}
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const priceText = (h) => (h.price == null ? 'Price on request' : money.format(h.price));
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function mountResidences({ toPenthouse } = {}) {
+export function mountResidences({ toPenthouse, stepInside } = {}) {
     const root = document.querySelector('#residences');
     if (!root) return;
     const $ = (s, el = root) => el.querySelector(s);
@@ -293,7 +326,7 @@ export function mountResidences({ toPenthouse } = {}) {
         dlg.querySelector('[data-u-aspect]').textContent = `Faces ${h.t.aspect.toLowerCase()}${h.t.sea ? ', with a view of the Öresund bridge' : ''}. ${Math.round(h.floor * 3.4)} m above the street.`;
         dlg.querySelector('[data-u-plan]').innerHTML = planSvg(h.t);
         dlg.querySelector('[data-u-enquire]').textContent = h.status === 'sold' ? 'Join the waiting list' : 'Book a viewing';
-        dlg.querySelector('[data-u-tour]').hidden = h.key !== 'PH';
+        dlg.querySelector('[data-u-tour]').hidden = h.key !== 'PH' && !stepInside;
         dlg.querySelector('[data-u-copied]').hidden = true;
 
         if (dlg.hidden) {
@@ -337,7 +370,11 @@ export function mountResidences({ toPenthouse } = {}) {
             form.elements.name.focus({ preventScroll: true });
         });
     });
-    dlg.querySelector('[data-u-tour]').addEventListener('click', () => closeUnit(() => toPenthouse?.()));
+    dlg.querySelector('[data-u-tour]').addEventListener('click', () => {
+        const h = current;
+        const card = list.querySelector(`[data-id="${h.id}"]`);
+        closeUnit(() => (h.key === 'PH' ? toPenthouse?.() : stepInside(roomsFor(h), `Floor ${h.floor} · Residence ${h.id}`, card)));
+    });
     dlg.querySelector('[data-u-share]').addEventListener('click', async () => {
         const url = `${location.origin}${location.pathname}#residence-${current.id}`;
         try {

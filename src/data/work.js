@@ -40,7 +40,7 @@ export const WORK = [
         built: [
             'Scroll-driven camera flight with a live floor counter and chapter captions',
             'Floor plan with room hotspots that zoom into each room, with full keyboard navigation',
-            'Floor picker for all 93 homes: a stacking plan of the tower, filters, live availability and a shareable link per home',
+            'Floor picker for all 93 homes: a stacking plan of the tower, filters, live availability, a walk-through of every home with the real view for its floor and side, and a shareable link per home',
             'Reusable engine that plays AI-generated footage as image frames, with a lighter set for phones',
             'Keeps the subject in view on any screen shape, and respects reduced-motion settings',
         ],

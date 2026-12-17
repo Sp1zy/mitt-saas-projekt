@@ -7,8 +7,8 @@
 // each room's `spot` (frame-space pixels, measured on the last frame).
 
 import { createScrollFilm, fitFrame } from './scroll-film.js?v=1';
-import { FRAME, PH_Y, drawRise, drawRoom, projectPlan } from './placeholder.js?v=1';
-import { mountResidences } from './residences.js?v=1';
+import { FRAME, PH_Y, drawRise, drawRoom, projectPlan } from './placeholder.js?v=2';
+import { mountResidences } from './residences.js?v=2';
 
 // Made by scripts/make-frames.sh: 1600 px frames, plus a 960 px set for phones.
 const SMALL_SCREEN = window.matchMedia('(max-width: 760px)').matches;
@@ -163,6 +163,9 @@ const main = $('#main');
 const thumbs = $('[data-thumbs]');
 let current = -1;
 let opener = null;
+// The rooms in the viewer: the penthouse, or another home's rooms (residences.js).
+let rooms = ROOMS;
+const PH_KICKER = 'Floor 27 · The Penthouse';
 let swayRaf = 0;
 const roomImages = {};
 
@@ -171,36 +174,40 @@ ROOMS.forEach((r) => {
     const img = new Image();
     img.onload = () => {
         roomImages[r.id] = img;
-        if (current >= 0 && ROOMS[current].id === r.id) paintRoom(0);
+        if (current >= 0 && rooms[current].id === r.id) paintRoom(0);
         paintThumb(r.id);
     };
     img.src = `rooms/${r.id}.webp`;
 });
 
-function paintInto(ctx, w, h, dpr, id, sway, cover) {
+function paintInto(ctx, w, h, dpr, r, sway, cover) {
     const fit = fitFrame(w, h, FRAME, cover ? [0, 0, FRAME.w, FRAME.h] : [380, 120, 840, 660]);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#0d1228';
     ctx.fillRect(0, 0, w * dpr, h * dpr);
     ctx.setTransform(dpr * fit.s, 0, 0, dpr * fit.s, dpr * fit.ox, dpr * fit.oy);
-    if (roomImages[id]) ctx.drawImage(roomImages[id], 0, 0, FRAME.w, FRAME.h);
-    else drawRoom(ctx, id, sway);
+    if (roomImages[r.id]) ctx.drawImage(roomImages[r.id], 0, 0, FRAME.w, FRAME.h);
+    else drawRoom(ctx, r.art || r.id, sway, r.view);
 }
 
-ROOMS.forEach((r, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'thumb';
-    b.dataset.index = String(i);
-    b.innerHTML = '<canvas width="320" height="180" aria-hidden="true"></canvas><span></span>';
-    b.querySelector('span').textContent = r.name;
-    thumbs.append(b);
-    paintThumb(r.id);
-});
+function buildThumbs() {
+    thumbs.replaceChildren();
+    rooms.forEach((r, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thumb';
+        b.dataset.index = String(i);
+        b.innerHTML = '<canvas width="320" height="180" aria-hidden="true"></canvas><span></span>';
+        b.querySelector('span').textContent = r.name;
+        thumbs.append(b);
+        paintThumb(r.id);
+    });
+}
+buildThumbs();
 function paintThumb(id) {
-    const i = ROOMS.findIndex((r) => r.id === id);
+    const i = rooms.findIndex((r) => r.id === id);
     const c = thumbs.children[i]?.querySelector('canvas');
-    if (c) paintInto(c.getContext('2d'), 160, 90, 2, id, 0, true);
+    if (c) paintInto(c.getContext('2d'), 160, 90, 2, rooms[i], 0, true);
 }
 
 function paintRoom(sway) {
@@ -211,7 +218,7 @@ function paintRoom(sway) {
         roomCanvas.width = Math.round(w * dpr);
         roomCanvas.height = Math.round(h * dpr);
     }
-    paintInto(rctx, w, h, dpr, ROOMS[current].id, sway, false);
+    paintInto(rctx, w, h, dpr, rooms[current], sway, false);
 }
 
 function swayLoop(t0) {
@@ -225,8 +232,8 @@ let pointer = 0;
 room.addEventListener('pointermove', (e) => (pointer = (e.clientX / window.innerWidth) * 2 - 1));
 
 function showRoom(i) {
-    current = (i + ROOMS.length) % ROOMS.length;
-    const r = ROOMS[current];
+    current = (i + rooms.length) % rooms.length;
+    const r = rooms[current];
     $('#room-title').textContent = r.name;
     $('[data-room-area]').textContent = `${r.area} m²`;
     $('[data-room-blurb]').textContent = r.blurb;
@@ -239,14 +246,33 @@ function showRoom(i) {
     paintRoom(0);
 }
 
+function useRooms(set, kicker) {
+    if (rooms !== set) {
+        rooms = set;
+        buildThumbs();
+    }
+    $('[data-room-kicker]').textContent = kicker;
+}
+
 function openRoom(i, fromEl) {
-    opener = fromEl || document.activeElement;
+    useRooms(ROOMS, PH_KICKER);
     const r = ROOMS[i];
     if (lastFit) {
         const [x, y] = lastFit.toScreen(...r.spot);
         stage.style.transformOrigin = `${x}px ${y}px`;
     }
     stage.classList.add('is-zooming');
+    enterRoom(i, fromEl);
+}
+
+// Any other home: same viewer, its own rooms and window view, no zoom from the film.
+function openHome(set, kicker, fromEl) {
+    useRooms(set, kicker);
+    enterRoom(0, fromEl);
+}
+
+function enterRoom(i, fromEl) {
+    opener = fromEl || document.activeElement;
     document.documentElement.classList.add('room-open');
     main.inert = true;
     room.hidden = false;
@@ -314,7 +340,7 @@ document.querySelectorAll('[data-to-plan]').forEach((a) =>
 );
 
 // Floor picker: every floor and every home in the tower (residences.js).
-mountResidences({ toPenthouse });
+mountResidences({ toPenthouse, stepInside: openHome });
 
 // The concept CTA explains itself instead of pretending to book anything.
 $('[data-viewing]')?.addEventListener('submit', (e) => {

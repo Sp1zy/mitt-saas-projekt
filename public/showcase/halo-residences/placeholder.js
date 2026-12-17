@@ -428,10 +428,106 @@ const ROOM_SPECS = {
         ],
         lamps: [[-3.2, 0.5, -7.6, 0.5], [4.2, 0.5, -7.6, 0.5]],
     },
+    // Rooms for the other homes in the tower (residences.js): smaller, same style.
+    'home-living': {
+        W: 7, D: 6, floor: [150, 112, 80], walls: [224, 218, 208],
+        rug: [-3.2, -0.6, -5.8, -3.8, [190, 178, 160]],
+        items: [
+            [-3.1, -0.9, 0, 0.42, -4.6, -3.9, [104, 98, 92]], [-3.1, -0.9, 0, 0.86, -3.9, -3.6, [96, 90, 86]],
+            [-2.6, -1.5, 0, 0.38, -5.5, -5.0, [72, 56, 46]], [2.9, 3.5, 0, 0.92, -5.8, -3.4, [46, 46, 52]],
+            [3.1, 3.5, 1.5, 2.3, -5.8, -3.4, [52, 52, 58]], [0.6, 1.8, 0, 0.75, -4.7, -3.9, [150, 120, 96]],
+            [-3.45, -3.35, 0, 1.5, -5.6, -5.5, [40, 40, 44]],
+        ],
+        lamps: [[-3.4, 1.6, -5.55, 0.8], [1.2, 2.1, -4.3, 0.6]],
+    },
+    'home-bedroom': {
+        W: 4.6, D: 4.8, floor: [136, 102, 76], walls: [214, 206, 198],
+        rug: [-0.6, 1.0, -4.2, -1.4, [176, 160, 146]],
+        items: [
+            [2.15, 2.3, 0, 1.2, -3.6, -1.6, [120, 92, 70]], [0.4, 2.15, 0, 0.5, -3.5, -1.7, [238, 234, 228]],
+            [0.4, 1.6, 0.5, 0.57, -3.5, -1.7, [170, 140, 112]], [1.7, 2.15, 0, 0.5, -4.1, -3.65, [98, 76, 58]],
+            [1.7, 2.15, 0, 0.5, -1.55, -1.1, [98, 76, 58]], [-2.3, -1.75, 0, 2.3, -4.4, -2.2, [128, 100, 78]],
+        ],
+        lamps: [[1.92, 0.9, -3.9, 0.5]],
+    },
+    'home-bath': {
+        W: 3.2, D: 3.8, floor: [222, 218, 212], walls: [206, 200, 194],
+        items: [
+            [-1.5, 0.2, 0, 0.56, -3.7, -2.95, [246, 244, 240]], [1.15, 1.6, 0.78, 0.95, -2.8, -1.2, [62, 62, 68]],
+            [1.15, 1.6, 0, 0.78, -2.7, -1.3, [128, 104, 84]], [-1.6, -1.2, 0, 0.9, -1.4, -1.0, [64, 96, 70]],
+        ],
+        mirror: [1.58, -2.7, -1.3, 1.15, 2.1],
+        lamps: [[1.45, 2.2, -2.0, 0.5]],
+    },
+    'home-balcony': {
+        W: 5, D: 2.4, floor: [124, 104, 84], walls: null, open: true,
+        items: [
+            [-1.6, -1.0, 0, 0.45, -1.9, -1.3, [60, 60, 66]], [0.4, 1.0, 0, 0.45, -1.9, -1.3, [60, 60, 66]],
+            [-0.6, 0.0, 0, 0.5, -1.8, -1.4, [150, 120, 96]], [1.8, 2.3, 0, 0.9, -2.2, -1.7, [70, 96, 72]],
+        ],
+        lamps: [[-2.3, 0.4, -2.3, 0.4]],
+    },
 };
 export const ROOM_IDS = Object.keys(ROOM_SPECS);
 
-function drawView(ctx, hy, seed) {
+// The window view. view.sea = west over the sound (the sunset), otherwise east over the
+// city; view.height = metres above the street, so low floors look into the neighbours.
+function drawView(ctx, hy, seed, view = {}) {
+    if (view.sea === false) drawCityView(ctx, hy, seed);
+    else drawSeaView(ctx, hy, seed);
+    // The sea side is open water past the promenade, so only the lowest floors see buildings there.
+    const sea = view.sea !== false;
+    const limit = sea ? 26 : 48;
+    const block = clamp((limit - (view.height ?? 92)) / limit) * (sea ? 170 : 330);
+    if (block > 0) drawNeighbours(ctx, hy, seed + 3, block, sea ? 0.55 : 0);
+}
+
+function drawNeighbours(ctx, hy, seed, rise, gaps) {
+    const r = rng(seed);
+    for (let x = -FRAME.w; x < FRAME.w * 2; ) {
+        const w = 90 + r() * 170;
+        if (r() < gaps) {
+            x += w;
+            continue;
+        }
+        const top = hy - rise * (0.35 + r() * 0.65);
+        ctx.fillStyle = rgb([34 + r() * 10, 32 + r() * 8, 50 + r() * 10]);
+        ctx.fillRect(x, top, w - 8, 2000);
+        for (let wy = top + 14; wy < hy + 500; wy += 26) {
+            for (let wx = x + 10; wx < x + w - 24; wx += 22) {
+                if (r() < 0.22) {
+                    ctx.fillStyle = `rgba(255,${190 + r() * 30},${120 + r() * 40},0.85)`;
+                    ctx.fillRect(wx, wy, 9, 12);
+                }
+            }
+        }
+        x += w;
+    }
+}
+
+function drawCityView(ctx, hy, seed) {
+    const g = ctx.createLinearGradient(0, hy - 520, 0, hy);
+    g.addColorStop(0, '#0f1430');
+    g.addColorStop(0.6, '#2c2a52');
+    g.addColorStop(1, '#6a4a6e');
+    ctx.fillStyle = g;
+    ctx.fillRect(-FRAME.w, hy - 3000, FRAME.w * 3, 3000);
+    ctx.fillStyle = '#1b1a2c';
+    ctx.fillRect(-FRAME.w, hy, FRAME.w * 3, 3000);
+    // Far skyline and a carpet of lit windows and street lights.
+    const r = rng(seed);
+    for (let x = -FRAME.w; x < FRAME.w * 2; x += 10 + r() * 26) {
+        ctx.fillStyle = '#26243c';
+        ctx.fillRect(x, hy - 6 - r() * 34, 8 + r() * 20, 46);
+    }
+    for (let i = 0; i < 900; i++) {
+        const y = hy + Math.pow(r(), 1.6) * 420;
+        ctx.fillStyle = `rgba(255,${180 + r() * 50},${110 + r() * 60},${0.35 + r() * 0.5})`;
+        ctx.fillRect(-FRAME.w + r() * FRAME.w * 3, y, 2 + (y - hy) / 90, 2 + (y - hy) / 140);
+    }
+}
+
+function drawSeaView(ctx, hy, seed) {
     const g = ctx.createLinearGradient(0, hy - 520, 0, hy);
     g.addColorStop(0, '#1a1f45');
     g.addColorStop(0.5, '#6c4a78');
@@ -479,8 +575,8 @@ function roomShade(c, n) {
     return mix(c.map((v) => v * (0.4 + 0.32 * d)), [96, 62, 52], 0.12);
 }
 
-/** Draws room `id`. sway (-1..1) pans the camera a little for life. */
-export function drawRoom(ctx, id, sway = 0) {
+/** Draws room `id`. sway (-1..1) pans the camera a little for life; view: see drawView. */
+export function drawRoom(ctx, id, sway = 0, view) {
     const S = ROOM_SPECS[id];
     const { W, D } = S;
     const H = 3;
@@ -489,7 +585,7 @@ export function drawRoom(ctx, id, sway = 0) {
     const q = (x0, x1, y, z0, z1) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]];
 
     if (S.open) {
-        drawView(ctx, hy, 5);
+        drawView(ctx, hy, 5, view);
     } else {
         ctx.fillStyle = rgb(S.walls);
         ctx.fillRect(-FRAME.w, -FRAME.h, FRAME.w * 3, FRAME.h * 3);
@@ -502,7 +598,7 @@ export function drawRoom(ctx, id, sway = 0) {
         ctx.save();
         tracePoly(ctx, win);
         ctx.clip();
-        drawView(ctx, hy, 9 + W);
+        drawView(ctx, hy, 9 + W, view);
         ctx.restore();
         for (let x = -W / 2 + 0.3; x <= W / 2 - 0.2; x += (W - 0.6) / Math.round((W - 0.6) / 1.6)) {
             drawPoly(ctx, cam, [[x - 0.04, 0.12, -D + 0.02], [x + 0.04, 0.12, -D + 0.02], [x + 0.04, H - 0.15, -D + 0.02], [x - 0.04, H - 0.15, -D + 0.02]], [52, 50, 54]);
