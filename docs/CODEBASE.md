@@ -14,6 +14,7 @@ which was removed. Routes today:
 | `/work` | `pages/WorkPage.jsx` | Case studies, one `<article id={project.id}>` each, so `/work#arkiv` deep-links |
 | `/rent` | `pages/RentFunnelPage.jsx` | "Claude, pay my rent" lead-finder funnel (was `/` before) |
 | `/terms`, `/privacy` | legal pages | Text still describes the lead-finder service |
+| `/showcase/halo-residences/` | static, `public/showcase/` | Cinematic scroll concept (fictional penthouse tower). Not part of the React app; see `docs/CINEMATIC_SCROLL.md` |
 
 - `src/data/work.js`: `WORK` case studies + `STUDIO_EMAIL`. Screenshots in `public/work/<id>.jpg` (1440x900). Add a project = add an object + an image.
 - `src/components/useScrollStory.js`: home page scroll engine (IntersectionObserver chapters → header pill + side dots, `.reveal` → `.in`, top progress bar, header `scrolled` state, hero mark parallax) and `useActiveStep` for the sticky visuals. Styles in the scroll-story block of `src/index.css`; all off under `prefers-reduced-motion`.

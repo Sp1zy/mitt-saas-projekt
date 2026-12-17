@@ -29,6 +29,25 @@ export const WORK = [
         repo: 'https://github.com/Sp1zy/dot-and-dapper',
     },
     {
+        id: 'halo-residences',
+        name: 'Halo Residences',
+        kind: 'Concept build',
+        category: 'Cinematic scroll site',
+        year: '2026',
+        tagline: 'Scroll up a 27-floor tower, lift the roof and walk into the penthouse.',
+        summary:
+            'A launch site for a fictional luxury tower in Malmö, told like a film. Scrolling flies the camera from the street to the top floor, the roof lifts away, and the penthouse turns into a floor plan where every room opens up with its own view and details. Built for property developers, hotels and venues that want buyers to feel the place before they visit.',
+        built: [
+            'Scroll-driven camera flight with a live floor counter and chapter captions',
+            'Floor plan with room hotspots that zoom into each room, with full keyboard navigation',
+            'Reusable engine that plays AI-generated footage as image frames, with a lighter set for phones',
+            'Keeps the subject in view on any screen shape, and respects reduced-motion settings',
+        ],
+        stack: ['JavaScript', 'Canvas', 'HTML', 'CSS', 'ffmpeg'],
+        live: 'https://getapexdesk.com/showcase/halo-residences/',
+        repo: 'https://github.com/Sp1zy/mitt-saas-projekt/tree/main/public/showcase/halo-residences',
+    },
+    {
         id: 'bouquet-studio',
         name: 'Atelier Flora',
         kind: 'Studio product',
