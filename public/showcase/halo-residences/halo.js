@@ -8,6 +8,7 @@
 
 import { createScrollFilm, fitFrame } from './scroll-film.js?v=1';
 import { FRAME, PH_Y, drawRise, drawRoom, projectPlan } from './placeholder.js?v=1';
+import { mountResidences } from './residences.js?v=1';
 
 // Made by scripts/make-frames.sh: 1600 px frames, plus a 960 px set for phones.
 const SMALL_SCREEN = window.matchMedia('(max-width: 760px)').matches;
@@ -304,12 +305,16 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('resize', () => current >= 0 && paintRoom(0));
 
 // "Explore the penthouse" jumps to the plan.
+const toPenthouse = () => window.scrollTo({ top: film.scrollYFor(0.97), behavior: reduceMotion() ? 'auto' : 'smooth' });
 document.querySelectorAll('[data-to-plan]').forEach((a) =>
     a.addEventListener('click', (e) => {
         e.preventDefault();
-        window.scrollTo({ top: film.scrollYFor(0.97), behavior: reduceMotion() ? 'auto' : 'smooth' });
+        toPenthouse();
     }),
 );
+
+// Floor picker: every floor and every home in the tower (residences.js).
+mountResidences({ toPenthouse });
 
 // The concept CTA explains itself instead of pretending to book anything.
 $('[data-viewing]')?.addEventListener('submit', (e) => {

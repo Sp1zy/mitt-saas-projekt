@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- Raise ?v= on halo.css and halo.js (and the imports inside halo.js) after editing them. -->
-<link rel="stylesheet" href="halo.css?v=1">
-<script type="module" src="halo.js?v=1"></script>
+<link rel="stylesheet" href="halo.css?v=2">
+<script type="module" src="halo.js?v=2"></script>
 </head>
 <body>
 
@@ -22,6 +22,7 @@
   <a class="wordmark" href="#top" aria-label="Halo Residences, back to top">HALO <span>Residences</span></a>
   <nav aria-label="Main">
     <a href="#film" data-to-plan>The penthouse</a>
+    <a href="#residences">Residences</a>
     <a href="#details">Details</a>
     <a class="btn" href="#viewing">Book a viewing</a>
   </nav>
@@ -49,11 +50,64 @@
           <p class="eyebrow">Floor 27 · 412 m²</p>
           <h2>The Penthouse</h2>
           <p>Choose a room to step inside.</p>
+          <a class="plan-more" href="#residences">Or browse all 93 residences</a>
         </div>
         <div class="spots" data-spots></div>
       </div>
 
       <p class="loader" data-loader hidden>Loading film 0%</p>
+    </div>
+  </section>
+
+  <section id="residences" class="residences" aria-labelledby="residences-title">
+    <div class="res-intro">
+      <p class="eyebrow">93 residences · 27 floors</p>
+      <h2 id="residences-title">Choose your <em>floor.</em></h2>
+      <p>Pick a floor on the tower to see every home on it, what is still available and what it costs.</p>
+    </div>
+
+    <div class="res-filters" role="group" aria-label="Filter residences">
+      <div class="seg" role="group" aria-label="Bedrooms">
+        <span class="seg-label">Bedrooms</span>
+        <button type="button" data-f-beds="any" aria-pressed="true">Any</button>
+        <button type="button" data-f-beds="1" aria-pressed="false">1</button>
+        <button type="button" data-f-beds="2" aria-pressed="false">2</button>
+        <button type="button" data-f-beds="3" aria-pressed="false">3+</button>
+      </div>
+      <label class="res-select">Max price
+        <select data-f-max>
+          <option value="">Any</option>
+          <option value="6000000">SEK 6 m</option>
+          <option value="8000000">SEK 8 m</option>
+          <option value="10000000">SEK 10 m</option>
+          <option value="15000000">SEK 15 m</option>
+        </select>
+      </label>
+      <label class="res-check"><input type="checkbox" data-f-sea> Sea view</label>
+      <label class="res-check"><input type="checkbox" data-f-avail> Available only</label>
+      <p class="res-count" data-res-count aria-live="polite"></p>
+    </div>
+
+    <div class="res-body">
+      <div class="tower">
+        <ol class="stack" data-stack aria-label="Floors, top to bottom"></ol>
+        <ul class="legend" aria-label="Legend">
+          <li><i class="cell is-available"></i>Available</li>
+          <li><i class="cell is-reserved"></i>Reserved</li>
+          <li><i class="cell is-sold"></i>Sold</li>
+        </ul>
+      </div>
+      <div class="floor-view">
+        <div class="fv-head">
+          <p class="eyebrow" data-fv-kicker></p>
+          <h3 data-fv-title></h3>
+          <p data-fv-sub></p>
+        </div>
+        <div class="fv-body">
+          <svg class="plate" data-plate viewBox="-16 -6 232 212" role="img"></svg>
+          <ul class="unit-list" data-unit-list aria-label="Homes on this floor"></ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -78,6 +132,8 @@
     <form class="viewing-form" data-viewing>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <input type="hidden" name="residence">
+      <p class="viewing-pick" data-viewing-pick hidden>About <strong></strong> <button type="button" data-viewing-clear>Remove</button></p>
       <button class="btn" type="submit">Request a viewing</button>
       <p class="viewing-note" data-viewing-note hidden>Halo is a concept by ApexDesk, so nothing was sent. Like what you see? <a href="mailto:contact@getapexdesk.com?subject=A%20cinematic%20site%20like%20Halo">Ask us about a site like this</a>.</p>
     </form>
@@ -106,6 +162,31 @@
     <button class="arrow" type="button" data-prev aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="thumbs" data-thumbs></div>
     <button class="arrow" type="button" data-next aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<div class="unit" data-unit role="dialog" aria-modal="true" aria-labelledby="unit-title" hidden>
+  <div class="unit-scrim" data-unit-close></div>
+  <div class="unit-panel">
+    <button class="unit-close" type="button" data-unit-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="eyebrow" data-u-kicker></p>
+    <h2 id="unit-title"></h2>
+    <div class="unit-price-row">
+      <p class="unit-price" data-u-price></p>
+      <span data-u-status></span>
+    </div>
+    <dl class="unit-specs" data-u-specs></dl>
+    <div data-u-plan></div>
+    <p class="unit-note">Indicative layout, not to scale.</p>
+    <p class="unit-aspect" data-u-aspect></p>
+    <div class="unit-actions">
+      <button class="btn" type="button" data-u-enquire>Book a viewing</button>
+      <button class="ghost" type="button" data-u-tour hidden>Step inside</button>
+      <button class="ghost" type="button" data-u-share>Copy link</button>
+    </div>
+    <p class="unit-copied" data-u-copied hidden role="status">Link copied. Anyone who opens it lands on this home.</p>
   </div>
 </div>
 
