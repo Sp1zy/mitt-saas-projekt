@@ -221,7 +221,6 @@ function QuoteForm({ need, setNeed }) {
 const CHAPTERS = [
     { id: 'intro', label: 'Intro' },
     { id: 'priser', label: 'Priser' },
-    { id: 'work', label: 'Arbete' },
     { id: 'services', label: 'Tjänster' },
     { id: 'process', label: 'Så funkar det' },
     { id: 'contact', label: 'Kontakt' },
@@ -477,44 +476,10 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 02 SELECTED WORK */}
-            <section id="work" data-chapter="work" className="bg-panel-black py-24 px-6">
-                <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="02" kicker="Vårt arbete" title="Riktiga, fungerande projekt du kan öppna och testa">
-                        <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                            Alla projekt
-                        </Link>
-                    </ChapterHead>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-                        {WORK.map((project, i) => (
-                            <Link
-                                key={project.id}
-                                to={`/work#${project.id}`}
-                                className="reveal group block"
-                                style={{ transitionDelay: `${(i % 3) * 90}ms` }}
-                            >
-                                <BrowserFrame
-                                    src={workImage(project)}
-                                    alt={`${project.name} hemsida`}
-                                    url={project.live}
-                                    className="border-white/10 transition-transform duration-200 group-hover:-translate-y-1"
-                                />
-                                <p className="mt-5 text-[11px] font-bold uppercase tracking-wider text-accent">
-                                    {project.kind} <span className="text-white/30">/</span> <span className="text-white/50">{project.category}</span>
-                                </p>
-                                <h3 className="mt-1.5 text-xl font-bold text-ink group-hover:text-ink-soft transition-colors">{project.name}</h3>
-                                <p className="mt-1 text-white/50 text-sm leading-relaxed">{project.tagline}</p>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* 03 SERVICES: the list scrolls, the example project stays put on the right and swaps per service. */}
+            {/* 02 SERVICES: the list scrolls, the example project stays put on the right and swaps per service. */}
             <section id="services" data-chapter="services" className="bg-cream py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="03" kicker="Mer än hemsidor" title="Från en enkel sida till ett helt bokningssystem" className="mb-12 lg:mb-4" />
+                    <ChapterHead n="02" kicker="Mer än hemsidor" title="Från en enkel sida till ett helt bokningssystem" className="mb-12 lg:mb-4" />
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
                         <ol ref={servicesRef} className="lg:col-span-5 border-t border-ink/15 lg:border-t-0">
                             {SERVICES.map((s, i) => {
@@ -579,10 +544,10 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 04 PROCESS: the steps scroll, a project-status card sticks and ticks them off. */}
+            {/* 03 PROCESS: the steps scroll, a project-status card sticks and ticks them off. */}
             <section id="process" data-chapter="process" className="bg-panel-dark py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="04" kicker="Så funkar det" title="Enkelt från första meddelandet till lansering" />
+                    <ChapterHead n="03" kicker="Så funkar det" title="Enkelt från första meddelandet till lansering" />
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-14">
                         <div className="hidden lg:block lg:col-span-5">
                             <ProcessStatus active={activeStep} />
@@ -607,12 +572,12 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 05 CONTACT / QUOTE */}
+            {/* 04 CONTACT / QUOTE */}
             <section id="contact" data-chapter="contact" className="bg-panel-black py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                     <div className="reveal">
                         <p className="flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
-                            <span className="text-ink">05</span>
+                            <span className="text-ink">04</span>
                             <span className="h-px w-8 bg-ink/25" aria-hidden="true" />
                             Kom igång
                         </p>
@@ -642,10 +607,10 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 06 FAQ */}
+            {/* 05 FAQ */}
             <section id="faq" data-chapter="faq" className="bg-cream py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="06" kicker="Bra att veta" title="Vanliga frågor" />
+                    <ChapterHead n="05" kicker="Bra att veta" title="Vanliga frågor" />
                     <div className="reveal border-t border-ink/15 max-w-3xl">
                         {FAQS.map((faq, index) => (
                             <div key={faq.q} className="border-b border-ink/15">
