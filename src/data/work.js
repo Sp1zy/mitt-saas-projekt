@@ -1,10 +1,11 @@
 // ApexDesk case studies, shown on the home page (short cards) and on /work (full write-ups).
 // Screenshots live in public/work/<id>.jpg (1440x900). Add a project by adding an object here.
 //
-// `kind` is shown on every card so visitors can tell real client work from studio builds:
-//   'Client project'  built for a client (Northwind is rebranded, the client is under NDA)
-//   'Studio product'  something we build and sell to many businesses
-//   'Concept build'   a full working site made for a business type, used in pitches
+// Texts are in Swedish (the site's language). `kind` is shown on every card so visitors
+// can tell real client work from studio builds:
+//   'Kundprojekt'    built for a client (Northwind is rebranded, the client is under NDA)
+//   'Egen produkt'   something we build and sell to many businesses
+//   'Konceptbygge'   a full working site made for a business type, used in pitches
 
 export const STUDIO_EMAIL = 'contact@getapexdesk.com';
 
@@ -12,17 +13,17 @@ export const WORK = [
     {
         id: 'dot-and-dapper',
         name: 'Dot & Dapper',
-        kind: 'Concept build',
-        category: 'Booking system',
+        kind: 'Konceptbygge',
+        category: 'Bokningssystem',
         year: '2026',
-        tagline: 'Online booking for a barbershop, with no double bookings, ever.',
+        tagline: 'Onlinebokning för en barberare, utan dubbelbokningar, någonsin.',
         summary:
-            'We built a full booking system for a retro barbershop in Malmö. Customers pick a service, a barber (or "any barber") and a time that is really free, and get a ticket with a private link to view or cancel. The database itself guarantees two people can never book the same chair.',
+            'Vi byggde ett komplett bokningssystem för en retrobarberare i Malmö. Kunden väljer tjänst, barberare (eller "vem som helst") och en tid som verkligen är ledig, och får en biljett med en privat länk för att se eller avboka. Databasen själv garanterar att två personer aldrig kan boka samma stol.',
         built: [
-            'Availability engine with 15-minute slots, each barber\'s hours, service length and summer/winter time',
-            'Double bookings blocked by the database: 20 people booking the same slot at once gives exactly one booking',
-            'Booking flow in English and Swedish, accessible down to 320 px wide phones',
-            'Automated tests run on every change, for both the website and the API',
+            'Tidsmotor med 15-minuterspass, varje barberares arbetstider, tjänstens längd och sommar-/vintertid',
+            'Dubbelbokningar stoppas av databasen: 20 personer som bokar samma tid samtidigt ger exakt en bokning',
+            'Bokningsflöde på svenska och engelska, tillgängligt ner till 320 px breda mobiler',
+            'Automatiska tester körs vid varje ändring, för både hemsidan och API:et',
         ],
         stack: ['React', 'TypeScript', 'ASP.NET Core', 'C#', 'SQL Server', 'Docker'],
         live: 'https://sp1zy.github.io/dot-and-dapper/',
@@ -31,18 +32,18 @@ export const WORK = [
     {
         id: 'halo-residences',
         name: 'Halo Residences',
-        kind: 'Concept build',
-        category: 'Cinematic scroll site',
+        kind: 'Konceptbygge',
+        category: 'Filmisk scrollsida',
         year: '2026',
-        tagline: 'Scroll up a 27-floor tower, lift the roof and walk into the penthouse.',
+        tagline: 'Scrolla upp i ett 27 våningar högt torn, lyft taket och kliv in i takvåningen.',
         summary:
-            'A launch site for a fictional luxury tower in Malmö, told like a film. Scrolling flies the camera from the street to the top floor, the roof lifts away, and the penthouse turns into a floor plan where every room opens up with its own view and details. Built for property developers, hotels and venues that want buyers to feel the place before they visit.',
+            'En lanseringssida för ett fiktivt lyxtorn i Malmö, berättad som en film. När du scrollar flyger kameran från gatan till översta våningen, taket lyfts bort och takvåningen blir en planritning där varje rum öppnas med sin egen utsikt och detaljer. Byggd för fastighetsutvecklare, hotell och lokaler som vill att köpare ska känna platsen innan de besöker den.',
         built: [
-            'Scroll-driven camera flight with a live floor counter and chapter captions',
-            'Floor plan with room hotspots that zoom into each room, with full keyboard navigation',
-            'Floor picker for all 93 homes: a stacking plan of the tower, filters, live availability, a walk-through of every home with the real view for its floor and side, and a shareable link per home',
-            'Reusable engine that plays AI-generated footage as image frames, with a lighter set for phones',
-            'Keeps the subject in view on any screen shape, and respects reduced-motion settings',
+            'Scrollstyrd kameraflygning med våningsräknare och kapiteltexter',
+            'Planritning med klickbara rum som zoomar in, helt navigerbar med tangentbordet',
+            'Våningsväljare för alla 93 bostäder: tornets våningsplan, filter, aktuell tillgänglighet, en rundtur i varje bostad med den riktiga utsikten för dess våning och sida, och en delbar länk per bostad',
+            'Återanvändbar motor som spelar AI-genererat filmmaterial som bildrutor, med en lättare version för mobiler',
+            'Håller motivet i bild på alla skärmformat och respekterar inställningen för reducerad rörelse',
         ],
         stack: ['JavaScript', 'Canvas', 'HTML', 'CSS', 'ffmpeg'],
         live: 'https://getapexdesk.com/showcase/halo-residences/',
@@ -51,17 +52,17 @@ export const WORK = [
     {
         id: 'bouquet-studio',
         name: 'Atelier Flora',
-        kind: 'Studio product',
-        category: '3D product configurator',
+        kind: 'Egen produkt',
+        category: '3D-produktkonfigurator',
         year: '2026',
-        tagline: 'Florists sell custom bouquets online, built live in 3D.',
+        tagline: 'Florister säljer egna buketter på nätet, byggda live i 3D.',
         summary:
-            'A flower studio in the browser. Customers build a bouquet stem by stem, pick a vase shape and glaze, and see the result in real-time 3D. One codebase runs many florist brands, so each shop gets its own colours and logo.',
+            'En blomsterateljé i webbläsaren. Kunden bygger en bukett stjälk för stjälk, väljer vasform och glasyr och ser resultatet i 3D i realtid. En och samma kod driver många floristvarumärken, så varje butik får sina egna färger och sin egen logga.',
         built: [
-            'Real-time 3D scene with soft shadows and realistic materials',
-            'Flowers, greenery, wrapping and vase are separate layers the customer mixes freely',
-            'White-label: a new florist brand is a config entry, not a new build',
-            'Mobile-first and tuned to stay smooth on mid-range phones',
+            '3D-scen i realtid med mjuka skuggor och realistiska material',
+            'Blommor, grönt, omslag och vas är separata lager som kunden blandar fritt',
+            'White label: ett nytt floristvarumärke är en rad i en konfiguration, inte ett nytt bygge',
+            'Byggd för mobilen först och flyter på även på enklare telefoner',
         ],
         stack: ['React', 'Three.js', 'React Three Fiber', 'Tailwind CSS', 'Vite'],
         live: 'https://3dflowersonhere.netlify.app',
@@ -70,17 +71,17 @@ export const WORK = [
     {
         id: 'ruyton-store',
         name: 'Ruyton XI Towns Store',
-        kind: 'Concept build',
-        category: 'Click & collect shop',
+        kind: 'Konceptbygge',
+        category: 'Klicka och hämta-butik',
         year: '2026',
-        tagline: 'Online ordering for a village shop, without a custom backend.',
+        tagline: 'Beställning på nätet för en bybutik, utan egen server.',
         summary:
-            'A website for a village shop in Shropshire, UK. Customers browse local meat, cheese and bundles from named suppliers, pay through the shop\'s SumUp store and collect in person. The shop gets online orders without paying for a custom backend.',
+            'En hemsida för en bybutik i Shropshire, England. Kunderna bläddrar bland lokalt kött, ost och paket från namngivna leverantörer, betalar via butikens SumUp-shop och hämtar på plats. Butiken får beställningar på nätet utan att betala för en egen server.',
         built: [
-            'Click & collect flow that hands the basket and card payment to SumUp',
-            'Live "Open now / Closed, opens …" status and an opening-hours table that highlights today',
-            'Products in one data file, so the owner\'s range is easy to update',
-            'Warm editorial look with shopfront photography and a mobile menu',
+            'Klicka och hämta-flöde som lämnar över varukorg och kortbetalning till SumUp',
+            'Live-status "Öppet nu / Stängt, öppnar …" och en öppettidstabell som markerar dagens tider',
+            'Alla produkter i en datafil, så ägaren enkelt uppdaterar sortimentet',
+            'Varm, redaktionell känsla med butiksbilder och mobilmeny',
         ],
         stack: ['HTML', 'CSS', 'JavaScript', 'SumUp'],
         live: 'https://sp1zy.github.io/ruytonstore/',
@@ -89,17 +90,17 @@ export const WORK = [
     {
         id: 'munamii-cakery',
         name: 'Munamii Cakery',
-        kind: 'Concept build',
-        category: 'Bakery site & cake builder',
+        kind: 'Konceptbygge',
+        category: 'Bagerisida och tårtbyggare',
         year: '2026',
-        tagline: 'Customers design their own cake and see the price as they go.',
+        tagline: 'Kunderna designar sin egen tårta och ser priset medan de bygger.',
         summary:
-            'A website for a small bakery in Malmö. Customers browse the menu, design a celebration cake with a live drawing and price, keep everything in one bag across pages, and send an order request for pickup.',
+            'En hemsida för ett litet bageri i Malmö. Kunderna bläddrar i menyn, designar en festtårta med live-bild och pris, samlar allt i en varukorg över alla sidor och skickar en beställning för avhämtning.',
         built: [
-            'Cake builder: size, flavour, finish and message redraw the cake and the price live',
-            'A shared bag on every page that re-prices on load, so prices can\'t be tampered with',
-            'Order form that follows the bakery\'s real pickup rules (2 days\' notice, Tue–Sat)',
-            'Fast and light: no framework, no build step, tested automatically',
+            'Tårtbyggare: storlek, smak, dekor och text ritar om tårtan och priset live',
+            'En gemensam varukorg på alla sidor som räknar om priset vid laddning, så priser inte kan manipuleras',
+            'Beställningsformulär som följer bageriets riktiga hämtregler (2 dagars framförhållning, tis–lör)',
+            'Snabb och lätt: inget ramverk, inget byggsteg, automatiskt testad',
         ],
         stack: ['HTML', 'CSS', 'JavaScript', 'SVG'],
         live: 'https://sp1zy.github.io/cakery/',
@@ -108,17 +109,17 @@ export const WORK = [
     {
         id: 'northwind-intranet',
         name: 'Northwind Intranet',
-        kind: 'Client project',
-        category: 'Company intranet',
+        kind: 'Kundprojekt',
+        category: 'Intranät',
         year: '2026',
-        tagline: 'One home for a company\'s news, documents and tools, with an AI assistant.',
+        tagline: 'Ett hem för företagets nyheter, dokument och verktyg, med en AI-assistent.',
         summary:
-            'A company intranet that gives employees one place for news, documents, tools and discussions, with an AI assistant that answers from cited sources and an Admin Mode so non-technical staff can publish safely. We built it for a client; this public version is rebranded as the fictional company Northwind.',
+            'Ett intranät som ger de anställda ett ställe för nyheter, dokument, verktyg och diskussioner, med en AI-assistent som svarar med källhänvisningar och ett adminläge så att personal utan teknisk bakgrund kan publicera säkert. Vi byggde det åt en kund; den här publika versionen är omdöpt till det fiktiva företaget Northwind.',
         built: [
-            'AI assistant that shows its sources, with saved chats you can reopen',
-            'Admin Mode: staff unlock editing in place, with a live-changes banner',
-            'Bulletin board, knowledge hub and marketing hub with search, filters and file previews',
-            'English and Swedish, light and dark mode, keyboard shortcuts and a guided tour',
+            'AI-assistent som visar sina källor, med sparade chattar du kan öppna igen',
+            'Adminläge: personalen låser upp redigering direkt på sidan, med en banner för liveändringar',
+            'Anslagstavla, kunskapsbank och marknadsföringsnav med sök, filter och förhandsvisning av filer',
+            'Svenska och engelska, ljust och mörkt läge, kortkommandon och en guidad visning',
         ],
         stack: ['HTML', 'CSS', 'JavaScript', 'SVG'],
         live: 'https://sp1zy.github.io/northwind/',
@@ -127,17 +128,17 @@ export const WORK = [
     {
         id: 'arkiv',
         name: 'Arkiv',
-        kind: 'Studio product',
-        category: 'Encrypted vault app',
+        kind: 'Egen produkt',
+        category: 'Krypterad valvapp',
         year: '2026',
-        tagline: 'An app for IDs, contracts and work photos that nobody else can read.',
+        tagline: 'En app för id-handlingar, avtal och jobbilder som ingen annan kan läsa.',
         summary:
-            'Secure storage for important documents, photos and videos that installs straight from the browser. Every file is encrypted on the phone with a key only the owner\'s PIN or Face ID can unlock. No server, no account, and nothing readable is ever stored.',
+            'Säker lagring av viktiga dokument, bilder och videor som installeras direkt från webbläsaren. Varje fil krypteras på telefonen med en nyckel som bara ägarens PIN-kod eller Face ID kan låsa upp. Ingen server, inget konto, och inget läsbart sparas någonsin.',
         built: [
-            'AES-256 encryption of every file, thumbnail and file name, done on the device',
-            'Face ID unlock through passkeys, plus a decoy PIN that opens a separate vault',
-            'Encrypted backups that restore on a new phone',
-            'Works offline and installs like a normal app',
+            'AES-256-kryptering av varje fil, miniatyrbild och filnamn, direkt på enheten',
+            'Upplåsning med Face ID via passkeys, plus en lock-PIN som öppnar ett separat valv',
+            'Krypterade säkerhetskopior som kan återställas på en ny telefon',
+            'Fungerar offline och installeras som en vanlig app',
         ],
         stack: ['JavaScript', 'Web Crypto API', 'WebAuthn', 'IndexedDB', 'PWA'],
         live: 'https://sp1zy.github.io/stash/',

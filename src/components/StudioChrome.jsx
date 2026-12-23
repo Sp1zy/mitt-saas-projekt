@@ -41,7 +41,7 @@ export function ApexMark({ className = 'w-8 h-8' }) {
 // compact: on phones only the mark shows (the home header needs the room for the chapter pill).
 export function StudioLogo({ tagline = false, compact = false }) {
     return (
-        <Link to="/" className="flex items-center gap-2.5 text-ink shrink-0" aria-label="ApexDesk home">
+        <Link to="/" className="flex items-center gap-2.5 text-ink shrink-0" aria-label="ApexDesk startsida">
             <ApexMark />
             <span className={`flex-col leading-none ${compact ? 'hidden sm:flex' : 'flex'}`}>
                 <span className="font-bold text-lg tracking-[0.06em]">APEXDESK</span>
@@ -51,11 +51,12 @@ export function StudioLogo({ tagline = false, compact = false }) {
     );
 }
 
+// `phone: true` = the one link that stays visible on small screens.
 const NAV = [
-    { to: '/work', label: 'Work' },
-    { to: '/#services', label: 'Services' },
-    { to: '/#process', label: 'Process' },
-    { to: '/#contact', label: 'Contact' },
+    { to: '/#priser', label: 'Priser', phone: true },
+    { to: '/work', label: 'Arbete' },
+    { to: '/#services', label: 'Tjänster' },
+    { to: '/#contact', label: 'Kontakt' },
 ];
 
 // On the home page the header is part of the scroll story. Pass `chapter` (label of the
@@ -86,13 +87,13 @@ export function StudioHeader({ chapter, chapterNo, scrolled = true }) {
                         </span>
                     )}
                 </div>
-                <nav className="flex items-center gap-5 sm:gap-7 text-sm font-semibold text-ink-soft" aria-label="Main">
+                <nav className="flex items-center gap-5 sm:gap-7 text-sm font-semibold text-ink-soft" aria-label="Huvudmeny">
                     {NAV.map((item) => (
                         <Link
                             key={item.to}
                             to={item.to}
                             className={`hover:text-ink transition-colors ${
-                                item.to !== '/work' ? 'hidden md:inline' : story ? 'hidden sm:inline' : ''
+                                !item.phone ? 'hidden md:inline' : story ? 'hidden sm:inline' : ''
                             }`}
                         >
                             {item.label}
@@ -102,7 +103,7 @@ export function StudioHeader({ chapter, chapterNo, scrolled = true }) {
                         to="/#contact"
                         className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-4 sm:px-5 py-2 rounded-full transition-all whitespace-nowrap"
                     >
-                        Get a quote
+                        Kom igång
                     </Link>
                 </nav>
             </div>
@@ -118,10 +119,10 @@ export function StudioFooter() {
                     <StudioLogo tagline />
                 </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
-                    <Link to="/work" className="hover:text-ink transition-colors">Our work</Link>
-                    <Link to="/rent" className="hover:text-ink transition-colors">Lead-finder system</Link>
-                    <Link to="/terms" className="hover:text-ink transition-colors">Terms</Link>
-                    <Link to="/privacy" className="hover:text-ink transition-colors">Privacy</Link>
+                    <Link to="/work" className="hover:text-ink transition-colors">Vårt arbete</Link>
+                    <Link to="/rent" className="hover:text-ink transition-colors">Lead-finder (engelska)</Link>
+                    <Link to="/terms" className="hover:text-ink transition-colors">Villkor</Link>
+                    <Link to="/privacy" className="hover:text-ink transition-colors">Integritet</Link>
                     <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-ink transition-colors">{STUDIO_EMAIL}</a>
                 </div>
                 <p className="text-xs text-ink-soft/70">
