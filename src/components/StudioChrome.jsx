@@ -45,7 +45,7 @@ export function StudioLogo({ tagline = false, compact = false }) {
             <ApexMark />
             <span className={`flex-col leading-none ${compact ? 'hidden sm:flex' : 'flex'}`}>
                 <span className="font-bold text-lg tracking-[0.06em]">APEXDESK</span>
-                {tagline && <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-ink-soft">NEXT GENERATION WORKFLOWS</span>}
+                {tagline && <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-ink-soft">HEMSIDOR FÖR LOKALA FÖRETAG</span>}
             </span>
         </Link>
     );
@@ -120,17 +120,14 @@ export function StudioFooter() {
                 </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
                     <Link to="/work" className="hover:text-ink transition-colors">Vårt arbete</Link>
-                    <Link to="/rent" className="hover:text-ink transition-colors">Lead-finder (engelska)</Link>
                     <Link to="/terms" className="hover:text-ink transition-colors">Villkor</Link>
                     <Link to="/privacy" className="hover:text-ink transition-colors">Integritet</Link>
                     <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-ink transition-colors">{STUDIO_EMAIL}</a>
                 </div>
                 <p className="text-xs text-ink-soft/70">
-                    &copy; {new Date().getFullYear()} ApexDesk LLC
-                    {/* Employee login to the virtual office. Kept quiet on purpose. */}
-                    <a href="https://office.getapexdesk.com" rel="nofollow" className="ml-4 text-ink-soft/40 hover:text-ink transition-colors">
-                        Staff
-                    </a>
+                    {/* Add the org number here once the enskild firma is registered. /rent and
+                        office.getapexdesk.com still work, they are just not linked for customers. */}
+                    &copy; {new Date().getFullYear()} ApexDesk · Christian Stråhle, Malmö
                 </p>
             </div>
         </footer>

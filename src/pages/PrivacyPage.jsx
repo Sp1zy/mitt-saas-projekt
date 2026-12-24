@@ -1,6 +1,9 @@
 import { Link } from 'react-router';
 import { StudioLogo } from '../components/StudioChrome.jsx';
+import { STUDIO_EMAIL } from '../data/work.js';
 
+// Swedish, written for the website packages on the home page (Start / Växa / Boka).
+// Keep in step with PACKAGES in StudioPage.jsx and apexdesk/outreach/quote-template.md.
 export function PrivacyPage() {
     return (
         <div className="min-h-screen w-full bg-cream text-ink font-display antialiased">
@@ -8,64 +11,48 @@ export function PrivacyPage() {
                 <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
                     <StudioLogo />
                     <Link to="/" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                        &larr; Back to home
+                        &larr; Till startsidan
                     </Link>
                 </div>
             </header>
 
             <main className="max-w-3xl mx-auto px-6 py-16">
                 <div className="mb-10 pb-6 border-b border-ink/15">
-                    <span className="text-xs font-bold uppercase tracking-widest text-accent">Data & Security</span>
-                    <h1 className="text-4xl font-extrabold text-ink mt-2 mb-3">Privacy Policy</h1>
-                    <p className="text-ink-soft text-sm">Last updated: December 2026</p>
+                    <span className="text-xs font-bold uppercase tracking-widest text-accent">Integritet</span>
+                    <h1 className="text-4xl font-extrabold text-ink mt-2 mb-3">Integritetspolicy</h1>
+                    <p className="text-ink-soft text-sm">Senast uppdaterad: december 2026</p>
                 </div>
 
                 <div className="space-y-8 text-ink-soft text-sm leading-relaxed">
                     <section>
-                        <h2 className="text-lg font-bold text-ink mb-3">1. Information We Collect</h2>
-                        <p>
-                            We collect the basic information needed to run the system on your
-                            behalf: your contact email, your target location and niche, and
-                            billing details for paid plans. We also process public business
-                            listings data (name, address, phone, rating) used to build the shop
-                            pages and messages.
-                        </p>
+                        <h2 className="text-lg font-bold text-ink mb-3">1. Personuppgiftsansvarig</h2>
+                        <p>Christian Stråhle (ApexDesk), Malmö, är ansvarig för de personuppgifter som beskrivs här. Kontakt: <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink underline">{STUDIO_EMAIL}</a>.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-ink mb-3">2. Payment Processing</h2>
-                        <p>
-                            Payment information (cards, billing details) is directly handled and
-                            stored by our payment provider. ApexDesk never stores full payment
-                            credentials on its own servers.
-                        </p>
+                        <h2 className="text-lg font-bold text-ink mb-3">2. När du kontaktar oss</h2>
+                        <p>Skickar du en förfrågan via formuläret eller mejlar oss sparar vi ditt namn, din e-post, ditt företag och det du skriver. Vi använder uppgifterna för att svara dig och ta fram en offert, och för att sköta avtalet om du blir kund. Uppgifterna sparas så länge vi har kontakt och, för kunder, så länge bokföringslagen kräver.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-ink mb-3">3. How We Use Your Data</h2>
-                        <p>
-                            Your information is used exclusively to run the system for you,
-                            process payments, and communicate about your plan. We never sell,
-                            rent, or trade your information to third parties.
-                        </p>
+                        <h2 className="text-lg font-bold text-ink mb-3">3. Företag vi kontaktar</h2>
+                        <p>Vi letar efter lokala företag som saknar en fungerande hemsida. För det använder vi uppgifter som företaget självt har publicerat, till exempel på Google Maps, hitta.se och Instagram: företagsnamn, adress, telefon, e-post och betyg. Vi gör det med stöd av berättigat intresse, för att erbjuda en tjänst som kan vara relevant för företaget.</p>
+                        <p>Säger du ”nej tack” hör vi inte av oss igen och sparar bara det som behövs för att komma ihåg det. Du kan när som helst be oss radera dina uppgifter.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-ink mb-3">4. Shop & Business Data</h2>
-                        <p>
-                            The shop names, addresses, phone numbers, and ratings used to build
-                            pages and messages come from public map listings. We do not collect
-                            or store any private information about the shop owners beyond what
-                            is already publicly listed.
-                        </p>
+                        <h2 className="text-lg font-bold text-ink mb-3">4. Vi delar inte dina uppgifter</h2>
+                        <p>Vi säljer aldrig uppgifter vidare. De lagras hos de tjänster vi använder för att driva verksamheten, som Google (e-post) och vår webbhotelleverantör.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-bold text-ink mb-3">5. Security</h2>
-                        <p>
-                            We maintain reasonable administrative and technical safeguards to
-                            protect the information you share with us.
-                        </p>
+                        <h2 className="text-lg font-bold text-ink mb-3">5. Dina rättigheter</h2>
+                        <p>Du har rätt att få veta vilka uppgifter vi har om dig, att få dem rättade eller raderade och att invända mot att vi använder dem. Mejla <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink underline">{STUDIO_EMAIL}</a>. Är du missnöjd kan du klaga hos Integritetsskyddsmyndigheten (IMY).</p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-lg font-bold text-ink mb-3">6. Cookies</h2>
+                        <p>Den här sidan använder inga spårningscookies och ingen annonsspårning.</p>
                     </section>
                 </div>
             </main>

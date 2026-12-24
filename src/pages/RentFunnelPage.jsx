@@ -439,7 +439,7 @@ export function RentFunnelPage() {
             {/* FOOTER */}
             <footer className="bg-cream border-t border-ink/10 py-8 px-6">
                 <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-soft">
-                    <p>&copy; {new Date().getFullYear()} ApexDesk LLC</p>
+                    <p>&copy; {new Date().getFullYear()} ApexDesk · Christian Stråhle, Malmö</p>
                     <div className="flex items-center gap-6">
                         <Link to="/terms" className="hover:text-ink transition-colors">Terms</Link>
                         <Link to="/privacy" className="hover:text-ink transition-colors">Privacy</Link>

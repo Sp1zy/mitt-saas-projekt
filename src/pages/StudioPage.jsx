@@ -404,7 +404,7 @@ export function StudioPage() {
             <section id="priser" data-chapter="priser" className="bg-panel-dark py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
                     <ChapterHead n="01" kicker="Paket och priser" title="Fast pris. Inga överraskningar.">
-                        <p className="text-sm text-ink-soft max-w-xs">Alla priser exkl. moms. Ingen bindningstid på månadskostnaden.</p>
+                        <p className="text-sm text-ink-soft max-w-xs">Fasta priser, inga dolda avgifter. Ingen bindningstid på månadskostnaden.</p>
                     </ChapterHead>
 
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
