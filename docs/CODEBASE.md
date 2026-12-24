@@ -12,6 +12,7 @@ which was removed. Routes today:
 | --- | --- | --- |
 | `/` | `pages/StudioPage.jsx` | ApexDesk web studio, told as a scroll story (chapters 00–05): hero, Our work grid, services (sticky example screenshot that swaps per service), process (sticky project-status card), quote form (opens a mailto), FAQ |
 | `/work` | `pages/WorkPage.jsx` | Case studies, one `<article id={project.id}>` each, so `/work#arkiv` deep-links |
+| `/content` | `pages/ContentPage.jsx` | ApexDesk Content: short videos (Reels/TikTok/Shorts). Hero phone, word ticker, before/after player (DIY vs ours, same Sigh ad), reel grid, services, comparison, 3 packages with no prices (button picks the package in the sample form), FAQ, free-sample form + WhatsApp. Teaser = home chapter 03 "Video" (`#video`) |
 | `/rent` | `pages/RentFunnelPage.jsx` | "Claude, pay my rent" lead-finder funnel (was `/` before) |
 | `/terms`, `/privacy` | legal pages | Text still describes the lead-finder service |
 | `/showcase/halo-residences/` | static, `public/showcase/` | Cinematic scroll concept (fictional penthouse tower) plus a floor picker for every home (`residences.js`: data, stacking plan, home panel, `#residence-18B` deep links). Not part of the React app; see `docs/CINEMATIC_SCROLL.md` |
@@ -20,6 +21,7 @@ which was removed. Routes today:
 - `src/components/useScrollStory.js`: home page scroll engine (IntersectionObserver chapters → header pill + side dots, `.reveal` → `.in`, top progress bar, header `scrolled` state, hero mark parallax) and `useActiveStep` for the sticky visuals. Styles in the scroll-story block of `src/index.css`; all off under `prefers-reduced-motion`.
 - `src/components/StudioChrome.jsx`: `ApexMark` (SVG trace of the logo in `public/brand/apexdesk-logo.png`, same drawing as `public/favicon.svg`), `StudioLogo` (used on every page), `StudioHeader` (optional `chapter`/`chapterNo`/`scrolled` props for the home scroll story), `StudioFooter` (includes the quiet Staff link to office.getapexdesk.com).
 - Theme: dark brand colours from the logo + Lexend, set as tokens in `src/index.css`. Old token names kept (`cream` = background, `ink` = text, `accent` = white, `on-accent` = text on white buttons).
+- `src/data/content.js` + `src/components/ContentBlocks.jsx`: content copy/packages (`@getapexdesk` DM links, no prices) and the shared `BeforeAfter` (`compact` on the home page), `ReelGrid`, `PhoneFrame`, `DmButton`, `RecDot`. Contact on /content: free-sample form (`#contact`, opens an email like the quote form) first, WhatsApp (`whatsappLink()`, +46 73 336 74 27) second, Instagram small. Site language: English (switched from Swedish Dec 2026; package names Start / Grow / Booking). Videos + posters in `public/content/` (720x1280; `sigh-redalert-01-diy.mp4` is a flat re-render of the same ad: no captions, narrator, camera moves, sfx or end card). The red `--color-rec` dot is the only extra colour.
 - `src/components/BrowserFrame.jsx`: screenshot in a browser-window frame.
 - `src/components/useScrollToHash.js`: scrolls to `#anchor` (or top) on route change; react-router doesn't.
 

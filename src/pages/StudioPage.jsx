@@ -5,143 +5,144 @@ import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { useScrollToHash } from '../components/useScrollToHash.js';
 import { useActiveStep, useScrollStory } from '../components/useScrollStory.js';
 import { WORK, STUDIO_EMAIL, workImage } from '../data/work.js';
+import { BeforeAfter, RecDot } from '../components/ContentBlocks.jsx';
 
 const SERVICES = [
     {
         n: '01',
-        title: 'Hemsidor för lokala företag',
-        body: 'Butiker, bagerier, salonger och restauranger. En snabb sida som visar vad du säljer, var du finns och när du har öppet, och som gör det lätt att ringa eller beställa.',
+        title: 'Websites for local businesses',
+        body: 'Shops, bakeries, salons and restaurants. A fast site that shows what you sell, where you are and when you are open, and makes it easy to call or order.',
         example: 'munamii-cakery',
     },
     {
         n: '02',
-        title: 'Boknings- och beställningssystem',
-        body: 'Kunderna bokar en tid eller beställer på nätet, och du får färre samtal. Vi löser det svåra: riktiga lediga tider, inga dubbelbokningar och betalning via leverantörer du redan använder.',
+        title: 'Booking and ordering systems',
+        body: 'Customers book a time or order online, and you get fewer calls. We handle the hard parts: real available times, no double bookings and payment through providers you already use.',
         example: 'dot-and-dapper',
     },
     {
         n: '03',
-        title: 'Webbappar och interna verktyg',
-        body: 'Intranät, dashboards och säkra appar för ditt team. Byggda så att de som använder dem varje dag kan uppdatera innehållet själva.',
+        title: 'Web apps and internal tools',
+        body: 'Intranets, dashboards and secure apps for your team. Built so the people who use them every day can update the content themselves.',
         example: 'northwind-intranet',
     },
     {
         n: '04',
-        title: '3D- och interaktiva produktbyggare',
-        body: 'Låt kunderna sätta ihop sin egen produkt och se den live innan de köper, oavsett om det är en bukett, en tårta eller en möbel.',
+        title: '3D and interactive product builders',
+        body: 'Let customers put together their own product and see it live before they buy, whether it is a bouquet, a cake or a piece of furniture.',
         example: 'bouquet-studio',
     },
 ];
 
 // Fixed website packages. Same numbers as the internal price list
 // (Sigh Business/apexdesk/outreach/quote-template.md): change both together.
-// `need` is the matching option in the quote form, so "Välj" pre-selects it.
+// `need` is the matching option in the quote form, so "Choose" pre-selects it.
 const PACKAGES = [
     {
         name: 'Start',
-        price: '4 000 kr',
-        monthly: '199 kr/mån',
-        pitch: 'För dig som behöver synas på nätet, snabbt.',
+        price: '4,000 SEK',
+        monthly: '199 SEK/month',
+        pitch: 'For businesses that need to be found online, fast.',
         features: [
-            'En sida med allt viktigt: tjänster eller meny, omdömen, öppettider, karta och kontakt',
-            'Byggd för mobilen först',
-            'Webbhotell, SSL och domän ingår',
-            'Små ändringar av text och bilder ingår (30 min/mån)',
+            'One page with everything that matters: services or menu, reviews, opening hours, map and contact',
+            'Built for mobile first',
+            'Hosting, SSL and domain included',
+            'Small text and image changes included (30 min/month)',
         ],
-        note: '14 dagar gratis att prova',
-        need: 'Start-paketet (4 000 kr)',
+        note: '14 days free to try',
+        need: 'Start package (4,000 SEK)',
     },
     {
-        name: 'Växa',
-        price: '7 500 kr',
-        monthly: '399 kr/mån',
-        pitch: 'För dig som vill ha fler kunder från Google.',
+        name: 'Grow',
+        price: '7,500 SEK',
+        monthly: '399 SEK/month',
+        pitch: 'For businesses that want more customers from Google.',
         features: [
-            'Upp till 5 sidor',
-            'Koppling till ditt boknings- eller beställningssystem (Bokadirekt, Fresha, Wolt m.fl.)',
-            'Vi snyggar till din Google-företagsprofil',
-            'Lokal SEO: rätt titlar, beskrivningar och sökord',
-            'Ändringar ingår (1 h/mån)',
+            'Up to 5 pages',
+            'Connected to your booking or ordering system (Bokadirekt, Fresha, Wolt and others)',
+            'We tidy up your Google Business Profile',
+            'Local SEO: the right titles, descriptions and keywords',
+            'Changes included (1 h/month)',
         ],
-        note: '14 dagar gratis att prova',
-        need: 'Växa-paketet (7 500 kr)',
+        note: '14 days free to try',
+        need: 'Grow package (7,500 SEK)',
         featured: true,
     },
     {
-        name: 'Boka',
-        price: '15 000 kr',
+        name: 'Booking',
+        price: '15,000 SEK',
         from: true,
-        monthly: '699 kr/mån',
-        pitch: 'För dig som tar emot bokningar eller beställningar.',
+        monthly: '699 SEK/month',
+        pitch: 'For businesses that take bookings or orders.',
         features: [
-            'Eget bokningssystem med riktiga lediga tider',
-            'Inga dubbelbokningar, aldrig',
-            'Bekräftelse via e-post till kunden',
-            'Enkel adminvy för dig och personalen',
-            'Ändringar ingår (2 h/mån) och förtur på support',
+            'Your own booking system with real available times',
+            'No double bookings, ever',
+            'Email confirmation to the customer',
+            'Simple admin view for you and your staff',
+            'Changes included (2 h/month) and priority support',
         ],
-        note: 'Halva vid beställning, halva vid lansering',
-        need: 'Boka-paketet (från 15 000 kr)',
+        note: 'Half when you order, half at launch',
+        need: 'Booking package (from 15,000 SEK)',
         example: 'dot-and-dapper',
     },
 ];
 
 const ADDONS = [
-    ['Extra sida', '500 kr'],
-    ['Google-företagsprofil från grunden', '1 000 kr'],
-    ['Enkel logotyp', '1 500 kr'],
-    ['Redigering av dina egna bilder', '500 kr'],
-    ['Flytt av befintlig hemsida', '1 500 kr'],
-    ['Arbete utöver det som ingår', '500 kr/h'],
+    ['Extra page', '500 SEK'],
+    ['Google Business Profile from scratch', '1,000 SEK'],
+    ['Simple logo', '1,500 SEK'],
+    ['Editing your own photos', '500 SEK'],
+    ['Moving an existing website', '1,500 SEK'],
+    ['Work beyond what is included', '500 SEK/h'],
 ];
 
 const PROCESS = [
-    { n: '1', title: 'Berätta vad du behöver', body: 'Välj ett paket eller beskriv vad du vill ha med några rader. Vi svarar inom ett dygn med frågor och ett fast pris.' },
-    { n: '2', title: 'Vi designar och bygger', body: 'Du får en testlänk tidigt och ser sidan växa fram. Med Start och Växa har du 14 dagar på dig att prova innan du betalar något.' },
-    { n: '3', title: 'Lansering', body: 'Vi lägger ut sidan på din egen domän. Koden, designen och kontona är dina.' },
-    { n: '4', title: 'Ändringar när du behöver', body: 'Nya produkter, nya priser, en ny sida: säg till så fixar vi det. Mindre ändringar ingår i månadskostnaden.' },
+    { n: '1', title: 'Tell us what you need', body: 'Choose a package or describe what you want in a few lines. We reply within a day with questions and a fixed price.' },
+    { n: '2', title: 'We design and build', body: 'You get a test link early and watch the site take shape. With Start and Grow you have 14 days to try it before you pay anything.' },
+    { n: '3', title: 'Launch', body: 'We put the site live on your own domain. The code, the design and the accounts are yours.' },
+    { n: '4', title: 'Changes when you need them', body: 'New products, new prices, a new page: let us know and we will sort it. Smaller changes are included in the monthly fee.' },
 ];
 
 const FAQS = [
     {
-        q: 'Vad kostar en hemsida?',
-        a: 'Våra paket har fasta priser: Start 4 000 kr, Växa 7 500 kr och Boka från 15 000 kr, plus en månadskostnad från 199 kr för drift, domän och ändringar. Behöver du något annat, till exempel en webbapp, får du ett fast pris innan vi börjar.',
+        q: 'How much does a website cost?',
+        a: 'Our packages have fixed prices: Start 4,000 SEK, Grow 7,500 SEK and Booking from 15,000 SEK, plus a monthly fee from 199 SEK for hosting, domain and changes. If you need something else, like a web app, you get a fixed price before we start.',
     },
     {
-        q: 'Hur fungerar de 14 gratisdagarna?',
-        a: 'Vi bygger din sida på en testlänk och du får en runda ändringar. Efter 14 dagar bestämmer du: ja, då betalar du och sidan flyttas till din domän. Nej, då tar vi ner den och det kostar dig ingenting. Gäller Start och Växa.',
+        q: 'How do the 14 free days work?',
+        a: 'We build your site on a test link and you get one round of changes. After 14 days you decide. Yes: you pay and the site moves to your domain. No: we take it down and it costs you nothing. Applies to Start and Grow.',
     },
     {
-        q: 'Vad ingår i månadskostnaden?',
-        a: 'Webbhotell, SSL-certifikat, domän och mindre ändringar av text och bilder varje månad. Ingen bindningstid, en månads uppsägning.',
+        q: 'What is included in the monthly fee?',
+        a: 'Hosting, SSL certificate, domain and small text and image changes every month. No lock-in period, one month notice.',
     },
     {
-        q: 'Hur lång tid tar det?',
-        a: 'En enkel företagssida är ofta klar på en till två veckor. Större system delas upp i delmål som du kan se och testa längs vägen.',
+        q: 'How long does it take?',
+        a: 'A simple business site is often ready in one to two weeks. Bigger systems are split into milestones you can see and test along the way.',
     },
     {
-        q: 'Vem äger hemsidan?',
-        a: 'Du. Koden, designfilerna och domänen är dina från dagen vi lämnar över.',
+        q: 'Who owns the website?',
+        a: 'You do. The code, the design files and the domain are yours from the day we hand over.',
     },
     {
-        q: 'Kan ni jobba på en sida vi redan har?',
-        a: 'Ja. Vi kan lägga till en funktion, laga det som är trasigt eller fräscha upp en gammal sida utan att börja om.',
+        q: 'Can you work on a site we already have?',
+        a: 'Yes. We can add a feature, fix what is broken or freshen up an old site without starting over.',
     },
 ];
 
 const NEEDS = [
     ...PACKAGES.map((p) => p.need),
-    'Webbapp eller internt verktyg',
-    '3D- eller interaktiv produktbyggare',
-    'Ändringar på en befintlig sida',
-    'Något annat',
+    'Web app or internal tool',
+    '3D or interactive product builder',
+    'Changes to an existing site',
+    'Something else',
 ];
 
 const inputClass =
     'w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent';
 const labelClass = 'block text-xs font-semibold text-white/50 mb-1';
 
-// `need` / `setNeed` live in the page, so a package card's "Välj" button can pre-select it.
+// `need` / `setNeed` live in the page, so a package card's "Choose" button can pre-select it.
 function QuoteForm({ need, setNeed }) {
     const [sent, setSent] = useState(false);
 
@@ -149,13 +150,13 @@ function QuoteForm({ need, setNeed }) {
     function handleSubmit(e) {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
-        const subject = `Offertförfrågan: ${data.get('need')} (${data.get('business') || data.get('name')})`;
+        const subject = `Quote request: ${data.get('need')} (${data.get('business') || data.get('name')})`;
         const body = [
-            `Namn: ${data.get('name')}`,
-            `E-post: ${data.get('email')}`,
-            `Företag: ${data.get('business') || '-'}`,
-            `Nuvarande hemsida: ${data.get('website') || '-'}`,
-            `Söker: ${data.get('need')}`,
+            `Name: ${data.get('name')}`,
+            `Email: ${data.get('email')}`,
+            `Business: ${data.get('business') || '-'}`,
+            `Current website: ${data.get('website') || '-'}`,
+            `Looking for: ${data.get('need')}`,
             '',
             data.get('message'),
         ].join('\n');
@@ -167,26 +168,26 @@ function QuoteForm({ need, setNeed }) {
         <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label htmlFor="q-name" className={labelClass}>Ditt namn *</label>
+                    <label htmlFor="q-name" className={labelClass}>Your name *</label>
                     <input id="q-name" name="name" type="text" required autoComplete="name" className={inputClass} />
                 </div>
                 <div>
-                    <label htmlFor="q-email" className={labelClass}>E-post *</label>
+                    <label htmlFor="q-email" className={labelClass}>Email *</label>
                     <input id="q-email" name="email" type="email" required autoComplete="email" className={inputClass} />
                 </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label htmlFor="q-business" className={labelClass}>Företagets namn</label>
+                    <label htmlFor="q-business" className={labelClass}>Business name</label>
                     <input id="q-business" name="business" type="text" autoComplete="organization" className={inputClass} />
                 </div>
                 <div>
-                    <label htmlFor="q-website" className={labelClass}>Nuvarande hemsida, om du har en</label>
-                    <input id="q-website" name="website" type="text" placeholder="dittforetag.se" className={inputClass} />
+                    <label htmlFor="q-website" className={labelClass}>Current website, if you have one</label>
+                    <input id="q-website" name="website" type="text" placeholder="yourbusiness.se" className={inputClass} />
                 </div>
             </div>
             <div>
-                <label htmlFor="q-need" className={labelClass}>Vad behöver du? *</label>
+                <label htmlFor="q-need" className={labelClass}>What do you need? *</label>
                 <select id="q-need" name="need" required value={need} onChange={(e) => setNeed(e.target.value)} className={inputClass}>
                     {NEEDS.map((need) => (
                         <option key={need} value={need} className="bg-panel-black">{need}</option>
@@ -194,23 +195,23 @@ function QuoteForm({ need, setNeed }) {
                 </select>
             </div>
             <div>
-                <label htmlFor="q-message" className={labelClass}>Berätta lite mer *</label>
+                <label htmlFor="q-message" className={labelClass}>Tell us a bit more *</label>
                 <textarea
                     id="q-message"
                     name="message"
                     rows={4}
                     required
-                    placeholder="Vad gör ditt företag, och vad ska sidan hjälpa till med?"
+                    placeholder="What does your business do, and what should the site help with?"
                     className={inputClass}
                 />
             </div>
             <button type="submit" className="w-full bg-accent hover:bg-accent-dark text-on-accent font-bold py-3 rounded-full transition-all">
-                Skicka förfrågan
+                Send request
             </button>
             <p className="text-[11px] text-center text-white/40" aria-live="polite">
                 {sent
-                    ? `Ditt e-postprogram ska öppnas med meddelandet ifyllt. Hände inget? Skriv till ${STUDIO_EMAIL}.`
-                    : 'Öppnar ditt e-postprogram med meddelandet ifyllt.'}
+                    ? `Your email app should open with the message filled in. Nothing happened? Write to ${STUDIO_EMAIL}.`
+                    : 'Opens your email app with the message filled in.'}
             </p>
         </form>
     );
@@ -220,11 +221,12 @@ function QuoteForm({ need, setNeed }) {
 // ([data-chapter]); the one in view is named in the header pill and lit in the side dots.
 const CHAPTERS = [
     { id: 'intro', label: 'Intro' },
-    { id: 'priser', label: 'Priser' },
-    { id: 'services', label: 'Tjänster' },
-    { id: 'process', label: 'Så funkar det' },
-    { id: 'contact', label: 'Kontakt' },
-    { id: 'faq', label: 'Frågor' },
+    { id: 'priser', label: 'Pricing' },
+    { id: 'services', label: 'Services' },
+    { id: 'video', label: 'Video' },
+    { id: 'process', label: 'How it works' },
+    { id: 'contact', label: 'Contact' },
+    { id: 'faq', label: 'FAQ' },
 ];
 
 function ChapterHead({ n, kicker, title, children, className = 'mb-12' }) {
@@ -272,7 +274,7 @@ function ProcessStatus({ active, compact = false }) {
                 <div className="flex items-center justify-between gap-4 text-xs mb-2">
                     <span key={active} className="font-bold text-ink truncate animate-pill-in">{step.title}</span>
                     <span className="text-muted font-semibold uppercase tracking-[0.18em] shrink-0">
-                        Steg {step.n} / {PROCESS.length}
+                        Step {step.n} / {PROCESS.length}
                     </span>
                 </div>
                 {fill}
@@ -283,9 +285,9 @@ function ProcessStatus({ active, compact = false }) {
     return (
         <div className="sticky top-[max(7rem,calc(50vh-14rem))] rounded-2xl border border-ink/10 bg-cream/60 p-8" aria-hidden="true">
             <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-muted mb-8">
-                <span>Projektstatus</span>
+                <span>Project status</span>
                 <span>
-                    Steg {step.n} / {PROCESS.length}
+                    Step {step.n} / {PROCESS.length}
                 </span>
             </div>
             <div className="h-32 mb-6 overflow-hidden">
@@ -338,7 +340,7 @@ export function StudioPage() {
             <StudioHeader chapter={CHAPTERS[chapterIndex].label} chapterNo={`0${chapterIndex}`} scrolled={scrolled} />
 
             {/* Chapter dots on wide screens, like the CV page. */}
-            <nav className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-4" aria-label="Sidans kapitel">
+            <nav className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-4" aria-label="Page chapters">
                 {CHAPTERS.map((c, i) => (
                     <Link key={c.id} to={`/#${c.id}`} className="group flex items-center gap-3 py-1" aria-label={c.label} aria-current={c.id === chapter ? 'true' : undefined}>
                         <span className="opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft whitespace-nowrap rounded-md bg-cream/90 border border-ink/10 px-2 py-1">
@@ -362,28 +364,28 @@ export function StudioPage() {
                 </div>
                 <div className="relative flex-1 flex items-center w-full max-w-6xl mx-auto px-6 py-16 md:py-20">
                     <div>
-                        <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-6">Hemsidor för lokala företag i Skåne</p>
+                        <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-6">Websites for local businesses in Skåne</p>
                         <h1
                             className="reveal text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.05] mb-8 max-w-4xl text-balance"
                             style={{ transitionDelay: '80ms' }}
                         >
-                            Vi bygger hemsidan som ger dig fler kunder.
+                            We build the website that brings you more customers.
                         </h1>
                         <p className="reveal text-ink-soft text-lg sm:text-xl font-light max-w-2xl leading-relaxed mb-10" style={{ transitionDelay: '160ms' }}>
-                            Kaféer, salonger, hantverkare och butiker: vi bygger en snabb, snygg sida åt dig
-                            till fast pris. Klar på en till två veckor, 14 dagar gratis att prova, och allt
-                            vi bygger är ditt.
+                            Cafés, salons, tradespeople and shops: we build you a fast, good-looking site
+                            at a fixed price. Ready in one to two weeks, 14 days free to try, and everything
+                            we build is yours.
                         </p>
                         <div className="reveal flex flex-wrap items-center gap-6" style={{ transitionDelay: '240ms' }}>
                             <Link to="/#priser" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
-                                Se paket och priser
+                                See packages and prices
                             </Link>
                             <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                                Se vårt arbete
+                                See our work
                             </Link>
                         </div>
                         <ul className="reveal mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft" style={{ transitionDelay: '320ms' }}>
-                            {['Från 4 000 kr', '14 dagar gratis', 'Klar på 1–2 veckor', 'Du äger allt'].map((t) => (
+                            {['From 4,000 SEK', '14 days free', 'Ready in 1–2 weeks', 'You own everything'].map((t) => (
                                 <li key={t} className="flex items-center gap-2.5">
                                     <span className="w-2.5 h-2.5 rounded-full border-2 border-accent shrink-0" aria-hidden="true" />
                                     {t}
@@ -393,18 +395,18 @@ export function StudioPage() {
                     </div>
                 </div>
                 <Link to="/#priser" className="relative mx-auto mb-8 flex flex-col items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-muted hover:text-ink transition-colors">
-                    Scrolla
+                    Scroll
                     <span className="relative block w-px h-10 bg-ink/15 overflow-hidden" aria-hidden="true">
                         <span className="story-cue absolute left-0 top-2 block w-px h-3 bg-accent" />
                     </span>
                 </Link>
             </section>
 
-            {/* 01 PACKAGES: fixed website prices, the main offer. "Välj" pre-selects the package in the quote form. */}
+            {/* 01 PACKAGES: fixed website prices, the main offer. "Choose" pre-selects the package in the quote form. */}
             <section id="priser" data-chapter="priser" className="bg-panel-dark py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="01" kicker="Paket och priser" title="Fast pris. Inga överraskningar.">
-                        <p className="text-sm text-ink-soft max-w-xs">Fasta priser, inga dolda avgifter. Ingen bindningstid på månadskostnaden.</p>
+                    <ChapterHead n="01" kicker="Packages and prices" title="Fixed price. No surprises.">
+                        <p className="text-sm text-ink-soft max-w-xs">Fixed prices, no hidden fees. No lock-in on the monthly fee.</p>
                     </ChapterHead>
 
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
@@ -419,16 +421,16 @@ export function StudioPage() {
                             >
                                 {pkg.featured && (
                                     <span className="absolute -top-3 left-7 rounded-full bg-accent text-on-accent text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
-                                        Populärast
+                                        Most popular
                                     </span>
                                 )}
                                 <h3 id={`pkg-${pkg.name}`} className="text-2xl font-bold text-ink">{pkg.name}</h3>
                                 <p className="mt-2 text-sm text-ink-soft leading-relaxed min-h-[2.5rem]">{pkg.pitch}</p>
                                 <p className="mt-6 text-4xl font-extrabold text-ink tracking-tight">
-                                    {pkg.from && <span className="text-lg font-semibold text-ink-soft mr-2">från</span>}
+                                    {pkg.from && <span className="text-lg font-semibold text-ink-soft mr-2">from</span>}
                                     {pkg.price}
                                 </p>
-                                <p className="mt-1 text-sm text-muted">engångskostnad, sedan {pkg.monthly}</p>
+                                <p className="mt-1 text-sm text-muted">one-time cost, then {pkg.monthly}</p>
                                 <ul className="mt-7 space-y-3 flex-1">
                                     {pkg.features.map((f) => (
                                         <li key={f} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
@@ -440,7 +442,7 @@ export function StudioPage() {
                                 <p className="mt-7 text-xs font-semibold uppercase tracking-[0.15em] text-ink">{pkg.note}</p>
                                 {pkg.example && (
                                     <Link to={`/work#${pkg.example}`} className="mt-2 self-start text-sm font-semibold text-ink border-b border-accent/60 hover:border-accent">
-                                        Exempel: {byId[pkg.example].name}
+                                        Example: {byId[pkg.example].name}
                                     </Link>
                                 )}
                                 <button
@@ -450,7 +452,7 @@ export function StudioPage() {
                                         pkg.featured ? 'bg-accent hover:bg-accent-dark text-on-accent' : 'border border-ink/25 text-ink hover:border-accent hover:bg-ink/[0.06]'
                                     }`}
                                 >
-                                    Välj {pkg.name}
+                                    Choose {pkg.name}
                                 </button>
                             </article>
                         ))}
@@ -458,10 +460,10 @@ export function StudioPage() {
 
                     <div className="reveal mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 border-t border-ink/15 pt-10">
                         <div className="lg:col-span-4">
-                            <h3 className="text-lg font-bold text-ink mb-2">Tillägg</h3>
+                            <h3 className="text-lg font-bold text-ink mb-2">Add-ons</h3>
                             <p className="text-sm text-ink-soft leading-relaxed">
-                                Lägg till det du behöver, till vilket paket som helst. Behöver du något
-                                större, som en webbapp, får du ett fast pris innan vi börjar.
+                                Add what you need, to any package. If you need something
+                                bigger, like a web app, you get a fixed price before we start.
                             </p>
                         </div>
                         <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10">
@@ -479,7 +481,7 @@ export function StudioPage() {
             {/* 02 SERVICES: the list scrolls, the example project stays put on the right and swaps per service. */}
             <section id="services" data-chapter="services" className="bg-cream py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="02" kicker="Mer än hemsidor" title="Från en enkel sida till ett helt bokningssystem" className="mb-12 lg:mb-4" />
+                    <ChapterHead n="02" kicker="More than websites" title="From a simple page to a full booking system" className="mb-12 lg:mb-4" />
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
                         <ol ref={servicesRef} className="lg:col-span-5 border-t border-ink/15 lg:border-t-0">
                             {SERVICES.map((s, i) => {
@@ -492,12 +494,12 @@ export function StudioPage() {
                                                 <h3 className="text-xl lg:text-2xl font-bold text-ink mb-2">{s.title}</h3>
                                                 <p className="text-ink-soft leading-relaxed mb-3">{s.body}</p>
                                                 <Link to={`/work#${s.example}`} className="text-sm font-semibold text-ink border-b border-accent/60 hover:border-accent">
-                                                    Exempel: {example.name}
+                                                    Example: {example.name}
                                                 </Link>
                                                 {/* Phones and tablets: the example sits right under its service. */}
                                                 <BrowserFrame
                                                     src={workImage(example)}
-                                                    alt={`${example.name} hemsida`}
+                                                    alt={`${example.name} website`}
                                                     url={example.live}
                                                     className="mt-6 border-white/10 lg:hidden"
                                                 />
@@ -520,7 +522,7 @@ export function StudioPage() {
                                                 className={`story-layer ${i === 0 ? 'relative' : 'absolute inset-0'} ${on ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97]'}`}
                                                 aria-hidden={!on}
                                             >
-                                                <BrowserFrame src={workImage(p)} alt={`${p.name} hemsida`} url={p.live} className="border-white/10" />
+                                                <BrowserFrame src={workImage(p)} alt={`${p.name} website`} url={p.live} className="border-white/10" />
                                             </div>
                                         );
                                     })}
@@ -544,10 +546,38 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 03 PROCESS: the steps scroll, a project-status card sticks and ticks them off. */}
+            {/* 03 VIDEO: teaser for ApexDesk Content (/content). Same before/after player as that page, smaller. */}
+            <section id="video" data-chapter="video" className="bg-panel-black py-24 px-6">
+                <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                    <div className="lg:col-span-5">
+                        <ChapterHead n="03" kicker="New: video" title="We make the videos too" className="mb-6" />
+                        <p className="reveal text-ink-soft leading-relaxed mb-6">
+                            Short videos for Reels, TikTok and Shorts: animated ads made from scratch, or
+                            your own footage edited into ready-to-post clips, with subtitles and sound.
+                        </p>
+                        <p className="reveal flex items-center gap-3 text-sm text-ink mb-8">
+                            <RecDot />
+                            Same clip, two versions. Press play and compare.
+                        </p>
+                        <div className="reveal flex flex-wrap items-center gap-6">
+                            <Link to="/content" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
+                                See our videos
+                            </Link>
+                            <Link to="/content#contact" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                                Get a free sample video
+                            </Link>
+                        </div>
+                    </div>
+                    <div className="reveal lg:col-span-7" style={{ transitionDelay: '120ms' }}>
+                        <BeforeAfter compact />
+                    </div>
+                </div>
+            </section>
+
+            {/* 04 PROCESS: the steps scroll, a project-status card sticks and ticks them off. */}
             <section id="process" data-chapter="process" className="bg-panel-dark py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="03" kicker="Så funkar det" title="Enkelt från första meddelandet till lansering" />
+                    <ChapterHead n="04" kicker="How it works" title="Simple from the first message to launch" />
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-14">
                         <div className="hidden lg:block lg:col-span-5">
                             <ProcessStatus active={activeStep} />
@@ -572,32 +602,32 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 04 CONTACT / QUOTE */}
+            {/* 05 CONTACT / QUOTE */}
             <section id="contact" data-chapter="contact" className="bg-panel-black py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                     <div className="reveal">
                         <p className="flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
-                            <span className="text-ink">04</span>
+                            <span className="text-ink">05</span>
                             <span className="h-px w-8 bg-ink/25" aria-hidden="true" />
-                            Kom igång
+                            Get started
                         </p>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-4">Berätta om ditt företag</h2>
+                        <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-4">Tell us about your business</h2>
                         <p className="text-white/50 mb-8 leading-relaxed">
-                            Några rader räcker. Vi hör av oss inom ett dygn med frågor och ett fast pris,
-                            helt utan förpliktelser.
+                            A few lines is enough. We get back to you within a day with questions and a fixed price,
+                            with no obligation.
                         </p>
                         <div className="mb-10">
-                            <span className="text-xs text-white/40 block mb-1">Eller mejla oss direkt</span>
+                            <span className="text-xs text-white/40 block mb-1">Or email us directly</span>
                             <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink font-semibold hover:text-accent transition-colors">
                                 {STUDIO_EMAIL}
                             </a>
                         </div>
                         <div className="border-l-2 border-accent/60 pl-6">
-                            <p className="font-bold text-ink mb-3">Vad händer sen?</p>
+                            <p className="font-bold text-ink mb-3">What happens next?</p>
                             <ol className="space-y-2 text-sm text-white/50">
-                                <li>1. Vi läser ditt meddelande och tittar på din nuvarande sida, om du har en.</li>
-                                <li>2. Vi svarar med frågor och ett fast pris.</li>
-                                <li>3. Du bestämmer. Inget startar förrän du säger ja.</li>
+                                <li>1. We read your message and look at your current site, if you have one.</li>
+                                <li>2. We reply with questions and a fixed price.</li>
+                                <li>3. You decide. Nothing starts until you say yes.</li>
                             </ol>
                         </div>
                     </div>
@@ -607,10 +637,10 @@ export function StudioPage() {
                 </div>
             </section>
 
-            {/* 05 FAQ */}
+            {/* 06 FAQ */}
             <section id="faq" data-chapter="faq" className="bg-cream py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="05" kicker="Bra att veta" title="Vanliga frågor" />
+                    <ChapterHead n="06" kicker="Good to know" title="Frequently asked questions" />
                     <div className="reveal border-t border-ink/15 max-w-3xl">
                         {FAQS.map((faq, index) => (
                             <div key={faq.q} className="border-b border-ink/15">

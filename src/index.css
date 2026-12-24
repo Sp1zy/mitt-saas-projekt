@@ -49,6 +49,9 @@
     --color-accent-dark: #d5dfe0;
     --color-accent-soft: #ffffff;
     --color-on-accent: #071214;
+
+    /* ApexDesk Content (/content): the one extra colour, a red "recording" dot. Use sparingly. */
+    --color-rec: #ff3b3b;
 }
 
 html {
@@ -107,7 +110,7 @@ body {
     transition: opacity 0.6s ease, scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* ---------- /work "Prova själv" cards (src/pages/WorkPage.jsx + WorkDemos.jsx) ----------
+/* ---------- /work "Try it yourself" cards (src/pages/WorkPage.jsx + WorkDemos.jsx) ----------
    Each card sets --p to its project colour; the card in the middle of the screen gets .is-active. */
 .work-card {
     border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
@@ -146,7 +149,32 @@ body {
     40%, 80% { transform: translateX(4px); }
 }
 
+/* ---------- ApexDesk Content (src/pages/ContentPage.jsx + components/ContentBlocks.jsx) ---------- */
+.rec-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-rec);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-rec) 18%, transparent), 0 0 18px var(--color-rec);
+    animation: rec-blink 1.6s steps(1) infinite;
+    flex-shrink: 0;
+}
+@keyframes rec-blink {
+    50% { opacity: 0.25; }
+}
+.content-ticker {
+    animation: content-ticker 34s linear infinite;
+}
+@keyframes content-ticker {
+    to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .rec-dot,
+    .content-ticker {
+        animation: none;
+    }
     .demo-pop,
     .demo-fade,
     .demo-shake {

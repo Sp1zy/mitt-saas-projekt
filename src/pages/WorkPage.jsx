@@ -5,7 +5,7 @@ import { useScrollToHash } from '../components/useScrollToHash.js';
 import { DEMOS } from '../components/WorkDemos.jsx';
 import { WORK } from '../data/work.js';
 
-// /work = "Prova själv": every project is a big card with a small working demo of its main
+// /work = "Try it yourself": every project is a big card with a small working demo of its main
 // selling point (WorkDemos.jsx) next to customer-facing copy from work.js (result, points, fits).
 // The card crossing the middle of the screen gets .is-active (tint in its own colour, see
 // index.css) and lights up its dot in the side nav. Cards fade in with the shared .reveal class.
@@ -54,15 +54,15 @@ export function WorkPage() {
             <StudioHeader />
 
             <section className="max-w-6xl mx-auto px-6 pt-20 pb-14">
-                <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-5">Vårt arbete</p>
+                <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-5">Our work</p>
                 <h1 className="reveal text-5xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl" style={{ transitionDelay: '80ms' }}>
-                    Prova själv.
+                    Try it yourself.
                 </h1>
                 <p className="reveal text-ink-soft text-lg max-w-2xl leading-relaxed" style={{ transitionDelay: '160ms' }}>
-                    Varje projekt nedan har en liten version du kan klicka i direkt: boka en tid, bygg en
-                    bukett eller designa en tårta. Vill du se helheten öppnar du den riktiga sidan.
+                    Every project below has a small version you can click through right here: book a time, build a
+                    bouquet or design a cake. To see the whole thing, open the real site.
                 </p>
-                <nav className="reveal mt-10 flex flex-wrap gap-2" style={{ transitionDelay: '240ms' }} aria-label="Projekt">
+                <nav className="reveal mt-10 flex flex-wrap gap-2" style={{ transitionDelay: '240ms' }} aria-label="Projects">
                     {WORK.map((p) => (
                         <a
                             key={p.id}
@@ -78,7 +78,7 @@ export function WorkPage() {
             </section>
 
             {/* Side dots (wide screens): which project you're on, click to jump. */}
-            <nav className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-4" aria-label="Hoppa till projekt">
+            <nav className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-4" aria-label="Jump to project">
                 {WORK.map((p) => (
                     <a key={p.id} href={`#${p.id}`} style={{ '--p': p.color }} className="group flex items-center gap-3" aria-label={p.name}>
                         <span className={`text-[11px] font-semibold transition-opacity ${active === p.id ? 'opacity-100 text-ink' : 'opacity-0 group-hover:opacity-100 text-ink-soft'}`}>{p.name}</span>
@@ -106,8 +106,8 @@ export function WorkPage() {
                                 <div className="rounded-2xl border border-ink/10 bg-panel-black/60 overflow-hidden">
                                     <div className="flex items-center gap-2 px-4 h-9 border-b border-ink/10">
                                         <span className="w-2 h-2 rounded-full bg-[var(--p)]" aria-hidden="true" />
-                                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-soft">Prova själv</span>
-                                        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Interaktiv</span>
+                                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-soft">Try it yourself</span>
+                                        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Interactive</span>
                                     </div>
                                     <div className="p-5 sm:p-7">{Demo ? <Demo /> : null}</div>
                                 </div>
@@ -133,7 +133,7 @@ export function WorkPage() {
                                 </ul>
 
                                 <p className="text-sm text-ink-soft mb-8">
-                                    <span className="font-semibold text-ink">Passar för:</span> {project.fits}
+                                    <span className="font-semibold text-ink">Good for:</span> {project.fits}
                                 </p>
 
                                 <div className="flex flex-wrap items-center gap-5">
@@ -143,11 +143,11 @@ export function WorkPage() {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 bg-ink hover:bg-accent-dark text-on-accent font-bold text-sm px-5 py-2.5 rounded-full transition-colors"
                                     >
-                                        Öppna live <ExternalArrow />
+                                        Open live site <ExternalArrow />
                                     </a>
                                     {project.package && (
                                         <Link to="/#priser" className="text-sm font-bold text-ink border-b-2 border-[var(--p)] pb-0.5">
-                                            Ingår i paketet {project.package}
+                                            Part of the {project.package} package
                                         </Link>
                                     )}
                                 </div>
@@ -160,13 +160,13 @@ export function WorkPage() {
 
             <section className="bg-panel-black py-20 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-5xl font-bold text-ink mb-8">Vill du ha något liknande?</h2>
+                    <h2 className="text-3xl sm:text-5xl font-bold text-ink mb-8">Want something similar?</h2>
                     <div className="flex flex-wrap items-center gap-6">
                         <Link to="/#priser" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
-                            Se paket och priser
+                            See packages and prices
                         </Link>
                         <Link to="/#contact" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                            Berätta vad du behöver
+                            Tell us what you need
                         </Link>
                     </div>
                 </div>
