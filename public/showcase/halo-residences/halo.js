@@ -9,7 +9,7 @@
 
 import { createScrollFilm, fitFrame } from './scroll-film.js?v=1';
 import { FRAME, PH_Y, drawRise, drawRoom, projectPlan } from './placeholder.js?v=2';
-import { mountResidences } from './residences.js?v=2';
+import { mountResidences } from './residences.js?v=3';
 
 // Made by scripts/make-frames.sh: 1600 px frames, plus a 960 px set for phones.
 const SMALL_SCREEN = window.matchMedia('(max-width: 760px)').matches;
@@ -168,24 +168,36 @@ let opener = null;
 let rooms = ROOMS;
 const PH_KICKER = 'Floor 27 · The Penthouse';
 let swayRaf = 0;
-const roomImages = {};
+const roomImages = {}; // still URL -> loaded image
+const loading = new Set();
 
-// Real stills win over the placeholder as soon as they exist.
-ROOMS.forEach((r) => {
-    const img = new Image();
-    img.onload = () => {
-        roomImages[r.id] = img;
-        if (current >= 0 && rooms[current].id === r.id) paintRoom(0);
-        paintThumb(r.id);
-    };
-    img.src = `rooms/${r.id}.webp`;
-});
+// Real stills win over the placeholder as soon as they exist. Penthouse rooms use
+// rooms/<id>.webp; other homes pass `img` (shared renders per home type, see residences.js).
+const stillOf = (r) => r.img || `rooms/${r.id}.webp`;
+function loadStills(set) {
+    set.forEach((r) => {
+        const src = stillOf(r);
+        if (roomImages[src] || loading.has(src)) return;
+        loading.add(src);
+        const img = new Image();
+        img.onload = () => {
+            roomImages[src] = img;
+            rooms.forEach((x) => {
+                if (stillOf(x) !== src) return;
+                if (current >= 0 && rooms[current] === x) paintRoom(0);
+                paintThumb(x.id);
+            });
+        };
+        img.src = src;
+    });
+}
+loadStills(ROOMS);
 
 function paintInto(ctx, w, h, dpr, r, sway, cover) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#0d1228';
     ctx.fillRect(0, 0, w * dpr, h * dpr);
-    const img = roomImages[r.id];
+    const img = roomImages[stillOf(r)];
     if (img) {
         // Rendered stills (rooms/<id>.webp, exported from the 3D model in explore.html) are
         // framed already: cover the whole viewer, with a slight drift that follows the sway.
@@ -262,6 +274,7 @@ function useRooms(set, kicker) {
     if (rooms !== set) {
         rooms = set;
         buildThumbs();
+        loadStills(set);
     }
     $('[data-room-kicker]').textContent = kicker;
 }

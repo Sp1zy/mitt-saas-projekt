@@ -90,19 +90,24 @@ function roomsFor(h) {
     const out = t.sea ? 'the Öresund bridge and the sunset' : 'the lights of Malmö';
     const low = m < (t.sea ? 26 : 48) ? ' At this height the neighbours are part of the view; the higher floors look over them.' : '';
     const big = t.outdoor > 30;
+    // Interior renders from the 3D model (explore.html), one set per home type. Floors 1-8 get
+    // the "low" set, where neighbouring buildings fill the windows. The balcony has no 3D space
+    // yet, so it keeps the drawn view.
+    const band = h.floor >= 25 ? 'top' : h.floor <= 8 ? 'low' : 'high';
+    const still = (room) => `rooms/homes/${h.key}-${band}-${room}.webp`;
     return [
         {
-            id: `${h.id}-living`, art: 'home-living', view, name: 'Living & kitchen', area: Math.round(t.area * 0.42),
+            id: `${h.id}-living`, art: 'home-living', img: still('living'), view, name: 'Living & kitchen', area: Math.round(t.area * 0.42),
             blurb: `Open-plan living with floor-to-ceiling glass facing ${t.aspect.toLowerCase()}, looking out over ${out}.${low}`,
             features: ['Oak floors with underfloor heating', 'Kitchen with stone worktops and integrated appliances', '2.8 m ceilings'],
         },
         {
-            id: `${h.id}-bedroom`, art: 'home-bedroom', view, name: t.beds > 1 ? 'Main bedroom' : 'Bedroom', area: Math.round(t.area * 0.16),
+            id: `${h.id}-bedroom`, art: 'home-bedroom', img: still('bedroom'), view, name: t.beds > 1 ? 'Main bedroom' : 'Bedroom', area: Math.round(t.area * 0.16),
             blurb: t.beds > 1 ? `The largest of ${t.beds} bedrooms, with built-in wardrobes and blackout blinds.` : 'A calm bedroom with built-in wardrobes and blackout blinds.',
             features: ['Built-in wardrobes', 'Blackout blinds', `${m} m above the street`],
         },
         {
-            id: `${h.id}-bath`, art: 'home-bath', view, name: 'Bathroom', area: Math.round(t.area * 0.07),
+            id: `${h.id}-bath`, art: 'home-bath', img: still('bath'), view, name: 'Bathroom', area: Math.round(t.area * 0.07),
             blurb: t.baths > 1 ? `One of ${t.baths} bathrooms, tiled floor to ceiling with a bathtub.` : 'Tiled floor to ceiling, with a bathtub and a walk-in shower.',
             features: ['Heated floor', 'Bathtub and walk-in shower', 'Washer and dryer'],
         },
