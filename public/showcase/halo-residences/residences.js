@@ -94,7 +94,7 @@ function roomsFor(h) {
     // the "low" set, where neighbouring buildings fill the windows. The balcony has no 3D space
     // yet, so it keeps the drawn view.
     const band = h.floor >= 25 ? 'top' : h.floor <= 8 ? 'low' : 'high';
-    const still = (room) => `rooms/homes/${h.key}-${band}-${room}.webp`;
+    const still = (room) => `rooms/homes/${h.key}-${band}-${room}.webp?v=2`;
     return [
         {
             id: `${h.id}-living`, art: 'home-living', img: still('living'), view, name: 'Living & kitchen', area: Math.round(t.area * 0.42),

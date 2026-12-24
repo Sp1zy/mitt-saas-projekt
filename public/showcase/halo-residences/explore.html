@@ -781,13 +781,13 @@ const SQFT = 10.7639;
 // Plans live in a 200 x 200 box (20 x 20 m, 1 unit = 10 cm), north up, west (the sea) on the left.
 // facing: compass bearing the room's main glass looks toward (null = interior).
 const HOME_TYPES = {
-  A: { name: 'Sea-view two-bedroom', beds: 2, baths: 2, area: 97, outdoor: 12, rect: [0, 0, 110, 88], facing: 315, sea: true,
+  A: { name: 'Sea-view two-bedroom', beds: 2, baths: 2, area: 97, outdoor: 12, rect: [0, 0, 110, 88], facing: 300, sea: true,
        sub: [[0, 0, 0.58, 0.6, 'Living & kitchen'], [0.58, 0, 0.42, 0.52, 'Bedroom'], [0.58, 0.52, 0.42, 0.48, 'Bedroom'], [0.3, 0.6, 0.28, 0.4, 'Bath'], [0, 0.6, 0.3, 0.4, 'En suite']] },
   B: { name: 'City two-bedroom', beds: 2, baths: 1, area: 79, outdoor: 8, rect: [110, 0, 90, 88], facing: 45, sea: false,
        sub: [[0, 0, 1, 0.55, 'Living & kitchen'], [0, 0.55, 0.42, 0.45, 'Bedroom'], [0.42, 0.55, 0.26, 0.45, 'Bath'], [0.68, 0.55, 0.32, 0.45, 'Bedroom']] },
   C: { name: 'One-bedroom', beds: 1, baths: 1, area: 70, outdoor: 7, rect: [120, 112, 80, 88], facing: 135, sea: false,
        sub: [[0, 0, 0.42, 0.36, 'Bath'], [0.42, 0, 0.58, 0.36, 'Hall'], [0, 0.36, 0.46, 0.64, 'Bedroom'], [0.46, 0.36, 0.54, 0.64, 'Living & kitchen']] },
-  D: { name: 'Corner three-bedroom', beds: 3, baths: 2, area: 106, outdoor: 14, rect: [0, 112, 120, 88], facing: 225, sea: true,
+  D: { name: 'Corner three-bedroom', beds: 3, baths: 2, area: 106, outdoor: 14, rect: [0, 112, 120, 88], facing: 240, sea: true,
        sub: [[0, 0, 0.36, 0.38, 'Bedroom'], [0.36, 0, 0.26, 0.38, 'Bath'], [0.62, 0, 0.38, 0.38, 'Bedroom'], [0, 0.38, 0.56, 0.62, 'Living & kitchen'], [0.56, 0.38, 0.44, 0.62, 'Main bedroom']] },
   W: { name: 'Garden residence, sea side', beds: 3, baths: 2, area: 168, outdoor: 48, rect: [0, 0, 92, 200], facing: 270, sea: true,
        sub: [[0, 0, 1, 0.42, 'Living & kitchen'], [0, 0.42, 0.55, 0.28, 'Suite'], [0.55, 0.42, 0.45, 0.16, 'Bath'], [0.55, 0.58, 0.45, 0.12, 'Hall'], [0, 0.7, 0.5, 0.3, 'Bedroom'], [0.5, 0.7, 0.5, 0.3, 'Bedroom']] },

@@ -9,7 +9,7 @@
 
 import { createScrollFilm, fitFrame } from './scroll-film.js?v=1';
 import { FRAME, PH_Y, drawRise, drawRoom, projectPlan } from './placeholder.js?v=2';
-import { mountResidences } from './residences.js?v=3';
+import { mountResidences } from './residences.js?v=4';
 
 // Made by scripts/make-frames.sh: 1600 px frames, plus a 960 px set for phones.
 const SMALL_SCREEN = window.matchMedia('(max-width: 760px)').matches;
