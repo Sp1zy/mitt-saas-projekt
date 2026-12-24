@@ -1,0 +1,447 @@
+import { useEffect, useState } from 'react';
+
+// Small "Prova själv" demos for the /work page, one per project (keyed by WORK id).
+// Each one shows the project's main selling point in a few clicks, in plain Swedish.
+// They are illustrations, not the real apps: prices/hours are marked as examples.
+// Colours come from the card's --p variable (set per project in work.js `color`).
+
+const btnBase = 'rounded-lg border text-xs font-semibold transition-colors';
+const chip = (on) =>
+    `${btnBase} px-3 py-1.5 ${on ? 'border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_18%,transparent)] text-ink' : 'border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink'}`;
+
+function Note({ children }) {
+    return <p className="text-[11px] text-muted mt-3">{children}</p>;
+}
+
+/* ---------- Dot & Dapper: book a free time, a taken time can't be booked ---------- */
+const DAYS = ['Mån', 'Tis', 'Ons', 'Tor', 'Fre'];
+const TIMES = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'];
+const TAKEN = new Set(['0-1', '0-4', '1-0', '1-2', '1-3', '2-5', '3-0', '3-1', '3-4', '4-2', '4-3', '2-1']);
+
+function BookingDemo() {
+    const [mine, setMine] = useState(null);
+    const [msg, setMsg] = useState('Välj en ledig tid.');
+    const [shake, setShake] = useState(null);
+
+    function pick(key, day, time) {
+        if (TAKEN.has(key)) {
+            setShake(key);
+            setMsg('Den tiden är redan bokad. Systemet släpper aldrig igenom en dubbelbokning.');
+            setTimeout(() => setShake(null), 450);
+            return;
+        }
+        setMine(key);
+        setMsg(`Bokad: ${day} ${time} · Klippning med valfri barberare. Bekräftelse skickad.`);
+    }
+
+    return (
+        <div>
+            <div className="grid grid-cols-[auto_repeat(5,1fr)] gap-1.5 text-[11px]">
+                <span />
+                {DAYS.map((d) => (
+                    <span key={d} className="text-center font-semibold text-ink-soft pb-1">{d}</span>
+                ))}
+                {TIMES.map((t, ti) => (
+                    <div key={t} className="contents">
+                        <span className="pr-2 text-muted self-center tabular-nums">{t}</span>
+                        {DAYS.map((d, di) => {
+                            const key = `${di}-${ti}`;
+                            const taken = TAKEN.has(key);
+                            const isMine = mine === key;
+                            return (
+                                <button
+                                    key={key}
+                                    type="button"
+                                    onClick={() => pick(key, d, t)}
+                                    aria-label={`${d} ${t}${taken ? ', bokad' : isMine ? ', din tid' : ', ledig'}`}
+                                    className={`h-8 rounded-md border transition-all ${shake === key ? 'demo-shake' : ''} ${
+                                        isMine
+                                            ? 'bg-[var(--p)] border-[var(--p)] text-white font-bold'
+                                            : taken
+                                              ? 'bg-ink/[0.06] border-transparent text-muted line-through cursor-not-allowed'
+                                              : 'border-ink/15 text-ink-soft hover:border-[var(--p)] hover:text-ink'
+                                    }`}
+                                >
+                                    {isMine ? 'Din' : taken ? 'Bokad' : 'Ledig'}
+                                </button>
+                            );
+                        })}
+                    </div>
+                ))}
+            </div>
+            <p className="mt-4 text-sm text-ink min-h-[2.5rem]" aria-live="polite">{msg}</p>
+            <Note>Tips: klicka på en bokad tid och se vad som händer.</Note>
+        </div>
+    );
+}
+
+/* ---------- Halo Residences: pick a floor, the camera rises ---------- */
+function HaloDemo() {
+    const [floor, setFloor] = useState(6);
+    const f = (floor - 1) / 26;
+    return (
+        <div>
+            <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-black">
+                <img
+                    src="/work/halo-residences.jpg"
+                    alt="Halo Residences, tornet sett utifrån"
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
+                    style={{ transform: `scale(${1.05 + f * 0.35}) translateY(${(0.5 - f) * 14}%)`, transformOrigin: '50% 30%' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute left-4 bottom-4 text-white">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/70">Våning</p>
+                    <p className="text-4xl font-extrabold tabular-nums leading-none">{floor}<span className="text-base font-semibold text-white/60"> / 27</span></p>
+                </div>
+            </div>
+            <label className="mt-4 block text-xs font-semibold text-ink-soft" htmlFor="halo-floor">Dra för att åka upp i huset</label>
+            <input
+                id="halo-floor"
+                type="range"
+                min="1"
+                max="27"
+                value={floor}
+                onChange={(e) => setFloor(Number(e.target.value))}
+                className="w-full mt-2 accent-[var(--p)]"
+            />
+            <Note>På den riktiga sidan styr du kameran genom att scrolla.</Note>
+        </div>
+    );
+}
+
+/* ---------- Bouquet studio: vase + flower colours ---------- */
+const VASES = {
+    Rund: 'M110 250 C 60 250 60 330 150 330 C 240 330 240 250 190 250 Z',
+    Hög: 'M120 235 L 180 235 L 172 330 L 128 330 Z',
+    Skål: 'M85 270 L 215 270 C 210 315 185 330 150 330 C 115 330 90 315 85 270 Z',
+};
+const GLAZE = { Sand: '#d9c6a5', Skog: '#3f6b55', Natt: '#2b3550', Tegel: '#b5542e' };
+const FLOWERS = { Rosa: '#f472b6', Vit: '#f5f1ea', Gul: '#f6c344', Lila: '#a78bfa', Röd: '#e11d48' };
+const SPOTS = [
+    [150, 120], [110, 140], [190, 140], [130, 95], [172, 98], [92, 178], [208, 178], [150, 165], [124, 190], [178, 192],
+];
+
+function Flower({ x, y, color, delay }) {
+    return (
+        <g className="demo-pop" style={{ animationDelay: `${delay}ms`, transformOrigin: `${x}px ${y}px` }}>
+            {[0, 72, 144, 216, 288].map((a) => (
+                <ellipse key={a} cx={x} cy={y - 11} rx="8" ry="12" fill={color} opacity="0.95" transform={`rotate(${a} ${x} ${y})`} />
+            ))}
+            <circle cx={x} cy={y} r="6" fill="#f6c344" stroke="rgba(0,0,0,.15)" />
+        </g>
+    );
+}
+
+function BouquetDemo() {
+    const [vase, setVase] = useState('Rund');
+    const [glaze, setGlaze] = useState('Sand');
+    const [colors, setColors] = useState(['Rosa', 'Vit']);
+    const toggle = (c) =>
+        setColors((cur) => (cur.includes(c) ? (cur.length > 1 ? cur.filter((x) => x !== c) : cur) : [...cur, c]));
+
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-center">
+            <svg viewBox="40 60 220 280" className="w-full max-w-[260px] mx-auto h-auto" role="img" aria-label={`Bukett i ${colors.join(', ').toLowerCase()} i en ${vase.toLowerCase()} vas`}>
+                {SPOTS.map(([x, y], i) => (
+                    <path key={`s${i}`} d={`M${x} ${y} Q ${(x + 150) / 2} ${(y + 250) / 2 - 10} 150 255`} stroke="#4d7c4a" strokeWidth="2.5" fill="none" />
+                ))}
+                <ellipse cx="96" cy="205" rx="22" ry="9" fill="#5f8f5a" transform="rotate(-30 96 205)" />
+                <ellipse cx="204" cy="205" rx="22" ry="9" fill="#5f8f5a" transform="rotate(30 204 205)" />
+                {SPOTS.map(([x, y], i) => (
+                    <Flower key={`${i}-${colors.join()}`} x={x} y={y} color={FLOWERS[colors[i % colors.length]]} delay={i * 35} />
+                ))}
+                <path d={VASES[vase]} fill={GLAZE[glaze]} stroke="rgba(0,0,0,.25)" style={{ transition: 'fill .4s' }} />
+            </svg>
+            <div className="space-y-4 text-xs">
+                <Group label="Blommor">
+                    {Object.keys(FLOWERS).map((c) => (
+                        <button key={c} type="button" onClick={() => toggle(c)} className={chip(colors.includes(c))} aria-pressed={colors.includes(c)}>
+                            <span className="inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle" style={{ background: FLOWERS[c] }} />
+                            {c}
+                        </button>
+                    ))}
+                </Group>
+                <Group label="Vas">
+                    {Object.keys(VASES).map((v) => (
+                        <button key={v} type="button" onClick={() => setVase(v)} className={chip(vase === v)} aria-pressed={vase === v}>{v}</button>
+                    ))}
+                </Group>
+                <Group label="Glasyr">
+                    {Object.keys(GLAZE).map((g) => (
+                        <button key={g} type="button" onClick={() => setGlaze(g)} className={chip(glaze === g)} aria-pressed={glaze === g}>
+                            <span className="inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle" style={{ background: GLAZE[g] }} />
+                            {g}
+                        </button>
+                    ))}
+                </Group>
+            </div>
+        </div>
+    );
+}
+
+function Group({ label, children }) {
+    return (
+        <div>
+            <p className="font-semibold text-ink-soft mb-2">{label}</p>
+            <div className="flex flex-wrap gap-1.5 max-w-[260px]">{children}</div>
+        </div>
+    );
+}
+
+/* ---------- Ruyton store: click & collect basket + open-now sign ---------- */
+const PRODUCTS = [
+    { id: 'ost', name: 'Lagrad ost från gården', price: 89 },
+    { id: 'korv', name: 'Korv från lokal slakt', price: 69 },
+    { id: 'paket', name: 'Helgpaket för fyra', price: 349 },
+];
+
+function useOpenNow() {
+    const [now, setNow] = useState(() => new Date());
+    useEffect(() => {
+        const t = setInterval(() => setNow(new Date()), 60000);
+        return () => clearInterval(t);
+    }, []);
+    const day = now.getDay(); // 0 = sunday
+    const h = now.getHours() + now.getMinutes() / 60;
+    const open = day !== 0 && h >= 8 && h < (day === 6 ? 14 : 18);
+    return open;
+}
+
+function ShopDemo() {
+    const [bag, setBag] = useState({});
+    const [paid, setPaid] = useState(false);
+    const open = useOpenNow();
+    const count = Object.values(bag).reduce((a, b) => a + b, 0);
+    const total = PRODUCTS.reduce((s, p) => s + (bag[p.id] || 0) * p.price, 0);
+    const add = (id, d) => {
+        setPaid(false);
+        setBag((b) => ({ ...b, [id]: Math.max(0, (b[id] || 0) + d) }));
+    };
+
+    return (
+        <div>
+            <div className="flex items-center justify-between mb-4">
+                <span className={`inline-flex items-center gap-2 text-xs font-bold rounded-full px-3 py-1 ${open ? 'bg-emerald-400/15 text-emerald-300' : 'bg-ink/10 text-ink-soft'}`}>
+                    <span className={`w-2 h-2 rounded-full ${open ? 'bg-emerald-400 animate-pulse' : 'bg-ink-soft'}`} />
+                    {open ? 'Öppet nu' : 'Stängt just nu'}
+                </span>
+                <span className="text-xs text-ink-soft">Varukorg: <b className="text-ink">{count}</b></span>
+            </div>
+            <ul className="space-y-2">
+                {PRODUCTS.map((p) => (
+                    <li key={p.id} className="flex items-center gap-3 rounded-lg border border-ink/10 px-3 py-2.5">
+                        <span className="flex-1 text-sm text-ink">{p.name}</span>
+                        <span className="text-xs text-ink-soft tabular-nums w-14 text-right">{p.price} kr</span>
+                        <button type="button" onClick={() => add(p.id, -1)} className={`${btnBase} w-7 h-7 border-ink/15 text-ink-soft`} aria-label={`Ta bort ${p.name}`}>−</button>
+                        <span className="w-4 text-center text-sm tabular-nums">{bag[p.id] || 0}</span>
+                        <button type="button" onClick={() => add(p.id, 1)} className={`${btnBase} w-7 h-7 border-[var(--p)] text-ink`} aria-label={`Lägg till ${p.name}`}>+</button>
+                    </li>
+                ))}
+            </ul>
+            <button
+                type="button"
+                disabled={!count}
+                onClick={() => setPaid(true)}
+                className="mt-4 w-full rounded-full py-2.5 text-sm font-bold bg-[var(--p)] text-black disabled:opacity-30 transition-opacity"
+            >
+                {paid ? 'Betalt ✓ Hämta i butiken' : `Betala med kort · ${total} kr`}
+            </button>
+            <Note>Exempelpriser och exempeltider (mån–fre 8–18, lör 8–14). Skylten följer klockan just nu.</Note>
+        </div>
+    );
+}
+
+/* ---------- Munamii cakery: cake builder with live price ---------- */
+const SIZES = { Liten: { tiers: 1, price: 395, pieces: '6–8 bitar' }, Mellan: { tiers: 2, price: 595, pieces: '12–14 bitar' }, Stor: { tiers: 3, price: 895, pieces: '20–24 bitar' } };
+const FLAVOURS = { Vanilj: '#f3e7c9', Choklad: '#6b4433', Hallon: '#f2a1b5', Pistage: '#b9d39a' };
+const DECOR = { Bär: 60, Blommor: 90, Ingen: 0 };
+
+function CakeDemo() {
+    const [size, setSize] = useState('Mellan');
+    const [flavour, setFlavour] = useState('Hallon');
+    const [decor, setDecor] = useState('Bär');
+    const [text, setText] = useState('Grattis!');
+    const s = SIZES[size];
+    const price = s.price + DECOR[decor] + (text.trim() ? 40 : 0);
+    const tiers = Array.from({ length: s.tiers }, (_, i) => i);
+
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-center">
+            <div>
+                <svg viewBox="0 0 240 220" className="w-full max-w-[250px] mx-auto h-auto" role="img" aria-label={`${size} tårta med ${flavour.toLowerCase()}`}>
+                    <ellipse cx="120" cy="200" rx="105" ry="10" fill="rgba(255,255,255,.08)" />
+                    {tiers.map((i) => {
+                        const w = 190 - i * 50;
+                        const hgt = 44;
+                        const y = 196 - (i + 1) * hgt;
+                        return (
+                            <g key={i} style={{ transition: 'all .4s' }}>
+                                <rect x={120 - w / 2} y={y} width={w} height={hgt} rx="8" fill={FLAVOURS[flavour]} style={{ transition: 'fill .4s' }} />
+                                <rect x={120 - w / 2} y={y} width={w} height="10" rx="6" fill="#fff" opacity=".9" />
+                                {decor !== 'Ingen' && [0.2, 0.5, 0.8].map((p) => (
+                                    <circle key={p} className="demo-pop" cx={120 - w / 2 + w * p} cy={y - 2} r={decor === 'Bär' ? 5 : 7} fill={decor === 'Bär' ? '#c81e4a' : '#fff4f8'} stroke={decor === 'Blommor' ? '#f472b6' : 'none'} strokeWidth="3" />
+                                ))}
+                            </g>
+                        );
+                    })}
+                    {text.trim() && (
+                        <text x="120" y={196 - 22} textAnchor="middle" fontSize="13" fontWeight="700" fill={flavour === 'Choklad' ? '#fff' : '#5b2a3a'} fontFamily="Georgia, serif">
+                            {text.slice(0, 16)}
+                        </text>
+                    )}
+                </svg>
+                <p className="text-center mt-2">
+                    <span className="text-3xl font-extrabold text-ink tabular-nums">{price} kr</span>
+                    <span className="block text-xs text-muted">{s.pieces}</span>
+                </p>
+            </div>
+            <div className="space-y-4 text-xs">
+                <Group label="Storlek">
+                    {Object.keys(SIZES).map((k) => (
+                        <button key={k} type="button" onClick={() => setSize(k)} className={chip(size === k)} aria-pressed={size === k}>{k}</button>
+                    ))}
+                </Group>
+                <Group label="Smak">
+                    {Object.keys(FLAVOURS).map((k) => (
+                        <button key={k} type="button" onClick={() => setFlavour(k)} className={chip(flavour === k)} aria-pressed={flavour === k}>{k}</button>
+                    ))}
+                </Group>
+                <Group label="Dekor">
+                    {Object.keys(DECOR).map((k) => (
+                        <button key={k} type="button" onClick={() => setDecor(k)} className={chip(decor === k)} aria-pressed={decor === k}>{k}</button>
+                    ))}
+                </Group>
+                <div>
+                    <label htmlFor="cake-text" className="font-semibold text-ink-soft mb-2 block">Text på tårtan</label>
+                    <input id="cake-text" value={text} maxLength={16} onChange={(e) => setText(e.target.value)} className="w-full max-w-[220px] rounded-lg border border-ink/15 bg-transparent px-3 py-1.5 text-sm text-ink focus:border-[var(--p)] outline-none" />
+                </div>
+                <p className="text-[11px] text-muted">Exempelpriser.</p>
+            </div>
+        </div>
+    );
+}
+
+/* ---------- Northwind intranet: AI assistant with sources ---------- */
+const QA = [
+    { q: 'Hur ansöker jag om semester?', a: 'Du ansöker i HR-portalen under Ledighet, senast fyra veckor innan. Din chef godkänner ansökan där.', src: 'Semesterpolicy 2026' },
+    { q: 'Var hittar jag logotypen?', a: 'Logotyper i alla format ligger i Marknadsnavet under Varumärke. Använd den mörka versionen på ljus bakgrund.', src: 'Varumärkesguide' },
+    { q: 'Vem kontaktar jag om IT-problem?', a: 'Skapa ett ärende via IT-supporten på startsidan. Brådskande ärenden: ring supportnumret under dagtid.', src: 'IT-rutiner' },
+];
+
+function IntranetDemo() {
+    const [i, setI] = useState(null);
+    const [shown, setShown] = useState('');
+    useEffect(() => {
+        if (i === null) return;
+        const full = QA[i].a;
+        let n = 0;
+        setShown('');
+        const t = setInterval(() => {
+            n += 3;
+            setShown(full.slice(0, n));
+            if (n >= full.length) clearInterval(t);
+        }, 18);
+        return () => clearInterval(t);
+    }, [i]);
+    const done = i !== null && shown.length >= QA[i].a.length;
+
+    return (
+        <div>
+            <div className="rounded-xl border border-ink/10 p-4 min-h-[150px]">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--p)] mb-3">NorthChat · AI-assistent</p>
+                {i === null ? (
+                    <p className="text-sm text-ink-soft">Ställ en fråga, så svarar assistenten utifrån företagets egna dokument.</p>
+                ) : (
+                    <div className="space-y-3 text-sm">
+                        <p className="ml-auto max-w-[85%] w-fit rounded-xl rounded-br-sm bg-ink/10 px-3 py-2 text-ink">{QA[i].q}</p>
+                        <p className="max-w-[90%] text-ink leading-relaxed" aria-live="polite">{shown}</p>
+                        {done && (
+                            <span className="demo-pop inline-flex items-center gap-1.5 rounded-full border border-[var(--p)] px-2.5 py-0.5 text-[11px] text-ink">
+                                Källa: {QA[i].src}
+                            </span>
+                        )}
+                    </div>
+                )}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+                {QA.map((x, k) => (
+                    <button key={x.q} type="button" onClick={() => setI(k)} className={chip(i === k)}>{x.q}</button>
+                ))}
+            </div>
+            <Note>Northwind är ett fiktivt företag. Den riktiga kunden är under sekretess.</Note>
+        </div>
+    );
+}
+
+/* ---------- Arkiv: PIN unlock, encrypted files ---------- */
+const FILES = [
+    ['Pass.pdf', '2,1 MB'],
+    ['Hyresavtal.pdf', '640 kB'],
+    ['Jobbilder, Möllevången (24)', '48 MB'],
+    ['Försäkringsbrev.pdf', '310 kB'],
+];
+
+function VaultDemo() {
+    const [pin, setPin] = useState('');
+    const open = pin.length === 4;
+    const press = (d) => setPin((p) => (p.length < 4 ? p + d : p));
+
+    return (
+        <div className="max-w-[300px] mx-auto">
+            {!open ? (
+                <div className="text-center">
+                    <p className="text-sm text-ink-soft mb-3">Ange PIN-kod</p>
+                    <div className="flex justify-center gap-3 mb-5">
+                        {[0, 1, 2, 3].map((k) => (
+                            <span key={k} className={`w-3 h-3 rounded-full border ${k < pin.length ? 'bg-[var(--p)] border-[var(--p)]' : 'border-ink/30'}`} />
+                        ))}
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((d, k) =>
+                            d === '' ? <span key={k} /> : (
+                                <button
+                                    key={k}
+                                    type="button"
+                                    onClick={() => (d === '⌫' ? setPin((p) => p.slice(0, -1)) : press(d))}
+                                    className="h-11 rounded-full border border-ink/15 text-ink text-lg hover:border-[var(--p)] transition-colors"
+                                    aria-label={d === '⌫' ? 'Radera' : d}
+                                >
+                                    {d}
+                                </button>
+                            ),
+                        )}
+                    </div>
+                    <Note>Testa med vilka fyra siffror som helst.</Note>
+                </div>
+            ) : (
+                <div className="demo-pop">
+                    <div className="flex items-center justify-between mb-3">
+                        <p className="text-sm font-bold text-ink">Upplåst</p>
+                        <button type="button" onClick={() => setPin('')} className={chip(false)}>Lås igen</button>
+                    </div>
+                    <ul className="space-y-2">
+                        {FILES.map(([n, s]) => (
+                            <li key={n} className="flex items-center gap-3 rounded-lg border border-ink/10 px-3 py-2 text-sm">
+                                <span className="w-2 h-2 rounded-full bg-[var(--p)]" aria-hidden="true" />
+                                <span className="flex-1 text-ink truncate">{n}</span>
+                                <span className="text-[11px] text-muted">{s}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <Note>Allt är krypterat i telefonen. Utan PIN-koden går filerna inte att läsa, inte ens för oss.</Note>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export const DEMOS = {
+    'dot-and-dapper': BookingDemo,
+    'halo-residences': HaloDemo,
+    'bouquet-studio': BouquetDemo,
+    'ruyton-store': ShopDemo,
+    'munamii-cakery': CakeDemo,
+    'northwind-intranet': IntranetDemo,
+    arkiv: VaultDemo,
+};

@@ -1,8 +1,14 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { StudioHeader, StudioFooter } from '../components/StudioChrome.jsx';
-import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { useScrollToHash } from '../components/useScrollToHash.js';
-import { WORK, workImage } from '../data/work.js';
+import { DEMOS } from '../components/WorkDemos.jsx';
+import { WORK } from '../data/work.js';
+
+// /work = "Prova själv": every project is a big card with a small working demo of its main
+// selling point (WorkDemos.jsx) next to customer-facing copy from work.js (result, points, fits).
+// The card crossing the middle of the screen gets .is-active (tint in its own colour, see
+// index.css) and lights up its dot in the side nav. Cards fade in with the shared .reveal class.
 
 function ExternalArrow() {
     return (
@@ -12,101 +18,144 @@ function ExternalArrow() {
     );
 }
 
+function useWorkScroll() {
+    const [active, setActive] = useState(WORK[0].id);
+    useEffect(() => {
+        const cards = new IntersectionObserver(
+            (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+            { rootMargin: '-45% 0px -45% 0px' },
+        );
+        const reveal = new IntersectionObserver(
+            (entries) =>
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in');
+                        reveal.unobserve(e.target);
+                    }
+                }),
+            { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll('[data-work-card]').forEach((el) => cards.observe(el));
+        document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+        return () => {
+            cards.disconnect();
+            reveal.disconnect();
+        };
+    }, []);
+    return active;
+}
+
 export function WorkPage() {
     useScrollToHash();
+    const active = useWorkScroll();
 
     return (
         <div className="min-h-screen bg-cream text-ink font-display antialiased">
             <StudioHeader />
 
-            <section className="max-w-6xl mx-auto px-6 pt-20 pb-12">
-                <p className="text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-5">Vårt arbete</p>
-                <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl">
-                    Projekt vi har designat och byggt.
+            <section className="max-w-6xl mx-auto px-6 pt-20 pb-14">
+                <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-5">Vårt arbete</p>
+                <h1 className="reveal text-5xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl" style={{ transitionDelay: '80ms' }}>
+                    Prova själv.
                 </h1>
-                <p className="text-ink-soft text-lg max-w-2xl leading-relaxed">
-                    Alla projekt nedan är live. Öppna dem, klicka runt, boka en tid eller bygg en tårta.
-                    Etiketten på varje projekt visar om det byggdes åt en kund, som en av våra egna
-                    produkter eller som ett komplett koncept för en typ av företag.
+                <p className="reveal text-ink-soft text-lg max-w-2xl leading-relaxed" style={{ transitionDelay: '160ms' }}>
+                    Varje projekt nedan har en liten version du kan klicka i direkt: boka en tid, bygg en
+                    bukett eller designa en tårta. Vill du se helheten öppnar du den riktiga sidan.
                 </p>
-                <nav className="mt-10 flex flex-wrap gap-2" aria-label="Projekt">
+                <nav className="reveal mt-10 flex flex-wrap gap-2" style={{ transitionDelay: '240ms' }} aria-label="Projekt">
                     {WORK.map((p) => (
                         <a
                             key={p.id}
                             href={`#${p.id}`}
-                            className="px-3.5 py-1.5 rounded-full border border-ink/15 bg-cream-soft text-sm font-semibold text-ink-soft hover:text-ink hover:border-ink/40 transition-colors"
+                            style={{ '--p': p.color }}
+                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-ink/15 bg-cream-soft text-sm font-semibold text-ink-soft hover:text-ink hover:border-[var(--p)] transition-colors"
                         >
+                            <span className="w-2 h-2 rounded-full bg-[var(--p)]" aria-hidden="true" />
                             {p.name}
                         </a>
                     ))}
                 </nav>
             </section>
 
-            <div className="max-w-6xl mx-auto px-6 pb-12">
-                {WORK.map((project, index) => (
-                    <article
-                        key={project.id}
-                        id={project.id}
-                        aria-labelledby={`${project.id}-title`}
-                        className="py-16 border-t border-ink/15 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
-                    >
-                        <a
-                            href={project.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`block lg:col-span-7 ${index % 2 ? 'lg:order-2' : ''}`}
-                            aria-label={`Öppna ${project.name} live`}
-                        >
-                            <BrowserFrame src={workImage(project)} alt={`${project.name} hemsida`} url={project.live} eager={index === 0} />
-                        </a>
-
-                        <div className="lg:col-span-5">
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-accent mb-2">
-                                {project.kind} <span className="text-ink/30">/</span>{' '}
-                                <span className="text-muted">{project.category} &middot; {project.year}</span>
-                            </p>
-                            <h2 id={`${project.id}-title`} className="text-3xl font-bold text-ink mb-4">{project.name}</h2>
-                            <p className="text-ink-soft leading-relaxed mb-6">{project.summary}</p>
-
-                            <h3 className="text-xs font-bold uppercase tracking-widest text-ink mb-3">Det här byggde vi</h3>
-                            <ul className="space-y-2 mb-6">
-                                {project.built.map((item) => (
-                                    <li key={item} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
-                                        <span className="mt-1.5 w-2.5 h-2.5 rounded-full border-2 border-accent shrink-0" aria-hidden="true" />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <ul className="flex flex-wrap gap-2 mb-8" aria-label="Byggt med">
-                                {project.stack.map((tech) => (
-                                    <li key={tech} className="px-3 py-1 rounded-full border border-ink/15 bg-cream-soft text-xs font-semibold text-ink-soft">
-                                        {tech}
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <div className="flex flex-wrap items-center gap-5">
-                                <a
-                                    href={project.live}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-ink hover:bg-accent-dark text-on-accent font-bold text-sm px-5 py-2.5 rounded-full transition-colors"
-                                >
-                                    Öppna sidan <ExternalArrow />
-                                </a>
-                                <a
-                                    href={project.repo}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 text-sm font-bold text-ink border-b-2 border-accent pb-0.5"
-                                >
-                                    Källkod <ExternalArrow />
-                                </a>
-                            </div>
-                        </div>
-                    </article>
+            {/* Side dots (wide screens): which project you're on, click to jump. */}
+            <nav className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-4" aria-label="Hoppa till projekt">
+                {WORK.map((p) => (
+                    <a key={p.id} href={`#${p.id}`} style={{ '--p': p.color }} className="group flex items-center gap-3" aria-label={p.name}>
+                        <span className={`text-[11px] font-semibold transition-opacity ${active === p.id ? 'opacity-100 text-ink' : 'opacity-0 group-hover:opacity-100 text-ink-soft'}`}>{p.name}</span>
+                        <span className={`rounded-full transition-all duration-300 ${active === p.id ? 'w-3 h-3 bg-[var(--p)] shadow-[0_0_12px_var(--p)]' : 'w-2 h-2 bg-ink/25'}`} />
+                    </a>
                 ))}
+            </nav>
+
+            <div className="max-w-6xl mx-auto px-6 pb-20 flex flex-col gap-10 md:gap-14">
+                {WORK.map((project, index) => {
+                    const Demo = DEMOS[project.id];
+                    const flip = index % 2 === 1;
+                    // .reveal sits on a wrapper: React rewrites the article's className when it
+                    // becomes active, which would drop the "in" class the observer added.
+                    return (
+                        <div key={project.id} className="reveal">
+                        <article
+                            id={project.id}
+                            data-work-card
+                            aria-labelledby={`${project.id}-title`}
+                            style={{ '--p': project.color }}
+                            className={`work-card relative rounded-3xl border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${active === project.id ? 'is-active' : ''}`}
+                        >
+                            <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+                                <div className="rounded-2xl border border-ink/10 bg-panel-black/60 overflow-hidden">
+                                    <div className="flex items-center gap-2 px-4 h-9 border-b border-ink/10">
+                                        <span className="w-2 h-2 rounded-full bg-[var(--p)]" aria-hidden="true" />
+                                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-soft">Prova själv</span>
+                                        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Interaktiv</span>
+                                    </div>
+                                    <div className="p-5 sm:p-7">{Demo ? <Demo /> : null}</div>
+                                </div>
+                            </div>
+
+                            <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+                                <p className="text-[11px] font-bold uppercase tracking-wider mb-3 flex gap-2">
+                                    <span className="text-[var(--p)]">{project.kind}</span>
+                                    <span className="text-ink/30">/</span>
+                                    <span className="text-muted">{project.category}</span>
+                                    <span className="text-muted ml-auto tabular-nums whitespace-nowrap">{String(index + 1).padStart(2, '0')} / {String(WORK.length).padStart(2, '0')}</span>
+                                </p>
+                                <h2 id={`${project.id}-title`} className="text-3xl font-bold text-ink mb-3">{project.name}</h2>
+                                <p className="text-xl text-ink leading-snug mb-6">{project.result}</p>
+
+                                <ul className="space-y-2.5 mb-6">
+                                    {project.points.map((item) => (
+                                        <li key={item} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
+                                            <span className="mt-1.5 w-2 h-2 rounded-full bg-[var(--p)] shadow-[0_0_10px_var(--p)] shrink-0" aria-hidden="true" />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <p className="text-sm text-ink-soft mb-8">
+                                    <span className="font-semibold text-ink">Passar för:</span> {project.fits}
+                                </p>
+
+                                <div className="flex flex-wrap items-center gap-5">
+                                    <a
+                                        href={project.live}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 bg-ink hover:bg-accent-dark text-on-accent font-bold text-sm px-5 py-2.5 rounded-full transition-colors"
+                                    >
+                                        Öppna live <ExternalArrow />
+                                    </a>
+                                    {project.package && (
+                                        <Link to="/#priser" className="text-sm font-bold text-ink border-b-2 border-[var(--p)] pb-0.5">
+                                            Ingår i paketet {project.package}
+                                        </Link>
+                                    )}
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                    );
+                })}
             </div>
 
             <section className="bg-panel-black py-20 px-6">
@@ -116,8 +165,8 @@ export function WorkPage() {
                         <Link to="/#priser" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                             Se paket och priser
                         </Link>
-                        <Link to="/#services" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                            Vad vi gör
+                        <Link to="/#contact" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                            Berätta vad du behöver
                         </Link>
                     </div>
                 </div>

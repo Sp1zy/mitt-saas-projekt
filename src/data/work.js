@@ -12,6 +12,12 @@ export const STUDIO_EMAIL = 'contact@getapexdesk.com';
 export const WORK = [
     {
         id: 'dot-and-dapper',
+        color: '#f0546a',
+        // Customer-facing copy for /work: the result, what it does for the business, who it suits.
+        result: "Kunderna bokar själva, dygnet runt, och det blir aldrig dubbelbokat.",
+        points: ["Bara tider som verkligen är lediga går att välja", "Kunden får en bekräftelse och kan avboka själv", "Färre samtal mitt i en klippning"],
+        fits: "Barberare, frisörer, salonger och studios",
+        package: 'Boka',
         name: 'Dot & Dapper',
         kind: 'Konceptbygge',
         category: 'Bokningssystem',
@@ -31,6 +37,10 @@ export const WORK = [
     },
     {
         id: 'halo-residences',
+        color: '#d4b483',
+        result: "Låt köparna känna platsen innan de har varit där.",
+        points: ["Scrolla upp genom huset som i en film", "Varje bostad visas med sin riktiga utsikt", "En egen länk per bostad att skicka till intressenter"],
+        fits: "Fastighetsutvecklare, mäklare, hotell och eventlokaler",
         name: 'Halo Residences',
         kind: 'Konceptbygge',
         category: 'Filmisk scrollsida',
@@ -51,6 +61,10 @@ export const WORK = [
     },
     {
         id: 'bouquet-studio',
+        color: '#f472b6',
+        result: "Kunderna bygger sin egen bukett och ser den innan de köper.",
+        points: ["Välj blommor, vas och färg och se resultatet direkt", "Går smidigt även på enklare mobiler", "Varje butik får egna färger och egen logga"],
+        fits: "Florister, presentbutiker och inredningsbutiker",
         name: 'Atelier Flora',
         kind: 'Egen produkt',
         category: '3D-produktkonfigurator',
@@ -70,6 +84,11 @@ export const WORK = [
     },
     {
         id: 'ruyton-store',
+        color: '#f59e5b',
+        result: "Ta emot beställningar på nätet utan en dyr webbshop.",
+        points: ["Kunden väljer varor, betalar med kort och hämtar i butiken", "Sidan visar själv om butiken är öppen just nu", "Ägaren uppdaterar sortimentet utan hjälp"],
+        fits: "Gårdsbutiker, delikatessbutiker och bagerier",
+        package: 'Växa',
         name: 'Ruyton XI Towns Store',
         kind: 'Konceptbygge',
         category: 'Klicka och hämta-butik',
@@ -89,6 +108,11 @@ export const WORK = [
     },
     {
         id: 'munamii-cakery',
+        color: '#5fd3c3',
+        result: "Kunden designar sin tårta och ser priset direkt.",
+        points: ["Storlek, smak och dekor ritas upp medan kunden väljer", "Beställningar följer bageriets egna regler för hämtning", "Färre samtal med frågan ”vad kostar det?”"],
+        fits: "Bagerier, konditorier och caterare",
+        package: 'Växa',
         name: 'Munamii Cakery',
         kind: 'Konceptbygge',
         category: 'Bagerisida och tårtbyggare',
@@ -108,6 +132,10 @@ export const WORK = [
     },
     {
         id: 'northwind-intranet',
+        color: '#a78bfa',
+        result: "Ett ställe för personalens nyheter, dokument och frågor.",
+        points: ["AI-assistent som visar var svaret kommer ifrån", "Personalen publicerar själv, utan teknisk kunskap", "På svenska och engelska"],
+        fits: "Företag med fler än tio anställda",
         name: 'Northwind Intranet',
         kind: 'Kundprojekt',
         category: 'Intranät',
@@ -127,6 +155,10 @@ export const WORK = [
     },
     {
         id: 'arkiv',
+        color: '#5b8cff',
+        result: "Viktiga papper och jobbilder som bara du kan öppna.",
+        points: ["Allt krypteras direkt i telefonen", "Lås upp med PIN-kod eller Face ID", "Fungerar utan internet"],
+        fits: "Hantverkare, frilansare och privatpersoner",
         name: 'Arkiv',
         kind: 'Egen produkt',
         category: 'Krypterad valvapp',
