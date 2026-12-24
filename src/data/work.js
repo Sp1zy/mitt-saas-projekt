@@ -39,7 +39,7 @@ export const WORK = [
         id: 'halo-residences',
         color: '#d4b483',
         result: "Låt köparna känna platsen innan de har varit där.",
-        points: ["Scrolla upp genom huset som i en film", "Varje bostad visas med sin riktiga utsikt", "En egen länk per bostad att skicka till intressenter"],
+        points: ["Kliv in i varje rum och se det i dagsljus, i solnedgång och på kvällen", "Scrolla upp genom huset som i en film", "En egen länk per bostad att skicka till intressenter"],
         fits: "Fastighetsutvecklare, mäklare, hotell och eventlokaler",
         name: 'Halo Residences',
         kind: 'Konceptbygge',

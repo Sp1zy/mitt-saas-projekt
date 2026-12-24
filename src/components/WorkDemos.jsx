@@ -75,37 +75,74 @@ function BookingDemo() {
     );
 }
 
-/* ---------- Halo Residences: pick a floor, the camera rises ---------- */
+/* ---------- Halo Residences: step into the penthouse, pick a room and the light ----------
+   Renders from the Halo explore page, resized to 1200x750 in public/work/halo/<room>-<view>-<light>.webp. */
+const HALO_ROOMS = [
+    { id: 'sky-lounge', name: 'Sky lounge', alt: 'Sky lounge med soffor och glasväggar mot Öresund' },
+    { id: 'private-dining', name: 'Matsal', alt: 'Privat matsal med ekbord för tio under mässingslampor' },
+    { id: 'library', name: 'Bibliotek', alt: 'Bibliotek med bokhyllor från golv till tak och läsfåtöljer' },
+    { id: 'bar', name: 'Bar', alt: 'Bar med disk i valnöt och barstolar i läder' },
+    { id: 'sky-terrace', name: 'Takterrass', alt: 'Takterrass med pool, solstolar och glasräcke' },
+];
+const HALO_LIGHT = [
+    ['midday', 'Dag'],
+    ['golden-hour', 'Solnedgång'],
+    ['evening', 'Kväll'],
+];
+const haloSrc = (room, view, light) => `/work/halo/${room}-${view}-${light}.webp`;
+
 function HaloDemo() {
-    const [floor, setFloor] = useState(6);
-    const f = (floor - 1) / 26;
+    const [room, setRoom] = useState('sky-lounge');
+    const [light, setLight] = useState('golden-hour');
+    const [view, setView] = useState('inside');
+    const current = HALO_ROOMS.find((r) => r.id === room);
+
+    // Warm the cache for the other lights/views of this room, so switching is instant.
+    useEffect(() => {
+        ['inside', 'dollhouse'].forEach((v) => HALO_LIGHT.forEach(([l]) => { new Image().src = haloSrc(room, v, l); }));
+    }, [room]);
+
     return (
         <div>
             <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-black">
                 <img
-                    src="/work/halo-residences.jpg"
-                    alt="Halo Residences, tornet sett utifrån"
+                    key={`${room}-${view}-${light}`}
+                    src={haloSrc(room, view, light)}
+                    alt={view === 'inside' ? current.alt : `Takvåningen ovanifrån, ${current.name.toLowerCase()} markerad`}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
-                    style={{ transform: `scale(${1.05 + f * 0.35}) translateY(${(0.5 - f) * 14}%)`, transformOrigin: '50% 30%' }}
+                    className="demo-fade absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <div className="absolute left-4 bottom-4 text-white">
-                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/70">Våning</p>
-                    <p className="text-4xl font-extrabold tabular-nums leading-none">{floor}<span className="text-base font-semibold text-white/60"> / 27</span></p>
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
+                <div className="absolute left-4 bottom-3 text-white pointer-events-none">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/70">Våning 27 · Takvåningen</p>
+                    <p className="text-xl font-bold leading-tight">{current.name}</p>
+                </div>
+                <div className="absolute right-3 top-3 flex rounded-full bg-black/55 backdrop-blur p-0.5 text-[11px] font-semibold">
+                    {[['inside', 'Inuti'], ['dollhouse', 'Ovanifrån']].map(([v, label]) => (
+                        <button
+                            key={v}
+                            type="button"
+                            onClick={() => setView(v)}
+                            aria-pressed={view === v}
+                            className={`px-3 py-1 rounded-full transition-colors ${view === v ? 'bg-white text-black' : 'text-white/80 hover:text-white'}`}
+                        >
+                            {label}
+                        </button>
+                    ))}
                 </div>
             </div>
-            <label className="mt-4 block text-xs font-semibold text-ink-soft" htmlFor="halo-floor">Dra för att åka upp i huset</label>
-            <input
-                id="halo-floor"
-                type="range"
-                min="1"
-                max="27"
-                value={floor}
-                onChange={(e) => setFloor(Number(e.target.value))}
-                className="w-full mt-2 accent-[var(--p)]"
-            />
-            <Note>På den riktiga sidan styr du kameran genom att scrolla.</Note>
+            <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Rum">
+                {HALO_ROOMS.map((r) => (
+                    <button key={r.id} type="button" onClick={() => setRoom(r.id)} className={chip(room === r.id)} aria-pressed={room === r.id}>{r.name}</button>
+                ))}
+            </div>
+            <div className="mt-3 flex items-center gap-1.5" role="group" aria-label="Ljus">
+                <span className="text-xs font-semibold text-ink-soft mr-1">Ljus:</span>
+                {HALO_LIGHT.map(([l, label]) => (
+                    <button key={l} type="button" onClick={() => setLight(l)} className={chip(light === l)} aria-pressed={light === l}>{label}</button>
+                ))}
+            </div>
+            <Note>Byt rum och tid på dygnet. På den riktiga sidan scrollar du upp genom huset först.</Note>
         </div>
     );
 }
