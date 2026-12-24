@@ -3,7 +3,8 @@
 // temporary procedural visuals are placeholder.js.
 //
 // Real footage: export frames as described in docs/CINEMATIC_SCROLL.md, then set
-// RISE_FRAMES.count and drop room stills in rooms/<id>.webp. Hotspots then use
+// RISE_FRAMES.count. Room stills live in rooms/<id>.webp (penthouse rooms rendered from
+// the explore.html 3D model: haloInterior.load().then(e => e.still({ ...halo.interiorParams(27), focus: id, w: 1600, h: 900 }))). Hotspots then use
 // each room's `spot` (frame-space pixels, measured on the last frame).
 
 import { createScrollFilm, fitFrame } from './scroll-film.js?v=1';
@@ -181,13 +182,24 @@ ROOMS.forEach((r) => {
 });
 
 function paintInto(ctx, w, h, dpr, r, sway, cover) {
-    const fit = fitFrame(w, h, FRAME, cover ? [0, 0, FRAME.w, FRAME.h] : [380, 120, 840, 660]);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#0d1228';
     ctx.fillRect(0, 0, w * dpr, h * dpr);
+    const img = roomImages[r.id];
+    if (img) {
+        // Rendered stills (rooms/<id>.webp, exported from the 3D model in explore.html) are
+        // framed already: cover the whole viewer, with a slight drift that follows the sway.
+        const s = Math.max(w / FRAME.w, h / FRAME.h) * (cover ? 1 : 1.04);
+        const dw = FRAME.w * s;
+        const dh = FRAME.h * s;
+        const ox = (w - dw) / 2 + (cover ? 0 : sway * (dw - w) * 0.45);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.drawImage(img, ox, (h - dh) / 2, dw, dh);
+        return;
+    }
+    const fit = fitFrame(w, h, FRAME, cover ? [0, 0, FRAME.w, FRAME.h] : [380, 120, 840, 660]);
     ctx.setTransform(dpr * fit.s, 0, 0, dpr * fit.s, dpr * fit.ox, dpr * fit.oy);
-    if (roomImages[r.id]) ctx.drawImage(roomImages[r.id], 0, 0, FRAME.w, FRAME.h);
-    else drawRoom(ctx, r.art || r.id, sway, r.view);
+    drawRoom(ctx, r.art || r.id, sway, r.view);
 }
 
 function buildThumbs() {

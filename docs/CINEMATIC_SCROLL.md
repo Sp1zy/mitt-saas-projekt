@@ -13,6 +13,9 @@ SPA rewrite on Vercel, same as `/demo/<slug>/`). `noindex`, marked as a concept 
 | File | What it does |
 | --- | --- |
 | `public/showcase/halo-residences/index.html` | Page markup: header, film section, details, viewing form, room dialog |
+| `.../explore.html` | Self-contained sister page (one file, no imports): orbitable exterior with floor picker, CSS-3D cutaway of any floor with room hotspots + tour, room inspection modal with an interior image stage driven by `ROOM_MEDIA` (inside / dollhouse × midday / golden hour / evening, crossfades, parallax; missing lighting variants get a CSS grade, rooms without media get a three.js still), arrival sequence, viewing drawer. Asset slots (`SLOTS`) and Three.js/Spline notes are at the top of the file |
+| `.../vendor/three/` | three.js r170 + the addons explore.html imports (OrbitControls, RoundedBoxGeometry, EffectComposer, GTAOPass, OutputPass), loaded through an import map only when a room is opened. MIT licence in the folder |
+| `.../media/interiors/<room>/<mode>-<light>.webp` | Sky-lounge interiors (5 rooms × 6 variants, 2400×1500), exported from the three.js scene via `halo.interiorParams()` + `haloInterior.load().then(e => e.still(...))`. Replace with real renders or photography at the same paths |
 | `.../halo.css` | All styles. Raise `?v=` in index.html after edits |
 | `.../halo.js` | Content (chapters, rooms, copy) and overlay wiring: floor counter, captions, hotspots, room viewer |
 | `.../scroll-film.js` | Generic engine: scroll progress → frame, preloading, smooth scrubbing, safe-area fit for phones. Reusable on any site |

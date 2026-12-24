@@ -75,14 +75,14 @@ function BookingDemo() {
     );
 }
 
-/* ---------- Halo Residences: step into the penthouse, pick a room and the light ----------
+/* ---------- Halo Residences: step into the residents' sky lounge (floor 21), pick a room and the light ----------
    Renders from the Halo explore page, resized to 1200x750 in public/work/halo/<room>-<view>-<light>.webp. */
 const HALO_ROOMS = [
-    { id: 'sky-lounge', name: 'Sky lounge', alt: 'Sky lounge med soffor och glasväggar mot Öresund' },
+    { id: 'sky-lounge', name: 'Lounge', alt: 'Sky lounge med soffor och glasväggar mot Öresund' },
     { id: 'private-dining', name: 'Matsal', alt: 'Privat matsal med ekbord för tio under mässingslampor' },
     { id: 'library', name: 'Bibliotek', alt: 'Bibliotek med bokhyllor från golv till tak och läsfåtöljer' },
     { id: 'bar', name: 'Bar', alt: 'Bar med disk i valnöt och barstolar i läder' },
-    { id: 'sky-terrace', name: 'Takterrass', alt: 'Takterrass med pool, solstolar och glasräcke' },
+    { id: 'sky-terrace', name: 'Takterrass', alt: 'Takterrass med trädäck, solstolar och olivträd bakom glasräcke' },
 ];
 const HALO_LIGHT = [
     ['midday', 'Dag'],
@@ -108,13 +108,13 @@ function HaloDemo() {
                 <img
                     key={`${room}-${view}-${light}`}
                     src={haloSrc(room, view, light)}
-                    alt={view === 'inside' ? current.alt : `Takvåningen ovanifrån, ${current.name.toLowerCase()} markerad`}
+                    alt={view === 'inside' ? current.alt : `Våning 21 ovanifrån, ${current.name.toLowerCase()} markerad`}
                     loading="lazy"
                     className="demo-fade absolute inset-0 w-full h-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
                 <div className="absolute left-4 bottom-3 text-white pointer-events-none">
-                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/70">Våning 27 · Takvåningen</p>
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/70">Våning 21 · Sky lounge</p>
                     <p className="text-xl font-bold leading-tight">{current.name}</p>
                 </div>
                 <div className="absolute right-3 top-3 flex rounded-full bg-black/55 backdrop-blur p-0.5 text-[11px] font-semibold">
@@ -142,7 +142,7 @@ function HaloDemo() {
                     <button key={l} type="button" onClick={() => setLight(l)} className={chip(light === l)} aria-pressed={light === l}>{label}</button>
                 ))}
             </div>
-            <Note>Byt rum och tid på dygnet. På den riktiga sidan scrollar du upp genom huset först.</Note>
+            <Note>Byt rum och tid på dygnet. På den riktiga sidan kan du kliva in i alla rum, även i takvåningen.</Note>
         </div>
     );
 }
