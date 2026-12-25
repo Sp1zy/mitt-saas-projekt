@@ -32,6 +32,12 @@ const SERVICES = [
         body: 'Let customers put together their own product and see it live before they buy, whether it is a bouquet, a cake or a piece of furniture.',
         example: 'bouquet-studio',
     },
+    {
+        n: '05',
+        title: '3D and immersive websites',
+        body: 'For property, hotels and venues: let visitors walk through the place, see it in daylight, at sunset and at night, and scroll through the building like in a film.',
+        example: 'halo-residences',
+    },
 ];
 
 // Fixed website packages. Same numbers as the internal price list
