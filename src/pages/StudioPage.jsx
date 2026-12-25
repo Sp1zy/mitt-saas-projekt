@@ -40,8 +40,8 @@ const SERVICES = [
 const PACKAGES = [
     {
         name: 'Start',
-        price: '4,000 SEK',
-        monthly: '199 SEK/month',
+        price: '$399',
+        monthly: '$19/month',
         pitch: 'For businesses that need to be found online, fast.',
         features: [
             'One page with everything that matters: services or menu, reviews, opening hours, map and contact',
@@ -50,12 +50,12 @@ const PACKAGES = [
             'Small text and image changes included (30 min/month)',
         ],
         note: '14 days free to try',
-        need: 'Start package (4,000 SEK)',
+        need: 'Start package ($399)',
     },
     {
         name: 'Grow',
-        price: '7,500 SEK',
-        monthly: '399 SEK/month',
+        price: '$749',
+        monthly: '$39/month',
         pitch: 'For businesses that want more customers from Google.',
         features: [
             'Up to 5 pages',
@@ -65,14 +65,14 @@ const PACKAGES = [
             'Changes included (1 h/month)',
         ],
         note: '14 days free to try',
-        need: 'Grow package (7,500 SEK)',
+        need: 'Grow package ($749)',
         featured: true,
     },
     {
         name: 'Booking',
-        price: '15,000 SEK',
+        price: '$1,499',
         from: true,
-        monthly: '699 SEK/month',
+        monthly: '$69/month',
         pitch: 'For businesses that take bookings or orders.',
         features: [
             'Your own booking system with real available times',
@@ -82,18 +82,18 @@ const PACKAGES = [
             'Changes included (2 h/month) and priority support',
         ],
         note: 'Half when you order, half at launch',
-        need: 'Booking package (from 15,000 SEK)',
+        need: 'Booking package (from $1,499)',
         example: 'dot-and-dapper',
     },
 ];
 
 const ADDONS = [
-    ['Extra page', '500 SEK'],
-    ['Google Business Profile from scratch', '1,000 SEK'],
-    ['Simple logo', '1,500 SEK'],
-    ['Editing your own photos', '500 SEK'],
-    ['Moving an existing website', '1,500 SEK'],
-    ['Work beyond what is included', '500 SEK/h'],
+    ['Extra page', '$49'],
+    ['Google Business Profile from scratch', '$99'],
+    ['Simple logo', '$149'],
+    ['Editing your own photos', '$49'],
+    ['Moving an existing website', '$149'],
+    ['Work beyond what is included', '$49/h'],
 ];
 
 const PROCESS = [
@@ -106,7 +106,7 @@ const PROCESS = [
 const FAQS = [
     {
         q: 'How much does a website cost?',
-        a: 'Our packages have fixed prices: Start 4,000 SEK, Grow 7,500 SEK and Booking from 15,000 SEK, plus a monthly fee from 199 SEK for hosting, domain and changes. If you need something else, like a web app, you get a fixed price before we start.',
+        a: 'Our packages have fixed prices: Start $399, Grow $749 and Booking from $1,499, plus a monthly fee from $19 for hosting, domain and changes. If you need something else, like a web app, you get a fixed price before we start.',
     },
     {
         q: 'How do the 14 free days work?',
@@ -385,7 +385,7 @@ export function StudioPage() {
                             </Link>
                         </div>
                         <ul className="reveal mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft" style={{ transitionDelay: '320ms' }}>
-                            {['From 4,000 SEK', '14 days free', 'Ready in 1–2 weeks', 'You own everything'].map((t) => (
+                            {['From $399', '14 days free', 'Ready in 1–2 weeks', 'You own everything'].map((t) => (
                                 <li key={t} className="flex items-center gap-2.5">
                                     <span className="w-2.5 h-2.5 rounded-full border-2 border-accent shrink-0" aria-hidden="true" />
                                     {t}

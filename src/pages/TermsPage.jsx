@@ -47,7 +47,7 @@ export function TermsPage() {
 
                     <section>
                         <h2 className="text-lg font-bold text-ink mb-3">5. Monthly fee and cancellation</h2>
-                        <p>The monthly fee covers hosting, SSL certificate, domain and the changes included in your package. There is no minimum term. You cancel with one month's notice by email. Work beyond what is included costs 500 SEK per hour, and we always tell you before.</p>
+                        <p>The monthly fee covers hosting, SSL certificate, domain and the changes included in your package. There is no minimum term. You cancel with one month's notice by email. Work beyond what is included costs $49 per hour, and we always tell you before.</p>
                     </section>
 
                     <section>
