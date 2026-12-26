@@ -44,7 +44,7 @@ export function StudioLogo({ tagline = false, compact = false }) {
         <Link to="/" className="flex items-center gap-2.5 text-ink shrink-0" aria-label="ApexDesk home">
             <ApexMark />
             <span className={`flex-col leading-none ${compact ? 'hidden sm:flex' : 'flex'}`}>
-                <span className="font-bold text-lg tracking-[0.06em]">APEXDESK</span>
+                <span className="font-serif font-semibold text-lg tracking-[0.02em]">APEXDESK</span>
                 {tagline && <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-ink-soft">WEBSITES FOR LOCAL BUSINESSES</span>}
             </span>
         </Link>

@@ -28,30 +28,45 @@
         }
     }
 
-    /* ApexDesk brand, taken from the logo: white mark on deep blue-black, Lexend.
-       Names are kept from the old light theme so every page follows:
-       "cream" = page background, "ink" = main text, "panel-*" = darker/lighter bands,
-       "accent" = white highlight, "on-accent" = text on a white button. */
-    --font-display: "Lexend", ui-sans-serif, system-ui, sans-serif;
+    /* ApexDesk brand, warm craft-studio redesign (Dec 2026): paper/cream background,
+       terracotta + forest-green + mustard accents, a characterful serif for headlines
+       paired with a rounded sans for everything else.
+       Names are kept from the old theme so every page still works unchanged:
+       "cream" = page background, "ink" = main text, "panel-*" = darker/colour bands,
+       "accent" = the main brand colour (terracotta), "on-accent" = text on an accent button.
+       --font-display is the BODY/UI font (confusing name, kept for back-compat: every page's
+       root <div> already has a `font-display` class). --font-serif is the new display/headline
+       font — add the `font-serif` class to headings and big numbers. */
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Fraunces", ui-serif, Georgia, serif;
 
-    --color-cream: #071214;
-    --color-cream-soft: #0e1d20;
-    --color-ink: #f2f6f6;
-    --color-ink-soft: #a3b1b3;
-    --color-muted: #6f8082;
+    /* Warm paper background, dark warm-brown ink (passes contrast on cream). */
+    --color-cream: #faf1e1;
+    --color-cream-soft: #f2e4ca;
+    --color-ink: #2b2318;
+    --color-ink-soft: #5c4f3d;
+    --color-muted: #8a7a62;
 
-    --color-panel-dark: #0b181b;
-    --color-panel-dark-soft: #122427;
-    --color-panel-black: #040b0d;
-    --color-panel-black-soft: #0b1618;
+    /* Deep forest-green bands, used for the sections that want to pop/contrast
+       against the paper (these keep light text, same as before). */
+    --color-panel-dark: #2f4b34;
+    --color-panel-dark-soft: #3a5c40;
+    --color-panel-black: #203524;
+    --color-panel-black-soft: #182a1c;
 
-    --color-accent: #ffffff;
-    --color-accent-dark: #d5dfe0;
-    --color-accent-soft: #ffffff;
-    --color-on-accent: #071214;
+    /* Terracotta: the one accent colour used for every CTA, bullet and highlight. */
+    --color-accent: #c4542d;
+    --color-accent-dark: #a23f1f;
+    --color-accent-soft: #e3a23c;
+    --color-on-accent: #fff6ea;
+
+    /* Mustard and forest-green, used as the extra two stripe/tag colours (pricing cards etc). */
+    --color-mustard: #e3a23c;
+    --color-forest: #3a6b45;
+    --color-terracotta: #c4542d;
 
     /* ApexDesk Content (/content): the one extra colour, a red "recording" dot. Use sparingly. */
-    --color-rec: #ff3b3b;
+    --color-rec: #d4482f;
 }
 
 html {
@@ -62,7 +77,7 @@ html {
 body {
     font-family: var(--font-display);
     background: var(--color-cream);
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 /* ---------- Home page scroll story (see src/components/useScrollStory.js) ----------
@@ -86,12 +101,10 @@ body {
     background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 25%, transparent), var(--color-accent));
 }
 
-/* Faint grid behind the hero, fading out towards the edges. */
+/* Soft dot field behind the hero (was a cold grid; now warm paper dots), fading towards the edges. */
 .story-grid {
-    background-image:
-        linear-gradient(to right, color-mix(in srgb, var(--color-ink) 4%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 4%, transparent) 1px, transparent 1px);
-    background-size: 64px 64px;
+    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 14%, transparent) 2px, transparent 2px);
+    background-size: 28px 28px;
     mask-image: radial-gradient(ellipse 80% 70% at 60% 35%, #000 25%, transparent 100%);
 }
 
@@ -110,6 +123,22 @@ body {
     transition: opacity 0.6s ease, scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* ---------- Polaroid-style photo frame (BrowserFrame.jsx `polaroid` prop) ----------
+   A thick paper border + bottom caption strip + a little rotation, like a photo pinned to a board. */
+.polaroid {
+    background: #fffdf8;
+    box-shadow: 0 18px 40px -18px rgba(43, 35, 24, 0.35), 0 2px 0 rgba(43, 35, 24, 0.04);
+}
+
+/* Chunky colour stripe along the top of pricing cards (see StudioPage.jsx PACKAGES). */
+.price-stripe {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--stripe, var(--color-accent)) 0 14px,
+        color-mix(in srgb, var(--stripe, var(--color-accent)) 78%, black 6%) 14px 28px
+    );
+}
+
 /* ---------- /work "Try it yourself" cards (src/pages/WorkPage.jsx + WorkDemos.jsx) ----------
    Each card sets --p to its project colour; the card in the middle of the screen gets .is-active. */
 .work-card {
@@ -118,7 +147,7 @@ body {
 }
 .work-card.is-active {
     border-color: color-mix(in srgb, var(--p) 45%, transparent);
-    background-color: color-mix(in srgb, var(--p) 4%, var(--color-cream));
+    background-color: color-mix(in srgb, var(--p) 6%, var(--color-cream));
     box-shadow: 0 40px 110px -50px color-mix(in srgb, var(--p) 55%, transparent);
 }
 .work-card::before { /* hairline in the project colour along the top edge */
@@ -156,7 +185,7 @@ body {
     height: 10px;
     border-radius: 50%;
     background: var(--color-rec);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-rec) 18%, transparent), 0 0 18px var(--color-rec);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-rec) 18%, transparent), 0 0 18px color-mix(in srgb, var(--color-rec) 60%, transparent);
     animation: rec-blink 1.6s steps(1) infinite;
     flex-shrink: 0;
 }

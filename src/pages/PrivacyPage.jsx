@@ -19,7 +19,7 @@ export function PrivacyPage() {
             <main className="max-w-3xl mx-auto px-6 py-16">
                 <div className="mb-10 pb-6 border-b border-ink/15">
                     <span className="text-xs font-bold uppercase tracking-widest text-accent">Privacy</span>
-                    <h1 className="text-4xl font-extrabold text-ink mt-2 mb-3">Privacy policy</h1>
+                    <h1 className="font-serif text-4xl font-semibold text-ink mt-2 mb-3">Privacy policy</h1>
                     <p className="text-ink-soft text-sm">Last updated: December 2026</p>
                 </div>
 

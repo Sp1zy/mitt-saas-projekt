@@ -55,7 +55,7 @@ export function WorkPage() {
 
             <section className="max-w-6xl mx-auto px-6 pt-20 pb-14">
                 <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-5">Our work</p>
-                <h1 className="reveal text-5xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl" style={{ transitionDelay: '80ms' }}>
+                <h1 className="reveal font-serif text-5xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.05] mb-6 max-w-3xl" style={{ transitionDelay: '80ms' }}>
                     Try it yourself.
                 </h1>
                 <p className="reveal text-ink-soft text-lg max-w-2xl leading-relaxed" style={{ transitionDelay: '160ms' }}>
@@ -120,7 +120,7 @@ export function WorkPage() {
                                     <span className="text-muted">{project.category}</span>
                                     <span className="text-muted ml-auto tabular-nums whitespace-nowrap">{String(index + 1).padStart(2, '0')} / {String(WORK.length).padStart(2, '0')}</span>
                                 </p>
-                                <h2 id={`${project.id}-title`} className="text-3xl font-bold text-ink mb-3">{project.name}</h2>
+                                <h2 id={`${project.id}-title`} className="font-serif text-3xl font-semibold text-ink mb-3">{project.name}</h2>
                                 <p className="text-xl text-ink leading-snug mb-6">{project.result}</p>
 
                                 <ul className="space-y-2.5 mb-6">
@@ -160,7 +160,7 @@ export function WorkPage() {
 
             <section className="bg-panel-black py-20 px-6">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-5xl font-bold text-ink mb-8">Want something similar?</h2>
+                    <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-ink mb-8">Want something similar?</h2>
                     <div className="flex flex-wrap items-center gap-6">
                         <Link to="/#priser" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                             See packages and prices

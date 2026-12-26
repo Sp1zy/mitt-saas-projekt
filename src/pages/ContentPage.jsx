@@ -51,7 +51,7 @@ function Head({ n, kicker, title, children }) {
                     <span className="h-px w-8 bg-ink/25" aria-hidden="true" />
                     {kicker}
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-ink max-w-xl text-balance">{title}</h2>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink max-w-xl text-balance">{title}</h2>
             </div>
             {children && <p className="text-sm text-ink-soft max-w-xs leading-relaxed">{children}</p>}
         </div>
@@ -155,7 +155,7 @@ export function ContentPage() {
                             <RecDot />
                             ApexDesk Content
                         </p>
-                        <h1 className="reveal text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.02] mb-8 text-balance" style={{ transitionDelay: '80ms' }}>
+                        <h1 className="reveal font-serif text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.02] mb-8 text-balance" style={{ transitionDelay: '80ms' }}>
                             Videos that stop the scroll.
                         </h1>
                         <p className="reveal text-ink-soft text-lg sm:text-xl font-light max-w-xl leading-relaxed mb-10" style={{ transitionDelay: '160ms' }}>
@@ -292,7 +292,7 @@ export function ContentPage() {
                             <article
                                 key={pkg.name}
                                 className={`reveal relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
-                                    pkg.featured ? 'border-accent bg-cream-soft shadow-[0_0_0_1px_var(--color-accent),0_24px_60px_-30px_rgba(255,255,255,0.35)]' : 'border-ink/10 bg-panel-dark/60'
+                                    pkg.featured ? 'border-accent bg-cream-soft shadow-[0_0_0_1px_var(--color-accent),0_24px_60px_-30px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]' : 'border-ink/10 bg-panel-dark/60'
                                 }`}
                                 style={{ transitionDelay: `${i * 90}ms` }}
                             >
@@ -301,7 +301,7 @@ export function ContentPage() {
                                         Most popular
                                     </span>
                                 )}
-                                <h3 className="text-2xl font-bold text-ink">{pkg.name}</h3>
+                                <h3 className="font-serif text-2xl font-semibold text-ink">{pkg.name}</h3>
                                 <p className="mt-6 text-6xl font-extrabold text-ink tracking-tight leading-none">
                                     {pkg.videos}
                                     <span className="ml-2 text-base font-medium text-ink-soft tracking-normal">videos / month</span>
@@ -378,7 +378,7 @@ export function ContentPage() {
                             <RecDot />
                             Get started
                         </p>
-                        <h2 className="text-4xl sm:text-5xl font-bold text-ink text-balance mb-5">Get a free sample video</h2>
+                        <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ink text-balance mb-5">Get a free sample video</h2>
                         <p className="text-ink-soft text-lg font-light leading-relaxed mb-8">
                             Tell us what you sell. We reply within a day with an idea, a short sample video and a fixed price.
                             No commitment.
