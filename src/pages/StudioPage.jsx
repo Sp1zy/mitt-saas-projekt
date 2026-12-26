@@ -6,6 +6,7 @@ import { useScrollToHash } from '../components/useScrollToHash.js';
 import { useActiveStep, useScrollStory } from '../components/useScrollStory.js';
 import { WORK, STUDIO_EMAIL, workImage } from '../data/work.js';
 import { BeforeAfter, RecDot } from '../components/ContentBlocks.jsx';
+import { CurlyArrow, Sparkle, Squiggle, Underline } from '../components/Doodles.jsx';
 
 const SERVICES = [
     {
@@ -40,55 +41,58 @@ const SERVICES = [
     },
 ];
 
-// Fixed website packages. Same numbers as the internal price list
-// (Sigh Business/apexdesk/outreach/quote-template.md): change both together.
+// Zero-upfront, monthly-first pricing: no setup fee, cancel anytime. Same numbers as the
+// internal price list (Sigh Business/apexdesk/outreach/quote-template.md): change both together.
 // `need` is the matching option in the quote form, so "Choose" pre-selects it.
+// `stripe` sets the card's --stripe colour variable (see .price-stripe in index.css).
 const PACKAGES = [
     {
-        name: 'Start',
-        price: '$399',
-        monthly: '$19/month',
-        pitch: 'For businesses that need to be found online, fast.',
+        name: 'Spark',
+        price: '$29',
+        period: '/mo',
+        stripe: 'var(--color-mustard)',
+        pitch: 'One page, live in about 3 days. The fastest way to stop being invisible on Google.',
         features: [
             'One page with everything that matters: services or menu, reviews, opening hours, map and contact',
             'Built for mobile first',
             'Hosting, SSL and domain included',
             'Small text and image changes included (30 min/month)',
         ],
-        note: '14 days free to try',
-        need: 'Start package ($399)',
+        note: '14 days free, cancel anytime, no contract',
+        need: 'Spark plan ($29/mo)',
     },
     {
-        name: 'Grow',
-        price: '$749',
-        monthly: '$39/month',
-        pitch: 'For businesses that want more customers from Google.',
+        name: 'Flame',
+        price: '$59',
+        period: '/mo',
+        stripe: 'var(--color-accent)',
+        pitch: 'A full multi-page site with booking and contact forms built in, so leads land in your inbox.',
         features: [
             'Up to 5 pages',
-            'Connected to your booking or ordering system (Bokadirekt, Fresha, Wolt and others)',
+            'Booking and contact forms, connected to your tools (Bokadirekt, Fresha, Wolt and others)',
             'We tidy up your Google Business Profile',
             'Local SEO: the right titles, descriptions and keywords',
             'Changes included (1 h/month)',
         ],
-        note: '14 days free to try',
-        need: 'Grow package ($749)',
+        note: '14 days free, cancel anytime, no contract',
+        need: 'Flame plan ($59/mo)',
         featured: true,
     },
     {
-        name: 'Booking',
-        price: '$1,499',
-        from: true,
-        monthly: '$69/month',
-        pitch: 'For businesses that take bookings or orders.',
+        name: 'Apex',
+        price: '$99',
+        period: '/mo',
+        stripe: 'var(--color-forest)',
+        pitch: 'A real booking or ordering system, with priority support when you need changes fast.',
         features: [
-            'Your own booking system with real available times',
+            'Your own booking or ordering system with real available times',
             'No double bookings, ever',
-            'Email confirmation to the customer',
-            'Simple admin view for you and your staff',
-            'Changes included (2 h/month) and priority support',
+            'Email confirmation to the customer, and a simple admin view for your staff',
+            'Priority support and custom features as your business grows',
+            'Changes included (2 h/month)',
         ],
-        note: 'Half when you order, half at launch',
-        need: 'Booking package (from $1,499)',
+        note: '14 days free, cancel anytime, no contract',
+        need: 'Apex plan ($99/mo)',
         example: 'dot-and-dapper',
     },
 ];
@@ -103,32 +107,36 @@ const ADDONS = [
 ];
 
 const PROCESS = [
-    { n: '1', title: 'Tell us what you need', body: 'Choose a package or describe what you want in a few lines. We reply within a day with questions and a fixed price.' },
-    { n: '2', title: 'We design and build', body: 'You get a test link early and watch the site take shape. With Start and Grow you have 14 days to try it before you pay anything.' },
-    { n: '3', title: 'Launch', body: 'We put the site live on your own domain. The code, the design and the accounts are yours.' },
-    { n: '4', title: 'Changes when you need them', body: 'New products, new prices, a new page: let us know and we will sort it. Smaller changes are included in the monthly fee.' },
+    { n: '1', title: 'Tell us what you need', body: 'Choose a plan or describe what you want in a few lines. We reply within a day with questions and which plan fits.' },
+    { n: '2', title: 'We design and build', body: 'You get a test link early and watch the site take shape. Every plan has 14 days free: if it is not right, cancel and you owe nothing.' },
+    { n: '3', title: 'Launch', body: 'We put the site live on your own domain. No setup fee, ever: the monthly plan starts once you are happy.' },
+    { n: '4', title: 'Changes when you need them', body: 'New products, new prices, a new page: let us know and we will sort it. Smaller changes are included every month.' },
 ];
 
 const FAQS = [
     {
         q: 'How much does a website cost?',
-        a: 'Our packages have fixed prices: Start $399, Grow $749 and Booking from $1,499, plus a monthly fee from $19 for hosting, domain and changes. If you need something else, like a web app, you get a fixed price before we start.',
+        a: 'No setup fee. Spark is $29/month, Flame $59/month and Apex $99/month, and you can cancel anytime. Prefer to own the site outright instead of paying monthly forever? Pay it off over 10–12 months and it is yours, no more monthly fee. If you need something else, like a web app, you get a fixed price before we start.',
     },
     {
         q: 'How do the 14 free days work?',
-        a: 'We build your site on a test link and you get one round of changes. After 14 days you decide. Yes: you pay and the site moves to your domain. No: we take it down and it costs you nothing. Applies to Start and Grow.',
+        a: 'Every plan comes with 14 days free, cancel anytime, no contract. We build your site on a test link and you get one round of changes. If it is not right, cancel before day 14 and it costs you nothing. If you are happy, the plan simply continues.',
     },
     {
         q: 'What is included in the monthly fee?',
-        a: 'Hosting, SSL certificate, domain and small text and image changes every month. No lock-in period, one month notice.',
+        a: 'Hosting, SSL certificate, domain and small text and image changes every month, on top of whatever your plan includes. No lock-in, no contract: cancel anytime with a month\'s notice.',
+    },
+    {
+        q: 'Can I own the website instead of paying every month?',
+        a: 'Yes. If you would rather pay it off than rent it, we offer a buyout path: spread the build cost over 10–12 months and once it is paid off, the site is yours outright and the monthly fee stops. Ask us about this when you request a quote.',
     },
     {
         q: 'How long does it take?',
-        a: 'A simple business site is often ready in one to two weeks. Bigger systems are split into milestones you can see and test along the way.',
+        a: 'Spark is often live in about 3 days. Bigger systems are split into milestones you can see and test along the way.',
     },
     {
         q: 'Who owns the website?',
-        a: 'You do. The code, the design files and the domain are yours from the day we hand over.',
+        a: 'While you are on a monthly plan, we keep it running and updated for you. If you choose the buyout path and pay it off, the code, the design files and the domain become yours from that day.',
     },
     {
         q: 'Can you work on a site we already have?',
@@ -145,7 +153,7 @@ const NEEDS = [
 ];
 
 const inputClass =
-    'w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent';
+    'w-full bg-black/35 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent';
 const labelClass = 'block text-xs font-semibold text-white/50 mb-1';
 
 // `need` / `setNeed` live in the page, so a package card's "Choose" button can pre-select it.
@@ -240,11 +248,11 @@ function ChapterHead({ n, kicker, title, children, className = 'mb-12' }) {
         <div className={`reveal flex flex-wrap items-end justify-between gap-6 ${className}`}>
             <div>
                 <p className="flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
-                    <span className="text-ink">{n}</span>
+                    <span className="text-accent font-serif text-base not-italic">{n}</span>
                     <span className="h-px w-8 bg-ink/25" aria-hidden="true" />
                     {kicker}
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-ink max-w-xl text-balance">{title}</h2>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink max-w-xl text-balance">{title}</h2>
             </div>
             {children}
         </div>
@@ -255,7 +263,7 @@ function ChapterHead({ n, kicker, title, children, className = 'mb-12' }) {
 function StepNode({ state }) {
     const look = {
         done: 'bg-accent border-accent',
-        current: 'border-accent shadow-[0_0_0_4px_rgba(255,255,255,0.12),0_0_14px_rgba(255,255,255,0.45)]',
+        current: 'border-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-accent)_18%,transparent),0_0_14px_color-mix(in_srgb,var(--color-accent)_55%,transparent)]',
         next: 'border-ink/25',
     }[state];
     return <span className={`w-3.5 h-3.5 rounded-full border-2 shrink-0 transition-all duration-500 ${look}`} aria-hidden="true" />;
@@ -266,7 +274,7 @@ function StepNode({ state }) {
 function ProcessStatus({ active, compact = false }) {
     const step = PROCESS[active];
     const fill = (
-        <div className="h-1 rounded-full bg-ink/10 overflow-hidden">
+        <div className="h-1 rounded-full bg-white/15 overflow-hidden">
             <div
                 className="h-full bg-accent origin-left story-layer"
                 style={{ transform: `scaleX(${(active + 1) / PROCESS.length})` }}
@@ -276,10 +284,10 @@ function ProcessStatus({ active, compact = false }) {
 
     if (compact) {
         return (
-            <div className="sticky top-16 z-10 -mx-6 px-6 py-3 bg-panel-dark/90 backdrop-blur-md border-b border-ink/10 lg:hidden" aria-hidden="true">
+            <div className="sticky top-16 z-10 -mx-6 px-6 py-3 bg-panel-dark/95 backdrop-blur-md border-b border-white/10 lg:hidden" aria-hidden="true">
                 <div className="flex items-center justify-between gap-4 text-xs mb-2">
                     <span key={active} className="font-bold text-ink truncate animate-pill-in">{step.title}</span>
-                    <span className="text-muted font-semibold uppercase tracking-[0.18em] shrink-0">
+                    <span className="text-white/50 font-semibold uppercase tracking-[0.18em] shrink-0">
                         Step {step.n} / {PROCESS.length}
                     </span>
                 </div>
@@ -289,25 +297,25 @@ function ProcessStatus({ active, compact = false }) {
     }
 
     return (
-        <div className="sticky top-[max(7rem,calc(50vh-14rem))] rounded-2xl border border-ink/10 bg-cream/60 p-8" aria-hidden="true">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-muted mb-8">
+        <div className="sticky top-[max(7rem,calc(50vh-14rem))] rounded-2xl border border-white/10 bg-panel-black/50 p-8" aria-hidden="true">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50 mb-8">
                 <span>Project status</span>
                 <span>
                     Step {step.n} / {PROCESS.length}
                 </span>
             </div>
             <div className="h-32 mb-6 overflow-hidden">
-                <span key={active} className="block text-7xl font-bold text-ink leading-none animate-pill-in">
+                <span key={active} className="font-serif block text-7xl font-semibold text-ink leading-none animate-pill-in">
                     {step.n}
                 </span>
-                <span key={`t${active}`} className="block mt-3 text-lg font-bold text-ink-soft truncate animate-pill-in">
+                <span key={`t${active}`} className="block mt-3 text-lg font-bold text-ink/90 truncate animate-pill-in">
                     {step.title}
                 </span>
             </div>
             {fill}
             <ul className="mt-8 space-y-4">
                 {PROCESS.map((s, i) => (
-                    <li key={s.n} className={`flex items-center gap-3 text-sm transition-colors duration-500 ${i <= active ? 'text-ink' : 'text-muted'}`}>
+                    <li key={s.n} className={`flex items-center gap-3 text-sm transition-colors duration-500 ${i <= active ? 'text-ink' : 'text-white/40'}`}>
                         <StepNode state={i < active ? 'done' : i === active ? 'current' : 'next'} />
                         {s.title}
                     </li>
@@ -354,50 +362,72 @@ export function StudioPage() {
                         </span>
                         <span
                             className={`w-2.5 h-2.5 rounded-full border-[1.5px] transition-all duration-500 ${
-                                c.id === chapter ? 'bg-accent border-accent scale-125 shadow-[0_0_12px_rgba(255,255,255,0.6)]' : 'border-ink/30'
+                                c.id === chapter ? 'bg-accent border-accent scale-125 shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_60%,transparent)]' : 'border-ink/30'
                             }`}
                         />
                     </Link>
                 ))}
             </nav>
 
-            {/* 00 HERO */}
+            {/* 00 HERO: warm paper, dot field, big serif headline with a hand-drawn underline
+                and a tilted polaroid of real client work pinned top-right, asymmetric rather
+                than dead-centred. */}
             <section id="intro" data-chapter="intro" className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex flex-col">
                 <div className="story-grid pointer-events-none absolute inset-0" aria-hidden="true" />
                 {/* The logo mark, large and faint, behind the hero text. Drifts and turns slowly on scroll. */}
                 <div ref={parallaxRef} className="pointer-events-none absolute -right-32 top-2 md:-right-24 md:-top-10 will-change-transform" aria-hidden="true">
-                    <ApexMark className="w-[22rem] h-[22rem] md:w-[34rem] md:h-[34rem] text-ink opacity-[0.05] md:opacity-[0.06]" />
+                    <ApexMark className="w-[22rem] h-[22rem] md:w-[34rem] md:h-[34rem] text-accent opacity-[0.07] md:opacity-[0.08]" />
                 </div>
                 <div className="relative flex-1 flex items-center w-full max-w-6xl mx-auto px-6 py-16 md:py-20">
-                    <div>
-                        <p className="reveal text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-6">Websites for local businesses in Skåne</p>
-                        <h1
-                            className="reveal text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.05] mb-8 max-w-4xl text-balance"
-                            style={{ transitionDelay: '80ms' }}
-                        >
-                            We build the website that brings you more customers.
-                        </h1>
-                        <p className="reveal text-ink-soft text-lg sm:text-xl font-light max-w-2xl leading-relaxed mb-10" style={{ transitionDelay: '160ms' }}>
-                            Cafés, salons, tradespeople and shops: we build you a fast, good-looking site
-                            at a fixed price. Ready in one to two weeks, 14 days free to try, and everything
-                            we build is yours.
-                        </p>
-                        <div className="reveal flex flex-wrap items-center gap-6" style={{ transitionDelay: '240ms' }}>
-                            <Link to="/#priser" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
-                                See packages and prices
-                            </Link>
-                            <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
-                                See our work
-                            </Link>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
+                        <div className="lg:col-span-7">
+                            <p className="reveal inline-flex items-center gap-2 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-6">
+                                <Sparkle className="w-4 h-4 text-mustard" />
+                                Websites for local businesses in Skåne
+                            </p>
+                            <h1
+                                className="reveal font-serif text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.05] mb-3 max-w-2xl text-balance"
+                                style={{ transitionDelay: '80ms' }}
+                            >
+                                We build the website that brings you{' '}
+                                <span className="relative inline-block whitespace-nowrap">
+                                    more customers
+                                    <Underline className="absolute left-0 -bottom-2 w-full h-3 text-accent" />
+                                </span>
+                                .
+                            </h1>
+                            <p className="reveal text-ink-soft text-lg sm:text-xl font-normal max-w-xl leading-relaxed mb-10 mt-8" style={{ transitionDelay: '160ms' }}>
+                                Cafés, salons, tradespeople and shops: we build you a fast, good-looking site
+                                for one monthly price, no setup fee. Ready in a few days, 14 days free to try,
+                                cancel anytime.
+                            </p>
+                            <div className="reveal flex flex-wrap items-center gap-6" style={{ transitionDelay: '240ms' }}>
+                                <Link to="/#priser" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all shadow-[0_10px_30px_-10px_color-mix(in_srgb,var(--color-accent)_70%,transparent)]">
+                                    See plans and prices
+                                </Link>
+                                <Link to="/work" className="text-sm font-bold text-ink border-b-2 border-forest pb-0.5">
+                                    See our work
+                                </Link>
+                            </div>
+                            <ul className="reveal mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft" style={{ transitionDelay: '320ms' }}>
+                                {['From $29/mo', '14 days free, cancel anytime', 'Live in a few days', 'Own it later if you want'].map((t) => (
+                                    <li key={t} className="flex items-center gap-2.5">
+                                        <span className="w-2.5 h-2.5 rounded-full border-2 border-forest shrink-0" aria-hidden="true" />
+                                        {t}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                        <ul className="reveal mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft" style={{ transitionDelay: '320ms' }}>
-                            {['From $399', '14 days free', 'Ready in 1–2 weeks', 'You own everything'].map((t) => (
-                                <li key={t} className="flex items-center gap-2.5">
-                                    <span className="w-2.5 h-2.5 rounded-full border-2 border-accent shrink-0" aria-hidden="true" />
-                                    {t}
-                                </li>
-                            ))}
-                        </ul>
+                        <div className="reveal hidden lg:flex lg:col-span-5 justify-center" style={{ transitionDelay: '260ms' }}>
+                            <BrowserFrame
+                                polaroid
+                                rotate={-4}
+                                src={workImage(byId['dot-and-dapper'])}
+                                alt="Dot & Dapper booking site"
+                                caption="Dot &amp; Dapper — booking, no double bookings"
+                                className="w-[22rem] xl:w-[25rem]"
+                            />
+                        </div>
                     </div>
                 </div>
                 <Link to="/#priser" className="relative mx-auto mb-8 flex flex-col items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-muted hover:text-ink transition-colors">
@@ -408,67 +438,87 @@ export function StudioPage() {
                 </Link>
             </section>
 
-            {/* 01 PACKAGES: fixed website prices, the main offer. "Choose" pre-selects the package in the quote form. */}
-            <section id="priser" data-chapter="priser" className="bg-panel-dark py-24 px-6">
+            {/* 01 PRICING: zero-upfront monthly plans, chunky colour stripe per tier, plus a
+                clearly-secondary buyout option underneath. */}
+            <section id="priser" data-chapter="priser" className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="01" kicker="Packages and prices" title="Fixed price. No surprises.">
-                        <p className="text-sm text-ink-soft max-w-xs">Fixed prices, no hidden fees. No lock-in on the monthly fee.</p>
+                    <ChapterHead n="01" kicker="Plans and prices" title="No setup fee. Cancel anytime.">
+                        <p className="text-sm text-ink-soft max-w-xs">Pay monthly, nothing upfront. 14 days free on every plan, no contract.</p>
                     </ChapterHead>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
                         {PACKAGES.map((pkg, i) => (
                             <article
                                 key={pkg.name}
-                                className={`reveal relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
-                                    pkg.featured ? 'border-accent bg-cream-soft shadow-[0_0_0_1px_var(--color-accent),0_24px_60px_-30px_rgba(255,255,255,0.35)]' : 'border-ink/10 bg-cream/60'
+                                className={`reveal relative flex flex-col rounded-2xl border bg-cream overflow-hidden ${
+                                    pkg.featured
+                                        ? 'border-accent shadow-[0_0_0_1px_var(--color-accent),0_30px_70px_-35px_color-mix(in_srgb,var(--color-accent)_55%,transparent)] lg:-translate-y-3'
+                                        : 'border-ink/10 shadow-[0_18px_45px_-30px_rgba(43,35,24,0.3)]'
                                 }`}
                                 style={{ transitionDelay: `${i * 90}ms` }}
                                 aria-labelledby={`pkg-${pkg.name}`}
                             >
-                                {pkg.featured && (
-                                    <span className="absolute -top-3 left-7 rounded-full bg-accent text-on-accent text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
-                                        Most popular
-                                    </span>
-                                )}
-                                <h3 id={`pkg-${pkg.name}`} className="text-2xl font-bold text-ink">{pkg.name}</h3>
-                                <p className="mt-2 text-sm text-ink-soft leading-relaxed min-h-[2.5rem]">{pkg.pitch}</p>
-                                <p className="mt-6 text-4xl font-extrabold text-ink tracking-tight">
-                                    {pkg.from && <span className="text-lg font-semibold text-ink-soft mr-2">from</span>}
-                                    {pkg.price}
-                                </p>
-                                <p className="mt-1 text-sm text-muted">one-time cost, then {pkg.monthly}</p>
-                                <ul className="mt-7 space-y-3 flex-1">
-                                    {pkg.features.map((f) => (
-                                        <li key={f} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
-                                            <span className="mt-1.5 w-2.5 h-2.5 rounded-full border-2 border-accent shrink-0" aria-hidden="true" />
-                                            {f}
-                                        </li>
-                                    ))}
-                                </ul>
-                                <p className="mt-7 text-xs font-semibold uppercase tracking-[0.15em] text-ink">{pkg.note}</p>
-                                {pkg.example && (
-                                    <Link to={`/work#${pkg.example}`} className="mt-2 self-start text-sm font-semibold text-ink border-b border-accent/60 hover:border-accent">
-                                        Example: {byId[pkg.example].name}
-                                    </Link>
-                                )}
-                                <button
-                                    type="button"
-                                    onClick={() => choosePackage(pkg)}
-                                    className={`mt-6 w-full font-bold py-3 rounded-full transition-all ${
-                                        pkg.featured ? 'bg-accent hover:bg-accent-dark text-on-accent' : 'border border-ink/25 text-ink hover:border-accent hover:bg-ink/[0.06]'
-                                    }`}
-                                >
-                                    Choose {pkg.name}
-                                </button>
+                                <div className="price-stripe h-3 w-full" style={{ '--stripe': pkg.stripe }} aria-hidden="true" />
+                                <div className="flex flex-col flex-1 p-7 sm:p-8">
+                                    {pkg.featured && (
+                                        <span className="absolute top-6 right-6 inline-flex items-center gap-1.5 rounded-full bg-accent text-on-accent text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
+                                            <Sparkle className="w-3 h-3 text-on-accent" />
+                                            Most popular
+                                        </span>
+                                    )}
+                                    <h3 id={`pkg-${pkg.name}`} className="font-serif text-2xl font-semibold text-ink">{pkg.name}</h3>
+                                    <p className="mt-2 text-sm text-ink-soft leading-relaxed min-h-[3rem]">{pkg.pitch}</p>
+                                    <p className="mt-6 flex items-baseline gap-1 font-serif text-5xl font-semibold text-ink tracking-tight">
+                                        {pkg.price}
+                                        <span className="text-base font-sans font-semibold text-ink-soft">{pkg.period}</span>
+                                    </p>
+                                    <p className="mt-1 text-sm text-muted">no setup fee</p>
+                                    <ul className="mt-7 space-y-3 flex-1">
+                                        {pkg.features.map((f) => (
+                                            <li key={f} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
+                                                <span className="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0" style={{ background: pkg.stripe }} aria-hidden="true" />
+                                                {f}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className="mt-7 text-xs font-semibold uppercase tracking-[0.15em] text-ink">{pkg.note}</p>
+                                    {pkg.example && (
+                                        <Link to={`/work#${pkg.example}`} className="mt-2 self-start text-sm font-semibold text-ink border-b border-accent/60 hover:border-accent">
+                                            Example: {byId[pkg.example].name}
+                                        </Link>
+                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={() => choosePackage(pkg)}
+                                        className={`mt-6 w-full font-bold py-3 rounded-full transition-all ${
+                                            pkg.featured ? 'bg-accent hover:bg-accent-dark text-on-accent' : 'border border-ink/25 text-ink hover:border-accent hover:bg-ink/[0.06]'
+                                        }`}
+                                    >
+                                        Choose {pkg.name}
+                                    </button>
+                                </div>
                             </article>
                         ))}
                     </div>
 
+                    {/* Secondary, clearly-not-the-headline buyout path. */}
+                    <div className="reveal mt-8 flex flex-col sm:flex-row sm:items-center gap-5 rounded-2xl border border-dashed border-forest/40 bg-forest/[0.05] px-7 py-6">
+                        <CurlyArrow className="hidden sm:block w-12 h-12 text-forest shrink-0 -rotate-12" />
+                        <div>
+                            <p className="font-serif text-lg font-semibold text-ink">Prefer to own it outright?</p>
+                            <p className="mt-1 text-sm text-ink-soft leading-relaxed">
+                                Pay it off over 10–12 months and it is yours, no more monthly fee. A buy-to-own
+                                path for businesses that would rather pay once than rent forever &mdash; ask us about it
+                                when you request a quote.
+                            </p>
+                        </div>
+                    </div>
+
                     <div className="reveal mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 border-t border-ink/15 pt-10">
                         <div className="lg:col-span-4">
-                            <h3 className="text-lg font-bold text-ink mb-2">Add-ons</h3>
+                            <h3 className="font-serif text-lg font-semibold text-ink mb-2">Add-ons</h3>
                             <p className="text-sm text-ink-soft leading-relaxed">
-                                Add what you need, to any package. If you need something
+                                Add what you need, to any plan. If you need something
                                 bigger, like a web app, you get a fixed price before we start.
                             </p>
                         </div>
@@ -488,6 +538,7 @@ export function StudioPage() {
             <section id="services" data-chapter="services" className="bg-cream py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
                     <ChapterHead n="02" kicker="More than websites" title="From a simple page to a full booking system" className="mb-12 lg:mb-4" />
+                    <Squiggle className="reveal -mt-8 mb-10 w-24 h-5 text-forest hidden lg:block" />
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
                         <ol ref={servicesRef} className="lg:col-span-5 border-t border-ink/15 lg:border-t-0">
                             {SERVICES.map((s, i) => {
@@ -495,9 +546,9 @@ export function StudioPage() {
                                 return (
                                     <li key={s.n} data-step={i} className="reveal border-b border-ink/15 lg:border-b-0 py-8 lg:py-0 lg:min-h-[60vh] lg:flex lg:items-center">
                                         <div className={`flex gap-6 items-start transition-opacity duration-500 ${i === activeService ? '' : 'lg:opacity-30'}`}>
-                                            <span className="text-3xl sm:text-4xl font-bold text-accent leading-none shrink-0 w-12">{s.n}</span>
+                                            <span className="font-serif text-3xl sm:text-4xl font-semibold text-accent leading-none shrink-0 w-12">{s.n}</span>
                                             <div className="min-w-0">
-                                                <h3 className="text-xl lg:text-2xl font-bold text-ink mb-2">{s.title}</h3>
+                                                <h3 className="font-serif text-xl lg:text-2xl font-semibold text-ink mb-2">{s.title}</h3>
                                                 <p className="text-ink-soft leading-relaxed mb-3">{s.body}</p>
                                                 <Link to={`/work#${s.example}`} className="text-sm font-semibold text-ink border-b border-accent/60 hover:border-accent">
                                                     Example: {example.name}
@@ -507,7 +558,7 @@ export function StudioPage() {
                                                     src={workImage(example)}
                                                     alt={`${example.name} website`}
                                                     url={example.live}
-                                                    className="mt-6 border-white/10 lg:hidden"
+                                                    className="mt-6 lg:hidden"
                                                 />
                                             </div>
                                         </div>
@@ -528,7 +579,7 @@ export function StudioPage() {
                                                 className={`story-layer ${i === 0 ? 'relative' : 'absolute inset-0'} ${on ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97]'}`}
                                                 aria-hidden={!on}
                                             >
-                                                <BrowserFrame src={workImage(p)} alt={`${p.name} website`} url={p.live} className="border-white/10" />
+                                                <BrowserFrame src={workImage(p)} alt={`${p.name} website`} url={p.live} />
                                             </div>
                                         );
                                     })}
@@ -536,7 +587,7 @@ export function StudioPage() {
                                 <div className="mt-6 flex items-center justify-between gap-6">
                                     <div key={activeService} className="min-w-0 animate-pill-in">
                                         <p className="text-[11px] font-bold uppercase tracking-wider text-accent truncate">
-                                            {shown.kind} <span className="text-white/30">/</span> <span className="text-white/50">{shown.category}</span>
+                                            {shown.kind} <span className="text-ink/30">/</span> <span className="text-muted">{shown.category}</span>
                                         </p>
                                         <p className="mt-1 text-lg font-bold text-ink truncate">{shown.name}</p>
                                     </div>
@@ -556,8 +607,13 @@ export function StudioPage() {
             <section id="video" data-chapter="video" className="bg-panel-black py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
                     <div className="lg:col-span-5">
-                        <ChapterHead n="03" kicker="New: video" title="We make the videos too" className="mb-6" />
-                        <p className="reveal text-ink-soft leading-relaxed mb-6">
+                        <p className="reveal flex items-center gap-3 text-white/60 text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+                            <span className="text-mustard font-serif text-base not-italic">03</span>
+                            <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+                            New: video
+                        </p>
+                        <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-ink mb-6 max-w-xl text-balance">We make the videos too</h2>
+                        <p className="reveal text-white/60 leading-relaxed mb-6">
                             Short videos for Reels, TikTok and Shorts: animated ads made from scratch, or
                             your own footage edited into ready-to-post clips, with subtitles and sound.
                         </p>
@@ -583,7 +639,12 @@ export function StudioPage() {
             {/* 04 PROCESS: the steps scroll, a project-status card sticks and ticks them off. */}
             <section id="process" data-chapter="process" className="bg-panel-dark py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <ChapterHead n="04" kicker="How it works" title="Simple from the first message to launch" />
+                    <p className="reveal flex items-center gap-3 text-white/60 text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+                        <span className="text-mustard font-serif text-base not-italic">04</span>
+                        <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+                        How it works
+                    </p>
+                    <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-ink mb-12 max-w-xl text-balance">Simple from the first message to launch</h2>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-14">
                         <div className="hidden lg:block lg:col-span-5">
                             <ProcessStatus active={activeStep} />
@@ -594,10 +655,10 @@ export function StudioPage() {
                                 {PROCESS.map((s, i) => (
                                     <li key={s.n} data-step={i} className="reveal py-10 lg:py-0 lg:min-h-[42vh] lg:flex lg:items-center border-b border-white/15 lg:border-b-0">
                                         <div className={`flex gap-6 items-start transition-opacity duration-500 ${i === activeStep ? '' : 'lg:opacity-30'}`}>
-                                            <span className="text-4xl sm:text-5xl font-bold text-accent leading-none shrink-0 w-10">{s.n}</span>
+                                            <span className="font-serif text-4xl sm:text-5xl font-semibold text-accent leading-none shrink-0 w-10">{s.n}</span>
                                             <div>
-                                                <h3 className="text-xl lg:text-2xl font-bold text-ink mb-2">{s.title}</h3>
-                                                <p className="text-white/50 leading-relaxed max-w-md">{s.body}</p>
+                                                <h3 className="font-serif text-xl lg:text-2xl font-semibold text-ink mb-2">{s.title}</h3>
+                                                <p className="text-white/60 leading-relaxed max-w-md">{s.body}</p>
                                             </div>
                                         </div>
                                     </li>
@@ -612,14 +673,14 @@ export function StudioPage() {
             <section id="contact" data-chapter="contact" className="bg-panel-black py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                     <div className="reveal">
-                        <p className="flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
-                            <span className="text-ink">05</span>
-                            <span className="h-px w-8 bg-ink/25" aria-hidden="true" />
+                        <p className="flex items-center gap-3 text-white/60 text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+                            <span className="text-mustard font-serif text-base not-italic">05</span>
+                            <span className="h-px w-8 bg-white/25" aria-hidden="true" />
                             Get started
                         </p>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-ink mb-4">Tell us about your business</h2>
-                        <p className="text-white/50 mb-8 leading-relaxed">
-                            A few lines is enough. We get back to you within a day with questions and a fixed price,
+                        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink mb-4">Tell us about your business</h2>
+                        <p className="text-white/60 mb-8 leading-relaxed">
+                            A few lines is enough. We get back to you within a day with questions and which plan fits,
                             with no obligation.
                         </p>
                         <div className="mb-10">
@@ -630,14 +691,14 @@ export function StudioPage() {
                         </div>
                         <div className="border-l-2 border-accent/60 pl-6">
                             <p className="font-bold text-ink mb-3">What happens next?</p>
-                            <ol className="space-y-2 text-sm text-white/50">
+                            <ol className="space-y-2 text-sm text-white/60">
                                 <li>1. We read your message and look at your current site, if you have one.</li>
-                                <li>2. We reply with questions and a fixed price.</li>
+                                <li>2. We reply with questions and which plan fits.</li>
                                 <li>3. You decide. Nothing starts until you say yes.</li>
                             </ol>
                         </div>
                     </div>
-                    <div className="reveal rounded-2xl border border-ink/10 bg-cream/40 p-5 sm:p-8" style={{ transitionDelay: '120ms' }}>
+                    <div className="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-8" style={{ transitionDelay: '120ms' }}>
                         <QuoteForm need={need} setNeed={setNeed} />
                     </div>
                 </div>
@@ -655,7 +716,7 @@ export function StudioPage() {
                                     aria-expanded={openFaq === index}
                                     className="w-full py-6 flex items-center justify-between text-left"
                                 >
-                                    <span className="text-lg font-bold text-ink">{faq.q}</span>
+                                    <span className="font-serif text-lg font-semibold text-ink">{faq.q}</span>
                                     <span className="text-accent text-xl font-bold shrink-0 ml-4">{openFaq === index ? '\u2212' : '+'}</span>
                                 </button>
                                 {openFaq === index && <p className="text-ink-soft leading-relaxed pb-6 max-w-2xl">{faq.a}</p>}
