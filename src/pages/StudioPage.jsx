@@ -7,6 +7,8 @@ import { useActiveStep, useScrollStory } from '../components/useScrollStory.js';
 import { WORK, STUDIO_EMAIL, workImage } from '../data/work.js';
 import { BeforeAfter, RecDot } from '../components/ContentBlocks.jsx';
 import { CurlyArrow, Sparkle, Squiggle, Underline } from '../components/Doodles.jsx';
+import { CURRENCIES, formatPrice } from '../data/pricing.js';
+import { useCurrency } from '../components/useCurrency.js';
 
 const SERVICES = [
     {
@@ -41,14 +43,14 @@ const SERVICES = [
     },
 ];
 
-// Zero-upfront, monthly-first pricing: no setup fee, cancel anytime. Same numbers as the
-// internal price list (Sigh Business/apexdesk/outreach/quote-template.md): change both together.
+// Zero-upfront, monthly-first pricing: no setup fee, cancel anytime. The amounts live in
+// data/pricing.js (one fixed price list per currency); `key` picks the row there.
 // `need` is the matching option in the quote form, so "Choose" pre-selects it.
 // `stripe` sets the card's --stripe colour variable (see .price-stripe in index.css).
 const PACKAGES = [
     {
         name: 'Spark',
-        price: '$29',
+        key: 'spark',
         period: '/mo',
         stripe: 'var(--color-mustard)',
         pitch: 'One page, live in about 3 days. The fastest way to stop being invisible on Google.',
@@ -59,11 +61,11 @@ const PACKAGES = [
             'Small text and image changes included (30 min/month)',
         ],
         note: '14 days free, cancel anytime, no contract',
-        need: 'Spark plan ($29/mo)',
+        need: 'Spark plan',
     },
     {
         name: 'Flame',
-        price: '$59',
+        key: 'flame',
         period: '/mo',
         stripe: 'var(--color-accent)',
         pitch: 'A full multi-page site with booking and contact forms built in, so leads land in your inbox.',
@@ -75,12 +77,12 @@ const PACKAGES = [
             'Changes included (1 h/month)',
         ],
         note: '14 days free, cancel anytime, no contract',
-        need: 'Flame plan ($59/mo)',
+        need: 'Flame plan',
         featured: true,
     },
     {
         name: 'Apex',
-        price: '$99',
+        key: 'apex',
         period: '/mo',
         stripe: 'var(--color-forest)',
         pitch: 'A real booking or ordering system, with priority support when you need changes fast.',
@@ -92,18 +94,19 @@ const PACKAGES = [
             'Changes included (2 h/month)',
         ],
         note: '14 days free, cancel anytime, no contract',
-        need: 'Apex plan ($99/mo)',
+        need: 'Apex plan',
         example: 'dot-and-dapper',
     },
 ];
 
+// [label, price key in data/pricing.js, suffix]
 const ADDONS = [
-    ['Extra page', '$49'],
-    ['Google Business Profile from scratch', '$99'],
-    ['Simple logo', '$149'],
-    ['Editing your own photos', '$49'],
-    ['Moving an existing website', '$149'],
-    ['Work beyond what is included', '$49/h'],
+    ['Extra page', 'page', ''],
+    ['Google Business Profile from scratch', 'gbp', ''],
+    ['Simple logo', 'logo', ''],
+    ['Editing your own photos', 'photos', ''],
+    ['Moving an existing website', 'move', ''],
+    ['Work beyond what is included', 'hour', '/h'],
 ];
 
 const PROCESS = [
@@ -116,7 +119,8 @@ const PROCESS = [
 const FAQS = [
     {
         q: 'How much does a website cost?',
-        a: 'No setup fee. Spark is $29/month, Flame $59/month and Apex $99/month, and you can cancel anytime. Prefer to own the site outright instead of paying monthly forever? Pay it off over 10–12 months and it is yours, no more monthly fee. If you need something else, like a web app, you get a fixed price before we start.',
+        // {spark} {flame} {apex} are filled in with the visitor's currency when the FAQ renders.
+        a: 'No setup fee. Spark is {spark}/month, Flame {flame}/month and Apex {apex}/month, and you can cancel anytime. Prefer to own the site outright instead of paying monthly forever? Pay it off over 10–12 months and it is yours, no more monthly fee. If you need something else, like a web app, you get a fixed price before we start.',
     },
     {
         q: 'How do the 14 free days work?',
@@ -157,7 +161,7 @@ const inputClass =
 const labelClass = 'block text-xs font-semibold text-ink-soft mb-1';
 
 // `need` / `setNeed` live in the page, so a package card's "Choose" button can pre-select it.
-function QuoteForm({ need, setNeed }) {
+function QuoteForm({ need, setNeed, currency }) {
     const [sent, setSent] = useState(false);
 
     // No backend: the form opens the visitor's email app with everything filled in.
@@ -171,6 +175,7 @@ function QuoteForm({ need, setNeed }) {
             `Business: ${data.get('business') || '-'}`,
             `Current website: ${data.get('website') || '-'}`,
             `Looking for: ${data.get('need')}`,
+            `Prices shown in: ${currency}`,
             '',
             data.get('message'),
         ].join('\n');
@@ -328,6 +333,8 @@ function ProcessStatus({ active, compact = false }) {
 export function StudioPage() {
     const [openFaq, setOpenFaq] = useState(null);
     const [need, setNeed] = useState(NEEDS[0]);
+    const [currency, setCurrency] = useCurrency();
+    const price = (key, suffix) => formatPrice(currency, key, suffix);
     useScrollToHash();
     const { chapter, scrolled, progressRef, parallaxRef } = useScrollStory('intro');
     const servicesRef = useRef(null);
@@ -410,7 +417,7 @@ export function StudioPage() {
                                 </Link>
                             </div>
                             <ul className="reveal mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft" style={{ transitionDelay: '320ms' }}>
-                                {['From $29/mo', '14 days free, cancel anytime', 'Live in a few days', 'Own it later if you want'].map((t) => (
+                                {[`From ${price('spark', '/mo')}`, '14 days free, cancel anytime', 'Live in a few days', 'Own it later if you want'].map((t) => (
                                     <li key={t} className="flex items-center gap-2.5">
                                         <span className="w-2.5 h-2.5 rounded-full border-2 border-forest shrink-0" aria-hidden="true" />
                                         {t}
@@ -443,7 +450,23 @@ export function StudioPage() {
             <section id="priser" data-chapter="priser" className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
                     <ChapterHead n="01" kicker="Plans and prices" title="No setup fee. Cancel anytime.">
-                        <p className="text-sm text-ink-soft max-w-xs">Pay monthly, nothing upfront. 14 days free on every plan, no contract.</p>
+                        <div className="max-w-xs">
+                            <p className="text-sm text-ink-soft">Pay monthly, nothing upfront. 14 days free on every plan, no contract.</p>
+                            {/* Currency: guessed from the visitor's time zone, their pick is remembered (useCurrency). */}
+                            <label className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-ink-soft">
+                                Prices in
+                                <select
+                                    value={currency}
+                                    onChange={(e) => setCurrency(e.target.value)}
+                                    className="bg-white border border-ink/15 rounded-full pl-3 pr-2 py-1 text-xs font-bold text-ink focus:outline-none focus:border-accent cursor-pointer"
+                                    aria-label="Currency"
+                                >
+                                    {Object.entries(CURRENCIES).map(([code, c]) => (
+                                        <option key={code} value={code}>{c.label}</option>
+                                    ))}
+                                </select>
+                            </label>
+                        </div>
                     </ChapterHead>
 
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
@@ -469,7 +492,7 @@ export function StudioPage() {
                                     <h3 id={`pkg-${pkg.name}`} className="font-serif text-2xl font-semibold text-ink">{pkg.name}</h3>
                                     <p className="mt-2 text-sm text-ink-soft leading-relaxed min-h-[3rem]">{pkg.pitch}</p>
                                     <p className="mt-6 flex items-baseline gap-1 font-serif text-5xl font-semibold text-ink tracking-tight">
-                                        {pkg.price}
+                                        {price(pkg.key)}
                                         <span className="text-base font-sans font-semibold text-ink-soft">{pkg.period}</span>
                                     </p>
                                     <p className="mt-1 text-sm text-muted">no setup fee</p>
@@ -523,10 +546,10 @@ export function StudioPage() {
                             </p>
                         </div>
                         <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10">
-                            {ADDONS.map(([label, price]) => (
+                            {ADDONS.map(([label, key, suffix]) => (
                                 <div key={label} className="flex items-baseline justify-between gap-4 py-3 border-b border-ink/10 text-sm">
                                     <dt className="text-ink-soft">{label}</dt>
-                                    <dd className="font-bold text-ink whitespace-nowrap">{price}</dd>
+                                    <dd className="font-bold text-ink whitespace-nowrap">{price(key, suffix)}</dd>
                                 </div>
                             ))}
                         </dl>
@@ -699,7 +722,7 @@ export function StudioPage() {
                         </div>
                     </div>
                     <div className="reveal rounded-2xl border border-ink/10 bg-ink/[0.03] p-5 sm:p-8" style={{ transitionDelay: '120ms' }}>
-                        <QuoteForm need={need} setNeed={setNeed} />
+                        <QuoteForm need={need} setNeed={setNeed} currency={currency} />
                     </div>
                 </div>
             </section>
@@ -719,7 +742,7 @@ export function StudioPage() {
                                     <span className="font-serif text-lg font-semibold text-ink">{faq.q}</span>
                                     <span className="text-accent text-xl font-bold shrink-0 ml-4">{openFaq === index ? '\u2212' : '+'}</span>
                                 </button>
-                                {openFaq === index && <p className="text-ink-soft leading-relaxed pb-6 max-w-2xl">{faq.a}</p>}
+                                {openFaq === index && <p className="text-ink-soft leading-relaxed pb-6 max-w-2xl">{faq.a.replace(/\{(spark|flame|apex)\}/g, (_, k) => price(k))}</p>}
                             </div>
                         ))}
                     </div>
