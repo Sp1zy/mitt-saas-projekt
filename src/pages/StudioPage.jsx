@@ -153,8 +153,8 @@ const NEEDS = [
 ];
 
 const inputClass =
-    'w-full bg-black/35 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent';
-const labelClass = 'block text-xs font-semibold text-white/50 mb-1';
+    'w-full bg-white border border-ink/15 rounded-lg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-accent';
+const labelClass = 'block text-xs font-semibold text-ink-soft mb-1';
 
 // `need` / `setNeed` live in the page, so a package card's "Choose" button can pre-select it.
 function QuoteForm({ need, setNeed }) {
@@ -204,7 +204,7 @@ function QuoteForm({ need, setNeed }) {
                 <label htmlFor="q-need" className={labelClass}>What do you need? *</label>
                 <select id="q-need" name="need" required value={need} onChange={(e) => setNeed(e.target.value)} className={inputClass}>
                     {NEEDS.map((need) => (
-                        <option key={need} value={need} className="bg-panel-black">{need}</option>
+                        <option key={need} value={need} className="bg-white">{need}</option>
                     ))}
                 </select>
             </div>
@@ -222,7 +222,7 @@ function QuoteForm({ need, setNeed }) {
             <button type="submit" className="w-full bg-accent hover:bg-accent-dark text-on-accent font-bold py-3 rounded-full transition-all">
                 Send request
             </button>
-            <p className="text-[11px] text-center text-white/40" aria-live="polite">
+            <p className="text-[11px] text-center text-muted" aria-live="polite">
                 {sent
                     ? `Your email app should open with the message filled in. Nothing happened? Write to ${STUDIO_EMAIL}.`
                     : 'Opens your email app with the message filled in.'}
@@ -274,7 +274,7 @@ function StepNode({ state }) {
 function ProcessStatus({ active, compact = false }) {
     const step = PROCESS[active];
     const fill = (
-        <div className="h-1 rounded-full bg-white/15 overflow-hidden">
+        <div className="h-1 rounded-full bg-ink/15 overflow-hidden">
             <div
                 className="h-full bg-accent origin-left story-layer"
                 style={{ transform: `scaleX(${(active + 1) / PROCESS.length})` }}
@@ -284,10 +284,10 @@ function ProcessStatus({ active, compact = false }) {
 
     if (compact) {
         return (
-            <div className="sticky top-16 z-10 -mx-6 px-6 py-3 bg-panel-dark/95 backdrop-blur-md border-b border-white/10 lg:hidden" aria-hidden="true">
+            <div className="sticky top-16 z-10 -mx-6 px-6 py-3 bg-cream-soft/95 backdrop-blur-md border-b border-ink/10 lg:hidden" aria-hidden="true">
                 <div className="flex items-center justify-between gap-4 text-xs mb-2">
-                    <span key={active} className="font-bold text-cream truncate animate-pill-in">{step.title}</span>
-                    <span className="text-white/50 font-semibold uppercase tracking-[0.18em] shrink-0">
+                    <span key={active} className="font-bold text-ink truncate animate-pill-in">{step.title}</span>
+                    <span className="text-muted font-semibold uppercase tracking-[0.18em] shrink-0">
                         Step {step.n} / {PROCESS.length}
                     </span>
                 </div>
@@ -297,25 +297,25 @@ function ProcessStatus({ active, compact = false }) {
     }
 
     return (
-        <div className="sticky top-[max(7rem,calc(50vh-14rem))] rounded-2xl border border-white/10 bg-panel-black/50 p-8" aria-hidden="true">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50 mb-8">
+        <div className="sticky top-[max(7rem,calc(50vh-14rem))] rounded-2xl border border-ink/10 bg-cream-soft p-8" aria-hidden="true">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-muted mb-8">
                 <span>Project status</span>
                 <span>
                     Step {step.n} / {PROCESS.length}
                 </span>
             </div>
             <div className="h-32 mb-6 overflow-hidden">
-                <span key={active} className="font-serif block text-7xl font-semibold text-cream leading-none animate-pill-in">
+                <span key={active} className="font-serif block text-7xl font-semibold text-ink leading-none animate-pill-in">
                     {step.n}
                 </span>
-                <span key={`t${active}`} className="block mt-3 text-lg font-bold text-cream/90 truncate animate-pill-in">
+                <span key={`t${active}`} className="block mt-3 text-lg font-bold text-ink/90 truncate animate-pill-in">
                     {step.title}
                 </span>
             </div>
             {fill}
             <ul className="mt-8 space-y-4">
                 {PROCESS.map((s, i) => (
-                    <li key={s.n} className={`flex items-center gap-3 text-sm transition-colors duration-500 ${i <= active ? 'text-cream' : 'text-white/40'}`}>
+                    <li key={s.n} className={`flex items-center gap-3 text-sm transition-colors duration-500 ${i <= active ? 'text-ink' : 'text-muted/60'}`}>
                         <StepNode state={i < active ? 'done' : i === active ? 'current' : 'next'} />
                         {s.title}
                     </li>
@@ -604,20 +604,20 @@ export function StudioPage() {
             </section>
 
             {/* 03 VIDEO: teaser for ApexDesk Content (/content). Same before/after player as that page, smaller. */}
-            <section id="video" data-chapter="video" className="bg-panel-black py-24 px-6">
+            <section id="video" data-chapter="video" className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
                     <div className="lg:col-span-5">
-                        <p className="reveal flex items-center gap-3 text-white/60 text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+                        <p className="reveal flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
                             <span className="text-mustard font-serif text-base not-italic">03</span>
-                            <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+                            <span className="h-px w-8 bg-ink/15" aria-hidden="true" />
                             New: video
                         </p>
-                        <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-cream mb-6 max-w-xl text-balance">We make the videos too</h2>
-                        <p className="reveal text-white/60 leading-relaxed mb-6">
+                        <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-ink mb-6 max-w-xl text-balance">We make the videos too</h2>
+                        <p className="reveal text-ink-soft leading-relaxed mb-6">
                             Short videos for Reels, TikTok and Shorts: animated ads made from scratch, or
                             your own footage edited into ready-to-post clips, with subtitles and sound.
                         </p>
-                        <p className="reveal flex items-center gap-3 text-sm text-cream mb-8">
+                        <p className="reveal flex items-center gap-3 text-sm text-ink mb-8">
                             <RecDot />
                             Same clip, two versions. Press play and compare.
                         </p>
@@ -625,7 +625,7 @@ export function StudioPage() {
                             <Link to="/content" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                                 See our videos
                             </Link>
-                            <Link to="/content#contact" className="text-sm font-bold text-cream border-b-2 border-accent pb-0.5">
+                            <Link to="/content#contact" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
                                 Get a free sample video
                             </Link>
                         </div>
@@ -637,28 +637,28 @@ export function StudioPage() {
             </section>
 
             {/* 04 PROCESS: the steps scroll, a project-status card sticks and ticks them off. */}
-            <section id="process" data-chapter="process" className="bg-panel-dark py-24 px-6">
+            <section id="process" data-chapter="process" className="bg-cream py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
-                    <p className="reveal flex items-center gap-3 text-white/60 text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+                    <p className="reveal flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
                         <span className="text-mustard font-serif text-base not-italic">04</span>
-                        <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+                        <span className="h-px w-8 bg-ink/15" aria-hidden="true" />
                         How it works
                     </p>
-                    <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-cream mb-12 max-w-xl text-balance">Simple from the first message to launch</h2>
+                    <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-ink mb-12 max-w-xl text-balance">Simple from the first message to launch</h2>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-14">
                         <div className="hidden lg:block lg:col-span-5">
                             <ProcessStatus active={activeStep} />
                         </div>
                         <div className="lg:col-span-7">
                             <ProcessStatus active={activeStep} compact />
-                            <ol ref={processRef} className="border-t border-white/15 lg:border-t-0">
+                            <ol ref={processRef} className="border-t border-ink/15 lg:border-t-0">
                                 {PROCESS.map((s, i) => (
-                                    <li key={s.n} data-step={i} className="reveal py-10 lg:py-0 lg:min-h-[42vh] lg:flex lg:items-center border-b border-white/15 lg:border-b-0">
+                                    <li key={s.n} data-step={i} className="reveal py-10 lg:py-0 lg:min-h-[42vh] lg:flex lg:items-center border-b border-ink/15 lg:border-b-0">
                                         <div className={`flex gap-6 items-start transition-opacity duration-500 ${i === activeStep ? '' : 'lg:opacity-30'}`}>
                                             <span className="font-serif text-4xl sm:text-5xl font-semibold text-accent leading-none shrink-0 w-10">{s.n}</span>
                                             <div>
-                                                <h3 className="font-serif text-xl lg:text-2xl font-semibold text-cream mb-2">{s.title}</h3>
-                                                <p className="text-white/60 leading-relaxed max-w-md">{s.body}</p>
+                                                <h3 className="font-serif text-xl lg:text-2xl font-semibold text-ink mb-2">{s.title}</h3>
+                                                <p className="text-ink-soft leading-relaxed max-w-md">{s.body}</p>
                                             </div>
                                         </div>
                                     </li>
@@ -670,35 +670,35 @@ export function StudioPage() {
             </section>
 
             {/* 05 CONTACT / QUOTE */}
-            <section id="contact" data-chapter="contact" className="bg-panel-black py-24 px-6">
+            <section id="contact" data-chapter="contact" className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                     <div className="reveal">
-                        <p className="flex items-center gap-3 text-white/60 text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+                        <p className="flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-3">
                             <span className="text-mustard font-serif text-base not-italic">05</span>
-                            <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+                            <span className="h-px w-8 bg-ink/15" aria-hidden="true" />
                             Get started
                         </p>
-                        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-cream mb-4">Tell us about your business</h2>
-                        <p className="text-white/60 mb-8 leading-relaxed">
+                        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink mb-4">Tell us about your business</h2>
+                        <p className="text-ink-soft mb-8 leading-relaxed">
                             A few lines is enough. We get back to you within a day with questions and which plan fits,
                             with no obligation.
                         </p>
                         <div className="mb-10">
-                            <span className="text-xs text-white/40 block mb-1">Or email us directly</span>
-                            <a href={`mailto:${STUDIO_EMAIL}`} className="text-cream font-semibold hover:text-accent transition-colors">
+                            <span className="text-xs text-muted block mb-1">Or email us directly</span>
+                            <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink font-semibold hover:text-accent transition-colors">
                                 {STUDIO_EMAIL}
                             </a>
                         </div>
                         <div className="border-l-2 border-accent/60 pl-6">
-                            <p className="font-bold text-cream mb-3">What happens next?</p>
-                            <ol className="space-y-2 text-sm text-white/60">
+                            <p className="font-bold text-ink mb-3">What happens next?</p>
+                            <ol className="space-y-2 text-sm text-ink-soft">
                                 <li>1. We read your message and look at your current site, if you have one.</li>
                                 <li>2. We reply with questions and which plan fits.</li>
                                 <li>3. You decide. Nothing starts until you say yes.</li>
                             </ol>
                         </div>
                     </div>
-                    <div className="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-8" style={{ transitionDelay: '120ms' }}>
+                    <div className="reveal rounded-2xl border border-ink/10 bg-ink/[0.03] p-5 sm:p-8" style={{ transitionDelay: '120ms' }}>
                         <QuoteForm need={need} setNeed={setNeed} />
                     </div>
                 </div>

@@ -237,12 +237,12 @@ export function RentFunnelPage() {
             </section>
 
             {/* THE REAL PROBLEM */}
-            <section className="bg-panel-dark py-24 px-6">
+            <section className="bg-cream-soft py-24 px-6">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-3xl sm:text-5xl font-extrabold text-ink leading-tight mb-8">
                         The websites are the easy part. The real problem: who buys them?
                     </h2>
-                    <p className="text-white/50 text-lg leading-relaxed max-w-2xl">
+                    <p className="text-ink-soft text-lg leading-relaxed max-w-2xl">
                         Small shops near you have no website. They will not come to you.
                         Someone has to find them, show each one a page, and write to each
                         owner. That is the work the system does. You enter your location, you
@@ -277,19 +277,19 @@ export function RentFunnelPage() {
             </section>
 
             {/* SAMPLE RUN VS FULL SYSTEM */}
-            <section className="bg-panel-black pt-24 pb-16 px-6">
+            <section className="bg-cream-soft pt-24 pb-16 px-6">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-12">
                         Your sample run and your own system
                     </h2>
-                    <div className="border-t border-white/15">
+                    <div className="border-t border-ink/15">
                         {COMPARE_ROWS.map((row) => (
-                            <div key={row.label} className="py-8 border-b border-white/15">
+                            <div key={row.label} className="py-8 border-b border-ink/15">
                                 <h3 className="text-lg font-bold text-ink mb-4">{row.label}</h3>
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <div>
-                                        <p className="text-xs font-semibold text-white/40 mb-1">Sample run</p>
-                                        <p className="text-white/70">{row.sample}</p>
+                                        <p className="text-xs font-semibold text-muted mb-1">Sample run</p>
+                                        <p className="text-ink-soft">{row.sample}</p>
                                     </div>
                                     <div>
                                         <p className="text-xs font-semibold text-accent mb-1">Full system</p>
@@ -299,7 +299,7 @@ export function RentFunnelPage() {
                             </div>
                         ))}
                     </div>
-                    <p className="text-white/50 text-sm mt-10">
+                    <p className="text-ink-soft text-sm mt-10">
                         Browse all 5 sample shops right below &mdash; click a shop on the left,
                         then flip between the live site, the outreach message, and the raw HTML.
                     </p>
@@ -312,28 +312,28 @@ export function RentFunnelPage() {
             </div>
 
             {/* PRICING */}
-            <section id="pricing" className="bg-panel-black py-24 px-6 border-t border-white/10">
+            <section id="pricing" className="bg-cream-soft py-24 px-6 border-t border-ink/10">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-3">
                         Get the full system
                     </h2>
-                    <p className="text-white/50 mb-10 max-w-xl">
+                    <p className="text-ink-soft mb-10 max-w-xl">
                         One setup payment, then a small monthly. Cancel anytime.
                     </p>
 
                     <div className="border-l-2 border-accent/60 pl-6 mb-14">
                         <p className="font-bold text-ink mb-1">No promise</p>
-                        <p className="text-white/50 text-sm leading-relaxed max-w-xl">
+                        <p className="text-ink-soft text-sm leading-relaxed max-w-xl">
                             We do not promise sales, replies or income. The system does the
                             finding, the building and the writing. Closing the sale is yours.
                         </p>
                     </div>
 
-                    <div className="border-t border-white/15">
+                    <div className="border-t border-ink/15">
                         {PLANS.map((plan) => (
                             <div
                                 key={plan.name}
-                                className={`py-8 border-b border-white/15 ${plan.featured ? 'border-l-2 border-l-accent pl-6 -ml-6' : ''}`}
+                                className={`py-8 border-b border-ink/15 ${plan.featured ? 'border-l-2 border-l-accent pl-6 -ml-6' : ''}`}
                             >
                                 <div className="flex flex-wrap items-start justify-between gap-6">
                                     <div>
@@ -345,12 +345,12 @@ export function RentFunnelPage() {
                                         </div>
                                         <p className="mb-1">
                                             <span className="text-3xl font-extrabold text-ink">{plan.price}</span>
-                                            <span className="text-white/50 text-sm ml-2">{plan.terms}</span>
+                                            <span className="text-ink-soft text-sm ml-2">{plan.terms}</span>
                                         </p>
                                         <p className="font-bold text-ink text-sm mb-3">{plan.limit}</p>
                                         <ul className="space-y-1">
                                             {plan.features.map((f) => (
-                                                <li key={f} className="text-white/50 text-sm">{f}</li>
+                                                <li key={f} className="text-ink-soft text-sm">{f}</li>
                                             ))}
                                         </ul>
                                     </div>
@@ -362,7 +362,7 @@ export function RentFunnelPage() {
                                             className={`font-semibold px-6 py-3 rounded-full transition-all shrink-0 ${
                                                 plan.featured
                                                     ? 'bg-accent hover:bg-accent-dark text-on-accent'
-                                                    : 'border border-white/25 hover:border-white/50 text-ink'
+                                                    : 'border border-ink/25 hover:border-ink/50 text-ink'
                                             }`}
                                         >
                                             {plan.cta}
@@ -373,7 +373,7 @@ export function RentFunnelPage() {
                                             className={`font-semibold px-6 py-3 rounded-full transition-all shrink-0 ${
                                                 plan.featured
                                                     ? 'bg-accent hover:bg-accent-dark text-on-accent'
-                                                    : 'border border-white/25 hover:border-white/50 text-ink'
+                                                    : 'border border-ink/25 hover:border-ink/50 text-ink'
                                             }`}
                                         >
                                             {plan.cta}
@@ -414,7 +414,7 @@ export function RentFunnelPage() {
             </section>
 
             {/* FINAL CTA */}
-            <section className="bg-panel-black py-24 px-6">
+            <section className="bg-cream-soft py-24 px-6">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-4xl sm:text-5xl font-extrabold text-ink mb-10">
                         Would you press start?
@@ -427,9 +427,9 @@ export function RentFunnelPage() {
                             Get the full system
                         </a>
                     </div>
-                    <p className="text-white/40 text-sm">
+                    <p className="text-muted text-sm">
                         A question first?{' '}
-                        <a href="mailto:contact@getapexdesk.com" className="underline hover:text-white/70">
+                        <a href="mailto:contact@getapexdesk.com" className="underline hover:text-ink">
                             contact@getapexdesk.com
                         </a>
                     </p>

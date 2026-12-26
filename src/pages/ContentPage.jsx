@@ -59,8 +59,8 @@ function Head({ n, kicker, title, children }) {
 }
 
 const inputClass =
-    'w-full bg-black/40 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent';
-const labelClass = 'block text-xs font-semibold text-white/50 mb-1';
+    'w-full bg-white border border-ink/15 rounded-lg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-accent';
+const labelClass = 'block text-xs font-semibold text-ink-soft mb-1';
 
 // No backend, same as the website quote form: opens the visitor's email app with everything filled in.
 // `interest` lives in the page so a package card can pre-select it.
@@ -194,7 +194,7 @@ export function ContentPage() {
             </section>
 
             {/* Word band (Clipr's marquee, as one black ticker; every other word dimmed) */}
-            <div className="border-y border-ink/10 bg-panel-black overflow-hidden" aria-hidden="true">
+            <div className="border-y border-ink/10 bg-cream-soft overflow-hidden" aria-hidden="true">
                 <div className="content-ticker flex w-max gap-12 py-6 text-3xl sm:text-4xl font-bold tracking-tight whitespace-nowrap">
                     {[...TICKER, ...TICKER].map((t, i) => (
                         <span key={i} className={`flex items-center gap-12 ${i % 2 ? 'text-ink-soft' : ''}`}>
@@ -206,7 +206,7 @@ export function ContentPage() {
             </div>
 
             {/* 01 BEFORE / AFTER */}
-            <section id="before-after" className="bg-panel-dark py-24 px-6">
+            <section id="before-after" className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
                     <Head n="01" kicker="Before and after" title="Same clip. Two very different videos.">
                         Left: the same material and the same voice, put together the way most people do it themselves.
@@ -261,11 +261,11 @@ export function ContentPage() {
             </section>
 
             {/* 04 COMPARISON */}
-            <section className="bg-panel-dark py-24 px-6">
+            <section className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
                     <Head n="04" kicker="Compare" title="On your own or with us" />
                     <div className="reveal rounded-2xl border border-ink/10 overflow-hidden">
-                        <div className="grid grid-cols-2 sm:grid-cols-[1.1fr_1fr_1fr] bg-panel-black text-[11px] font-bold uppercase tracking-[0.2em] text-ink-soft">
+                        <div className="grid grid-cols-2 sm:grid-cols-[1.1fr_1fr_1fr] bg-ink/[0.06] text-[11px] font-bold uppercase tracking-[0.2em] text-ink-soft">
                             <div className="hidden sm:block" />
                             <div className="px-5 sm:px-6 py-4">With ApexDesk</div>
                             <div className="px-5 sm:px-6 py-4">On your own</div>
@@ -292,7 +292,7 @@ export function ContentPage() {
                             <article
                                 key={pkg.name}
                                 className={`reveal relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
-                                    pkg.featured ? 'border-accent bg-cream-soft shadow-[0_0_0_1px_var(--color-accent),0_24px_60px_-30px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]' : 'border-ink/10 bg-panel-dark/60'
+                                    pkg.featured ? 'border-accent bg-cream-soft shadow-[0_0_0_1px_var(--color-accent),0_24px_60px_-30px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]' : 'border-ink/10 bg-cream'
                                 }`}
                                 style={{ transitionDelay: `${i * 90}ms` }}
                             >
@@ -339,7 +339,7 @@ export function ContentPage() {
             </section>
 
             {/* 06 FAQ */}
-            <section className="bg-panel-dark py-24 px-6">
+            <section className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6">
                     <Head n="06" kicker="Good to know" title="Common questions" />
                     <div className="reveal border-t border-ink/15 max-w-3xl">
@@ -371,7 +371,7 @@ export function ContentPage() {
             </section>
 
             {/* CONTACT: sample-video form (opens an email) first, WhatsApp second, Instagram small. */}
-            <section id="contact" className="bg-panel-black py-24 px-6">
+            <section id="contact" className="bg-cream-soft py-24 px-6">
                 <div className="max-w-6xl mx-auto md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                     <div className="reveal">
                         <p className="flex items-center gap-3 text-ink-soft text-xs font-semibold uppercase tracking-[0.25em] mb-4">
@@ -388,15 +388,15 @@ export function ContentPage() {
                         </div>
                         <dl className="space-y-4 text-sm">
                             <div>
-                                <dt className="text-xs text-white/40 mb-1">Email</dt>
+                                <dt className="text-xs text-muted mb-1">Email</dt>
                                 <dd><a href={`mailto:${STUDIO_EMAIL}`} className="text-ink font-semibold hover:text-accent transition-colors">{STUDIO_EMAIL}</a></dd>
                             </div>
                             <div>
-                                <dt className="text-xs text-white/40 mb-1">WhatsApp</dt>
+                                <dt className="text-xs text-muted mb-1">WhatsApp</dt>
                                 <dd><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-ink font-semibold hover:text-accent transition-colors">{WHATSAPP_LABEL}</a></dd>
                             </div>
                             <div>
-                                <dt className="text-xs text-white/40 mb-1">Instagram</dt>
+                                <dt className="text-xs text-muted mb-1">Instagram</dt>
                                 <dd><a href={IG_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-ink font-semibold hover:text-accent transition-colors"><IgIcon className="w-4 h-4" />@{CONTENT_IG}</a></dd>
                             </div>
                         </dl>
