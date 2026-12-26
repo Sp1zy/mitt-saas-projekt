@@ -74,6 +74,21 @@ html {
     scroll-padding-top: 5rem;
 }
 
+/* The old dark theme's "ink" vocabulary (text-ink / text-ink-soft / text-muted /
+   border-ink) assumed a dark page background, so it read as light text. The new
+   theme's --color-ink is dark warm-brown for the cream page (correct everywhere
+   EXCEPT the deep forest-green/near-black panel bands (.bg-panel-dark, .bg-panel-black
+   and their opacity variants, e.g. bg-panel-dark/95) that several pages still reuse for
+   contrast sections. Re-point the ink variables to light values inside those panels so
+   every text-ink/text-ink-soft/text-muted/border-ink usage stays legible automatically,
+   without having to hunt down and hand-edit every occurrence across every page. */
+[class*="bg-panel-dark"],
+[class*="bg-panel-black"] {
+    --color-ink: var(--color-cream);
+    --color-ink-soft: color-mix(in srgb, var(--color-cream) 72%, transparent);
+    --color-muted: color-mix(in srgb, var(--color-cream) 55%, transparent);
+}
+
 body {
     font-family: var(--font-display);
     background: var(--color-cream);

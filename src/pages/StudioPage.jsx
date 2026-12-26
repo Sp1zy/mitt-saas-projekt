@@ -286,7 +286,7 @@ function ProcessStatus({ active, compact = false }) {
         return (
             <div className="sticky top-16 z-10 -mx-6 px-6 py-3 bg-panel-dark/95 backdrop-blur-md border-b border-white/10 lg:hidden" aria-hidden="true">
                 <div className="flex items-center justify-between gap-4 text-xs mb-2">
-                    <span key={active} className="font-bold text-ink truncate animate-pill-in">{step.title}</span>
+                    <span key={active} className="font-bold text-cream truncate animate-pill-in">{step.title}</span>
                     <span className="text-white/50 font-semibold uppercase tracking-[0.18em] shrink-0">
                         Step {step.n} / {PROCESS.length}
                     </span>
@@ -305,17 +305,17 @@ function ProcessStatus({ active, compact = false }) {
                 </span>
             </div>
             <div className="h-32 mb-6 overflow-hidden">
-                <span key={active} className="font-serif block text-7xl font-semibold text-ink leading-none animate-pill-in">
+                <span key={active} className="font-serif block text-7xl font-semibold text-cream leading-none animate-pill-in">
                     {step.n}
                 </span>
-                <span key={`t${active}`} className="block mt-3 text-lg font-bold text-ink/90 truncate animate-pill-in">
+                <span key={`t${active}`} className="block mt-3 text-lg font-bold text-cream/90 truncate animate-pill-in">
                     {step.title}
                 </span>
             </div>
             {fill}
             <ul className="mt-8 space-y-4">
                 {PROCESS.map((s, i) => (
-                    <li key={s.n} className={`flex items-center gap-3 text-sm transition-colors duration-500 ${i <= active ? 'text-ink' : 'text-white/40'}`}>
+                    <li key={s.n} className={`flex items-center gap-3 text-sm transition-colors duration-500 ${i <= active ? 'text-cream' : 'text-white/40'}`}>
                         <StepNode state={i < active ? 'done' : i === active ? 'current' : 'next'} />
                         {s.title}
                     </li>
@@ -612,12 +612,12 @@ export function StudioPage() {
                             <span className="h-px w-8 bg-white/25" aria-hidden="true" />
                             New: video
                         </p>
-                        <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-ink mb-6 max-w-xl text-balance">We make the videos too</h2>
+                        <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-cream mb-6 max-w-xl text-balance">We make the videos too</h2>
                         <p className="reveal text-white/60 leading-relaxed mb-6">
                             Short videos for Reels, TikTok and Shorts: animated ads made from scratch, or
                             your own footage edited into ready-to-post clips, with subtitles and sound.
                         </p>
-                        <p className="reveal flex items-center gap-3 text-sm text-ink mb-8">
+                        <p className="reveal flex items-center gap-3 text-sm text-cream mb-8">
                             <RecDot />
                             Same clip, two versions. Press play and compare.
                         </p>
@@ -625,7 +625,7 @@ export function StudioPage() {
                             <Link to="/content" className="bg-accent hover:bg-accent-dark text-on-accent font-bold px-7 py-4 rounded-full transition-all">
                                 See our videos
                             </Link>
-                            <Link to="/content#contact" className="text-sm font-bold text-ink border-b-2 border-accent pb-0.5">
+                            <Link to="/content#contact" className="text-sm font-bold text-cream border-b-2 border-accent pb-0.5">
                                 Get a free sample video
                             </Link>
                         </div>
@@ -644,7 +644,7 @@ export function StudioPage() {
                         <span className="h-px w-8 bg-white/25" aria-hidden="true" />
                         How it works
                     </p>
-                    <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-ink mb-12 max-w-xl text-balance">Simple from the first message to launch</h2>
+                    <h2 className="reveal font-serif text-3xl sm:text-4xl font-semibold text-cream mb-12 max-w-xl text-balance">Simple from the first message to launch</h2>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-14">
                         <div className="hidden lg:block lg:col-span-5">
                             <ProcessStatus active={activeStep} />
@@ -657,7 +657,7 @@ export function StudioPage() {
                                         <div className={`flex gap-6 items-start transition-opacity duration-500 ${i === activeStep ? '' : 'lg:opacity-30'}`}>
                                             <span className="font-serif text-4xl sm:text-5xl font-semibold text-accent leading-none shrink-0 w-10">{s.n}</span>
                                             <div>
-                                                <h3 className="font-serif text-xl lg:text-2xl font-semibold text-ink mb-2">{s.title}</h3>
+                                                <h3 className="font-serif text-xl lg:text-2xl font-semibold text-cream mb-2">{s.title}</h3>
                                                 <p className="text-white/60 leading-relaxed max-w-md">{s.body}</p>
                                             </div>
                                         </div>
@@ -678,19 +678,19 @@ export function StudioPage() {
                             <span className="h-px w-8 bg-white/25" aria-hidden="true" />
                             Get started
                         </p>
-                        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink mb-4">Tell us about your business</h2>
+                        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-cream mb-4">Tell us about your business</h2>
                         <p className="text-white/60 mb-8 leading-relaxed">
                             A few lines is enough. We get back to you within a day with questions and which plan fits,
                             with no obligation.
                         </p>
                         <div className="mb-10">
                             <span className="text-xs text-white/40 block mb-1">Or email us directly</span>
-                            <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink font-semibold hover:text-accent transition-colors">
+                            <a href={`mailto:${STUDIO_EMAIL}`} className="text-cream font-semibold hover:text-accent transition-colors">
                                 {STUDIO_EMAIL}
                             </a>
                         </div>
                         <div className="border-l-2 border-accent/60 pl-6">
-                            <p className="font-bold text-ink mb-3">What happens next?</p>
+                            <p className="font-bold text-cream mb-3">What happens next?</p>
                             <ol className="space-y-2 text-sm text-white/60">
                                 <li>1. We read your message and look at your current site, if you have one.</li>
                                 <li>2. We reply with questions and which plan fits.</li>
